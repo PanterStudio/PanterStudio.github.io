@@ -1811,7 +1811,6 @@ async function loadSiteConfig() {
             if (creatorCoinsField) creatorCoinsField.value = siteData.creatorReferralCoins || '';
             document.getElementById('cfgDailyCoins').value = siteData.dailyBonusCoins || '';
             document.getElementById('cfgEnableNewsPage').checked = siteData.enableNewsPage !== false;
-            document.getElementById('cfgAnnouncementText').value = siteData.announcement || '';
         }
 
         if (donationSnap && donationSnap.exists()) {
@@ -1851,7 +1850,6 @@ async function saveSiteConfig() {
             : Math.max(100, referralCoins);
         const dailyBonusCoins = parseInt(document.getElementById('cfgDailyCoins').value, 10) || 0;
         const enableNewsPage = document.getElementById('cfgEnableNewsPage').checked;
-        const announcement = document.getElementById('cfgAnnouncementText').value.trim();
 
         const donationGoal = parseFloat(document.getElementById('cfgDonationGoal').value) || 0;
         const paypalLink = document.getElementById('cfgPaypalLink').value.trim();
@@ -1865,7 +1863,6 @@ async function saveSiteConfig() {
                 creatorReferralCoins,
                 dailyBonusCoins,
                 enableNewsPage,
-                announcement,
                 updatedAt: new Date().toISOString()
             }, { merge: true }),
             window.setDoc(window.fsDoc(window.db, 'settings', 'donations'), {
