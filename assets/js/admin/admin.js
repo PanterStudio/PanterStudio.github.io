@@ -80,6 +80,8 @@ let welcomeTimer = null;
 let hasPlayedWelcome = false;
 let ceoUsersList = [];
 let currentUser = null;
+let adminAuthListenerBound = false;
+let adminAuthDebounceTimer = null;
 
 // TAB Switching
 const tabButtons = document.querySelectorAll('.sidebar-tab');
@@ -1980,6 +1982,8 @@ let staffMembersCache = [];
 let staffDirectoryCache = [];
 let staffDirectoryLoaded = false;
 let editingStaffUid = null;
+let lastStaffAdminHtml = '';
+let lastAssignmentHtml = '';
 
 // ── Registro de tickets por staff (soporte_tickets) ──────────────
 const TICKET_REPORT_CATEGORIES = {
@@ -1991,8 +1995,11 @@ const TICKET_REPORT_CATEGORIES = {
     minijuegos: { label: 'Panter Core',      color: '#0ea5e9' },
     otro:       { label: 'Otro',             color: '#64748b' }
 };
+const TICKET_REPORT_ROLES = ['soporte', 'moderador', 'programador', 'administrador'];
 let ticketReportCache = null;
 let ticketReportLoading = false;
+let lastTicketReportHtml = '';
+let lastTicketStatsHtml = '';
 
 function ticketCategoryMeta(id) {
     const key = String(id || '').trim().toLowerCase();
@@ -2006,9 +2013,81 @@ function ticketReportUtc(value) {
     return `${date.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 }
 
+function ticketReportMember(group) {
+    const uid = String(group && group.uid || '').trim();
+    const nombre = String(group && group.name || '').trim().toLowerCase();
+    return staffMembersCache.find(item => uid && String(item.uid) === uid)
+        || staffMembersCache.find(item => {
+            const nombreItem = String(
+                item.nombre || item.displayName || item.username || item.nombre_usuario || ''
+            ).trim().toLowerCase();
+            return nombreItem && nombreItem === nombre;
+        }) || null;
+}
+
+function ticketReportRoleMeta(role) {
+    const R = window.PanterRoles;
+    const def = R && typeof R.get === 'function' ? R.get(role) : null;
+    const base = {
+        soporte:       { label: 'Soporte',       color: '#00a715', icon: 'fa-solid fa-headset' },
+        moderador:     { label: 'Moderador',     color: '#e67e22', icon: 'fa-solid fa-gavel' },
+        programador:   { label: 'Programador',   color: '#ffbc00', icon: 'fa-solid fa-code' },
+        administrador: { label: 'Administrador', color: '#ff0000', icon: 'fa-solid fa-shield-halved' }
+    }[role] || { label: role, color: '#64748b', icon: 'fa-solid fa-user' };
+    return {
+        label: def && def.label ? def.label : base.label,
+        color: def && def.color ? def.color : base.color,
+        icon: def && def.icon ? def.icon : base.icon
+    };
+}
+
+function ticketTeamStatsHtml(groups) {
+    const stats = new Map(TICKET_REPORT_ROLES.map(role => [role, { tickets: 0, people: new Map() }]));
+    let otros = 0;
+
+    groups.forEach(group => {
+        const member = ticketReportMember(group);
+        const role = member ? normalizeRole(member.role) : '';
+        const entry = stats.get(role);
+        if (!entry) { otros += group.tickets.length; return; }
+        entry.tickets += group.tickets.length;
+        const nombre = group.name || 'Staff';
+        entry.people.set(nombre, (entry.people.get(nombre) || 0) + group.tickets.length);
+    });
+
+    const max = Math.max(1, ...Array.from(stats.values()).map(entry => entry.tickets));
+    const cards = TICKET_REPORT_ROLES.map(role => {
+        const entry = stats.get(role);
+        const meta = ticketReportRoleMeta(role);
+        const personas = Array.from(entry.people.entries())
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
+            .map(([nombre, total]) => `
+                <li class="ticket-role-person">
+                    <span>${staffEscape(nombre)}</span>
+                    <b>${total}</b>
+                </li>`).join('');
+        return `<article class="ticket-role-stat" style="--ticket-role-color:${staffEscape(meta.color)}">
+            <div class="ticket-role-stat-head">
+                <span class="ticket-role-icon"><i class="${staffEscape(meta.icon)}" aria-hidden="true"></i></span>
+                <div><strong>${staffEscape(meta.label)}</strong><small>${entry.people.size} con tickets</small></div>
+                <span class="ticket-role-total">${entry.tickets}</span>
+            </div>
+            <div class="ticket-role-bar"><span style="width:${Math.round(entry.tickets / max * 100)}%"></span></div>
+            <ul class="ticket-role-people">${personas || '<li class="ticket-role-person ticket-role-person-empty">Sin tickets tomados</li>'}</ul>
+        </article>`;
+    }).join('');
+
+    return `<section class="ticket-team-stats" aria-label="Estadísticas del equipo por rango">
+        <h4><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Estadísticas del equipo por rango</h4>
+        <div class="ticket-role-grid">${cards}</div>
+        ${otros ? `<p class="ticket-role-note">${otros} ${otros === 1 ? 'ticket tomado' : 'tickets tomados'} por otros rangos no listados.</p>` : ''}
+    </section>`;
+}
+
 async function loadTicketStaffReport(force = false) {
     const list = document.getElementById('ticketReportList');
     const summary = document.getElementById('ticketReportSummary');
+    const stats = document.getElementById('ticketTeamStats');
     if (!list) return;
 
     if (ticketReportCache && !force) {
@@ -2019,25 +2098,30 @@ async function loadTicketStaffReport(force = false) {
     if (!window.db || !window.collection || !window.getDocs) {
         if (summary) summary.textContent = 'Esperando conexión con Supabase…';
         list.innerHTML = '<div class="ticket-report-empty">La capa de datos aún no está lista. Intenta de nuevo en unos segundos.</div>';
+        lastTicketReportHtml = '';
         return;
     }
 
     ticketReportLoading = true;
     if (summary) summary.textContent = 'Cargando tickets…';
     list.innerHTML = '<div class="ticket-report-empty">Cargando tickets…</div>';
+    lastTicketReportHtml = '';
     try {
         const snap = await window.getDocs(window.collection(window.db, 'soporte_tickets'));
         const rows = (snap && Array.isArray(snap.docs) ? snap.docs : []).map(docSnap =>
             Object.assign({ id: docSnap.id }, docSnap.data() || {})
         );
-        // El roster se usa sólo para mostrar el badge del rango de cada staff.
-        try { await loadStaffMembers(); } catch (e) { console.warn('[Tickets] No se pudo cargar el roster:', e); }
+        // El roster se usa para los badges y las estadísticas por rango.
+        // Silencioso: este panel no debe mostrar el spinner de «Personal».
+        try { await loadStaffMembers(true); } catch (e) { console.warn('[Tickets] No se pudo cargar el roster:', e); }
         ticketReportCache = rows;
         renderTicketStaffReport(rows);
     } catch (error) {
         console.warn('[Tickets] No se pudo cargar el registro de tickets:', error);
         if (summary) summary.textContent = 'No se pudo cargar el registro. Revisa la conexión.';
         list.innerHTML = '<div class="ticket-report-empty">No se pudo cargar el registro de tickets.</div>';
+        lastTicketReportHtml = '';
+        if (stats) { stats.innerHTML = ''; lastTicketStatsHtml = ''; }
     } finally {
         ticketReportLoading = false;
     }
@@ -2046,6 +2130,7 @@ async function loadTicketStaffReport(force = false) {
 function renderTicketStaffReport(rows) {
     const list = document.getElementById('ticketReportList');
     const summary = document.getElementById('ticketReportSummary');
+    const statsEl = document.getElementById('ticketTeamStats');
     if (!list) return;
 
     const groups = new Map();
@@ -2075,18 +2160,24 @@ function renderTicketStaffReport(rows) {
     if (summary) {
         summary.textContent = `${sorted.length} staff · ${takenCount} ${takenCount === 1 ? 'ticket tomado' : 'tickets tomados'}`;
     }
+
+    const statsHtml = ticketTeamStatsHtml(sorted);
+    if (statsEl && statsHtml !== lastTicketStatsHtml) {
+        statsEl.innerHTML = statsHtml;
+        lastTicketStatsHtml = statsHtml;
+    }
+
     if (!sorted.length) {
-        list.innerHTML = '<div class="ticket-report-empty">Todavía no hay tickets tomados por el staff.</div>';
+        const emptyHtml = '<div class="ticket-report-empty">Todavía no hay tickets tomados por el staff.</div>';
+        if (emptyHtml !== lastTicketReportHtml) {
+            list.innerHTML = emptyHtml;
+            lastTicketReportHtml = emptyHtml;
+        }
         return;
     }
 
-    list.innerHTML = sorted.map(group => {
-        const nombreBuscado = String(group.name || '').trim().toLowerCase();
-        const member = staffMembersCache.find(item => group.uid && String(item.uid) === group.uid)
-            || staffMembersCache.find(item => {
-                const nombreItem = String(item.nombre || item.displayName || item.username || item.nombre_usuario || '').trim().toLowerCase();
-                return nombreItem && nombreItem === nombreBuscado;
-            });
+    const html = sorted.map(group => {
+        const member = ticketReportMember(group);
         const role = member ? normalizeRole(member.role) : '';
         const badge = role && window.PanterRoles
             ? window.PanterRoles.badgeHtml(role, { iconOnly: false })
@@ -2132,6 +2223,11 @@ function renderTicketStaffReport(rows) {
             </details>
         </article>`;
     }).join('');
+
+    if (html !== lastTicketReportHtml) {
+        list.innerHTML = html;
+        lastTicketReportHtml = html;
+    }
 }
 
 function staffEscape(value) {
@@ -2198,15 +2294,19 @@ function renderStaffAdminList() {
     if (!list) return;
 
     if (!staffMembersCache.length) {
-        list.innerHTML = `
+        const emptyHtml = `
             <div class="empty-state" style="grid-column:1/-1;">
                 <div class="empty-state-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
                 <div class="empty-state-text">Aún no hay miembros en la colección <code>equipo</code>. Selecciona un usuario o crea el primero con el formulario de arriba.</div>
             </div>`;
+        if (emptyHtml !== lastStaffAdminHtml) {
+            list.innerHTML = emptyHtml;
+            lastStaffAdminHtml = emptyHtml;
+        }
         return;
     }
 
-    list.innerHTML = staffMembersCache.map(member => {
+    const html = staffMembersCache.map(member => {
         const R = window.PanterRoles;
         const role = R ? R.normalize(member.role) : (member.role || 'usuario');
         const roleDef = R ? R.get(role) : null;
@@ -2238,6 +2338,11 @@ function renderStaffAdminList() {
             </div>
         </div>`;
     }).join('');
+
+    if (html !== lastStaffAdminHtml) {
+        list.innerHTML = html;
+        lastStaffAdminHtml = html;
+    }
 }
 
 function staffMemberDirectoryLabel(item) {
@@ -2320,12 +2425,17 @@ function loadDirectoryUserIntoForm(uid) {
     staffSetMessage(`Usuario cargado: ${item.nombre}. Completa el rango y guarda.`, 'info');
 }
 
-async function loadStaffMembers() {
+async function loadStaffMembers(silent = false) {
     const list = document.getElementById('staffAdminList');
     populateStaffRoleSelect();
     if (!list) return;
 
-    list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon"><i class="fa-solid fa-circle-notch fa-spin"></i></div><div class="empty-state-text">Cargando personal...</div></div>`;
+    // En refrescos automáticos se conserva la lista anterior: mostrar el
+    // spinner cada 12 s era el parpadeo más visible del Panel Admin.
+    if (!silent || !list.children.length) {
+        list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon"><i class="fa-solid fa-circle-notch fa-spin"></i></div><div class="empty-state-text">Cargando personal...</div></div>`;
+        lastStaffAdminHtml = '';
+    }
 
     const hidden = staffReadHidden();
     const localMembers = staffReadLocal().filter((member) => !hidden.has(String(member.uid)));
@@ -3234,19 +3344,27 @@ function bootAuthListener() {
         });
     }
 
+    if (adminAuthListenerBound) return true;
+
     if (!window.firebaseAuth || !window.onAuthStateChanged) {
         showGateError('Inicializando autenticación...');
         return false;
     }
+    adminAuthListenerBound = true;
 
+    // DiscordAuth entrega la sesión cacheada y luego la revalidada: sin este
+    // debounce el gate/panel se mostraba dos veces en el arranque.
     window.onAuthStateChanged(window.auth, (user) => {
-        handleAuthStateChange(user).catch((err) => {
-            console.error('Error validando acceso admin:', err);
-            if (gateMessage) {
-                gateMessage.textContent = 'No se pudo validar tu acceso al panel.';
-                gateMessage.style.color = 'red';
-            }
-        });
+        clearTimeout(adminAuthDebounceTimer);
+        adminAuthDebounceTimer = setTimeout(() => {
+            handleAuthStateChange(user).catch((err) => {
+                console.error('Error validando acceso admin:', err);
+                if (gateMessage) {
+                    gateMessage.textContent = 'No se pudo validar tu acceso al panel.';
+                    gateMessage.style.color = 'red';
+                }
+            });
+        }, 60);
     });
 
     return true;
@@ -3359,7 +3477,11 @@ function renderRoleAssignment() {
     if (!container) return;
     const R = window.PanterRoles;
     if (!R) {
-        container.innerHTML = '<div class="empty-state">Cargando rangos...</div>';
+        const emptyHtml = '<div class="empty-state">Cargando rangos...</div>';
+        if (emptyHtml !== lastAssignmentHtml) {
+            container.innerHTML = emptyHtml;
+            lastAssignmentHtml = emptyHtml;
+        }
         return;
     }
     const options = ['<option value="">— Elegir usuario —</option>']
@@ -3367,7 +3489,7 @@ function renderRoleAssignment() {
             `<option value="${staffEscape(account.uid)}">${staffEscape(account.nombre)}${account.email ? ' · ' + staffEscape(account.email) : ''}</option>`
         )).join('');
 
-    container.innerHTML = R.orderedRoleIds().map(roleId => {
+    const html = R.orderedRoleIds().map(roleId => {
         const def = R.get(roleId);
         const people = assignmentMembers.filter(member => R.normalize(member.role) === roleId);
         const chips = people.length
@@ -3393,11 +3515,32 @@ function renderRoleAssignment() {
                 <div class="ps-assign-people">${chips}</div>
             </section>`;
     }).join('');
+
+    if (html === lastAssignmentHtml) return;
+
+    // Conservar selección, foco y scroll aunque haya un cambio real.
+    const active = document.activeElement;
+    const focusedRole = active && active.tagName === 'SELECT'
+        ? active.getAttribute('data-assign-select') : '';
+    const focusedValue = focusedRole ? active.value : '';
+    const scrollTop = container.scrollTop;
+
+    container.innerHTML = html;
+    lastAssignmentHtml = html;
+
+    if (focusedRole) {
+        const select = container.querySelector(`[data-assign-select="${focusedRole}"]`);
+        if (select) {
+            if (focusedValue) select.value = focusedValue;
+            select.focus();
+        }
+    }
+    container.scrollTop = scrollTop;
 }
 
-async function refreshAssignment() {
+async function refreshAssignment(silent = false) {
     await loadStaffDirectory();
-    await loadStaffMembers();
+    await loadStaffMembers(silent);
 
     // Deduplica los miembros por correo/nombre (evita 3 «Fénix» con uids
     // distintos). Se conserva el de mayor rango y el que tenga avatar.
@@ -3902,7 +4045,7 @@ function startAssignmentRealtime() {
     try {
         assignmentUnsub = window.onSnapshot(
             window.collection(window.db, STAFF_COLLECTION),
-            () => refreshAssignment(),
+            () => refreshAssignment(true),
             err => console.warn('[Personal] Suscripción de equipo no disponible:', err)
         );
         window.addEventListener('pagehide', () => {
@@ -3939,17 +4082,17 @@ function bindRoleAssignment() {
         }
     });
     window.addEventListener('storage', (event) => {
-        if (event.key === STAFF_LOCAL_KEY || event.key === STAFF_HIDDEN_KEY) refreshAssignment();
+        if (event.key === STAFF_LOCAL_KEY || event.key === STAFF_HIDDEN_KEY) refreshAssignment(true);
     });
     document.addEventListener('panter:roles-config', () => renderRoleAssignment());
-    document.addEventListener('firebaseReady', () => refreshAssignment());
+    document.addEventListener('firebaseReady', () => refreshAssignment(true));
     // Fuente compartida: cualquier cambio de rango hecho en otra vista
     // (o en otra pestaña) se refleja aquí sin recargar.
     let staffRefreshTimer = null;
     document.addEventListener('panter:staff-changed', () => {
         clearTimeout(staffRefreshTimer);
         staffRefreshTimer = setTimeout(() => {
-            refreshAssignment().catch(e => console.warn('[Personal] No se pudo refrescar:', e));
+            refreshAssignment(true).catch(e => console.warn('[Personal] No se pudo refrescar:', e));
         }, 120);
     });
 }

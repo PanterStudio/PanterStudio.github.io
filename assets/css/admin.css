@@ -57,7 +57,6 @@ body.admin-page {
   border-radius: 24px;
   backdrop-filter: blur(20px);
   box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  animation: fadeIn 0.4s ease-out;
 }
 
 .admin-gate .admin-logo {
@@ -333,7 +332,6 @@ body.admin-page {
 /* Tab Switching Panels */
 .tab-pane {
   display: none;
-  animation: fadeIn 0.25s ease-out;
 }
 
 .tab-pane.active {
@@ -550,7 +548,6 @@ body.admin-page {
 .admin-welcome-card {
   text-align: center;
   padding: 3rem;
-  animation: pulseWelcome 2s infinite alternate;
 }
 
 .admin-welcome-kicker {

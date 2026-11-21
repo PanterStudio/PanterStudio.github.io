@@ -231,7 +231,6 @@
     border-left: 2px solid var(--ps-org-color);
     border-radius: 11px;
     transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-    animation: ps-card-in .4s both;
 }
 .ps-org-person:hover {
     transform: translateY(-2px);

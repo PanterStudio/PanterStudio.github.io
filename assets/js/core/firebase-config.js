@@ -742,6 +742,40 @@
        para que un único sondeo sirva a todos. */
     const sharedSnapshotChannels = new Map();
 
+    /* El polling devuelve el MISMO documento cada 4/12 s. Sin comparar antes
+       de emitir, todos los módulos repintaban su lista completa y la web
+       "parpadeaba" aunque no hubiera cambios reales. Serialización estable
+       (claves ordenadas) para que el orden de las propiedades no cuente como
+       cambio. */
+    function stableSerialize(value) {
+        if (value === null || typeof value !== 'object') {
+            const json = JSON.stringify(value);
+            return json === undefined ? 'null' : json;
+        }
+        if (Array.isArray(value)) {
+            return '[' + value.map(stableSerialize).join(',') + ']';
+        }
+        return '{' + Object.keys(value).sort().map(key =>
+            JSON.stringify(key) + ':' + stableSerialize(value[key])
+        ).join(',') + '}';
+    }
+
+    function snapshotFingerprint(snap) {
+        if (!snap) return 'null';
+        if (Array.isArray(snap.docs)) {
+            return 'col|' + snap.docs.map(docSnap => {
+                let data = null;
+                try { data = docSnap.data(); } catch (e) { data = null; }
+                return stableSerialize([docSnap.id, data]);
+            }).join('|');
+        }
+        let data = null;
+        try {
+            data = (typeof snap.exists === 'function' && snap.exists()) ? snap.data() : null;
+        } catch (e) { data = null; }
+        return 'doc|' + String(snap.id || '') + '|' + stableSerialize(data);
+    }
+
     function snapshotTargetKey(target) {
         if (!target) return 'none';
         if (target.__type === 'doc') return 'doc|' + target.collection + '|' + target.id;
@@ -764,6 +798,7 @@
 
         const listeners = new Set();
         let lastSnapshot = null;
+        let lastFingerprint = null;
         let hasSnapshot = false;
         let emitTimer = null;
 
@@ -786,6 +821,10 @@
                     ? await getDocImpl(target)
                     : await getDocsImpl(target);
                 if (!listeners.size) return;
+                const fingerprint = snapshotFingerprint(snap);
+                // Sólo repintar cuando el dato cambió de verdad.
+                if (hasSnapshot && fingerprint === lastFingerprint) return;
+                lastFingerprint = fingerprint;
                 lastSnapshot = snap;
                 hasSnapshot = true;
                 broadcast(snap, null);

@@ -269,6 +269,17 @@
     }
 
     let lastNotifyKey = '';
+    let lastPaletteKey = '';
+
+    function currentPaletteKey() {
+        try {
+            const C = global.PanterRoleColors;
+            if (!C || !Array.isArray(C.IDS)) return '';
+            return C.IDS.map(id => String(C.colorFor(id))).join('|');
+        } catch (e) {
+            return '';
+        }
+    }
 
     /**
      * Emite el cambio SÓLO si el roster realmente cambió. `refresh()` puede
@@ -289,13 +300,17 @@
             try { global.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail })); } catch (e) { /* noop */ }
             listeners.forEach(fn => { try { fn(detail); } catch (e) { /* noop */ } });
         }
-        // Las insignias se repintan siempre (puede haber cambiado la paleta
-        // aunque el roster sea idéntico).
-        try {
-            if (global.PanterRoleBadges && typeof global.PanterRoleBadges.refresh === 'function') {
-                global.PanterRoleBadges.refresh();
-            }
-        } catch (e) { /* noop */ }
+        // Las insignias se repintan sólo si cambió el roster O la paleta.
+        // Repintarlas en cada notify() era otro parpadeo periódico.
+        const paletteKey = currentPaletteKey();
+        if (changed || paletteKey !== lastPaletteKey) {
+            lastPaletteKey = paletteKey;
+            try {
+                if (global.PanterRoleBadges && typeof global.PanterRoleBadges.refresh === 'function') {
+                    global.PanterRoleBadges.refresh();
+                }
+            } catch (e) { /* noop */ }
+        }
     }
 
     function onChange(cb) {

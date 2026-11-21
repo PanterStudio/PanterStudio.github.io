@@ -482,7 +482,8 @@ nav a.active,
 }
 
 #mainContent {
-  animation: fadeIn 0.6s var(--ease-smooth);
+  /* Sin animación de entrada: los listados en vivo se repintan solos y
+     reiniciar el fade se percibía como parpadeo. */
 }
 
 @keyframes fadeIn {
@@ -492,11 +493,8 @@ nav a.active,
 
 section {
   margin-bottom: 4rem;
-  animation: fadeInUp 0.8s var(--ease-smooth) both;
+  /* La animación de entrada se eliminó por el mismo motivo que #mainContent. */
 }
-
-section:nth-child(2) { animation-delay: 0.1s; }
-section:nth-child(3) { animation-delay: 0.2s; }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }

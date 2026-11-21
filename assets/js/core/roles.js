@@ -513,7 +513,13 @@
                     const applied = applyRoleConfig(migrateRoleConfig(config));
                     roleConfigLoaded = true;
                     try {
-                        global.localStorage.setItem(ROLE_STORAGE_KEY, JSON.stringify(applied));
+                        // Escribir el MISMO valor cada 12 s disparaba un evento
+                        // `storage` en las demás pestañas y repintaba foro,
+                        // personal y admin sin ningún cambio real.
+                        const serializado = JSON.stringify(applied);
+                        if (global.localStorage.getItem(ROLE_STORAGE_KEY) !== serializado) {
+                            global.localStorage.setItem(ROLE_STORAGE_KEY, serializado);
+                        }
                     } catch (error) {
                         console.warn('[PanterRoles] No se pudo guardar la configuración local:', error);
                     }
@@ -775,16 +781,23 @@
     }
 
     function setDiscordConfig(config, persist) {
-        cachedConfig = mergeConfig(defaultConfig(), config || {});
-        if (persist !== false) {
+        const next = mergeConfig(defaultConfig(), config || {});
+        const serializado = JSON.stringify(next);
+        const cambio = serializado !== JSON.stringify(cachedConfig);
+        cachedConfig = next;
+        if (cambio && persist !== false) {
             try {
-                global.localStorage.setItem(STORAGE_KEY, JSON.stringify(cachedConfig));
+                global.localStorage.setItem(STORAGE_KEY, serializado);
             } catch (e) { /* storage no disponible */ }
         }
-        try {
-            global.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
-            document.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
-        } catch (e) { /* ignore */ }
+        // El polling entrega el mismo guild una y otra vez: emitir eventos
+        // sin cambios repintaba insignias y listas enteras cada 12 s.
+        if (cambio) {
+            try {
+                global.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
+                document.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
+            } catch (e) { /* ignore */ }
+        }
         return cachedConfig;
     }
 

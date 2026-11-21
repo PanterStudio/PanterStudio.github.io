@@ -279,7 +279,6 @@
         align-items: flex-start;
         gap: 12px;
         transition: all 0.2s;
-        animation: fadeIn 0.25s ease-out;
     }
     .idea-item:hover { background: rgba(255,255,255,0.04); border-color: rgba(0,176,255,0.2); }
     .idea-item.discarded { opacity: 0.4; }
@@ -810,6 +809,54 @@
     .ticket-report-table td { color: #e2e8f0; }
     .ticket-report-code { font-family: monospace; color: #7dd3fc; font-weight: 700; }
     .ticket-report-empty { color: var(--admin-text-muted, #8a99ad); font-size: .82rem; }
+
+    /* ── Estadísticas del equipo por rango ── */
+    .ticket-team-stats {
+        margin: 0 0 1.25rem; padding: 1rem; border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.07); background: rgba(2,6,23,.35);
+    }
+    .ticket-team-stats > h4 {
+        margin: 0 0 .85rem; font-size: .82rem; font-weight: 800;
+        color: #e2e8f0; display: flex; align-items: center; gap: .45rem;
+    }
+    .ticket-team-stats > h4 i { color: #7dd3fc; }
+    .ticket-role-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .7rem;
+    }
+    .ticket-role-stat {
+        border: 1px solid color-mix(in srgb, var(--ticket-role-color, #64748b) 32%, transparent);
+        border-left: 3px solid var(--ticket-role-color, #64748b);
+        border-radius: 12px; padding: .8rem .9rem; background: rgba(15,23,42,.55); min-width: 0;
+    }
+    .ticket-role-stat-head { display: flex; align-items: center; gap: .55rem; }
+    .ticket-role-icon {
+        width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--ticket-role-color, #64748b);
+        background: color-mix(in srgb, var(--ticket-role-color, #64748b) 14%, transparent);
+    }
+    .ticket-role-stat-head > div { flex: 1; min-width: 0; }
+    .ticket-role-stat-head strong { display: block; font-size: .8rem; color: #fff; }
+    .ticket-role-stat-head small { display: block; font-size: .66rem; color: var(--admin-text-muted, #8a99ad); }
+    .ticket-role-total {
+        font-size: 1.25rem; font-weight: 900; color: var(--ticket-role-color, #94a3b8); line-height: 1;
+    }
+    .ticket-role-bar {
+        height: 4px; margin: .7rem 0 .6rem; border-radius: 999px; overflow: hidden;
+        background: rgba(255,255,255,.07);
+    }
+    .ticket-role-bar span {
+        display: block; height: 100%; border-radius: inherit;
+        background: var(--ticket-role-color, #64748b);
+    }
+    .ticket-role-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+    .ticket-role-person {
+        display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+        font-size: .7rem; color: #cbd5e1;
+    }
+    .ticket-role-person b { color: #fff; font-size: .72rem; }
+    .ticket-role-person-empty { color: var(--admin-text-muted, #8a99ad); }
+    .ticket-role-note { margin: .7rem 0 0; font-size: .68rem; color: var(--admin-text-muted, #8a99ad); }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -1353,6 +1400,7 @@
                                 </button>
                             </div>
                             <p id="ticketReportSummary" class="ticket-report-summary" aria-live="polite">Cargando registro…</p>
+                            <div id="ticketTeamStats"></div>
                             <div id="ticketReportList" class="ticket-report-grid">
                                 <div class="ticket-report-empty">Cargando tickets…</div>
                             </div>
