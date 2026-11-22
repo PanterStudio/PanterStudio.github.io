@@ -226,7 +226,7 @@ function renderIdeas() {
                 <div class="idea-title">${idea.title}</div>
                 ${idea.body ? `<div class="idea-body">${idea.body}</div>` : ''}
                 <div class="idea-meta">
-                    <span class="kanban-tag" style="font-size:0.65rem; padding:2px 7px; border-radius:100px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:var(--admin-text-secondary);">${icon} ${idea.category}</span>
+                    <span class="kanban-tag" style="font-size:0.65rem; padding:2px 7px; border-radius:7px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:var(--admin-text-secondary);">${icon} ${idea.category}</span>
                     <span style="font-size:0.7rem; color:var(--admin-text-muted);">${date}</span>
                     ${idea.liked ? '<span style="font-size:0.7rem; color:#f472b6;"><i class="fa-solid fa-heart" style="color:#ef4444" aria-hidden="true"></i> Me gusta</span>' : ''}
                     ${idea.discarded ? '<span style="font-size:0.7rem; color:#64748b;"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Descartada</span>' : ''}

@@ -841,7 +841,7 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border-radius: var(--radius-full);
+    border-radius: 8px;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.1);
     color: var(--text-primary);
@@ -1123,7 +1123,7 @@
     font-weight: 800;
     letter-spacing: .03em;
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid #94a3b866;
     color: #94a3b8;
     background: #94a3b81f;
@@ -1355,7 +1355,7 @@
   .rdm-status {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--radius-full);
+    border-radius: 7px;
     font-size: .7rem;
     font-weight: 800;
   }
@@ -1951,6 +1951,12 @@
     .pb.sec:hover {
     background: rgba(255,255,255,0.05);
     border-color: var(--text-primary);
+  }
+  /* Rangos e insignias: bordes compactos en todo Perfil */
+  .bp, .ref-tier-badge, .rdm-status { border-radius: 7px; }
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+    .bp, .ref-tier-badge, .rdm-status { border-radius: 6px; }
   }
   </style>
 

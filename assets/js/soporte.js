@@ -464,12 +464,12 @@ function getEstado(name) {
 
 function estadoBadge(estado) {
     const e = getEstado(estado);
-    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:0.72rem;font-weight:700;background:${e.bg};color:${e.color};border:1px solid ${e.color}40;"><i class="${e.faIcon}" aria-hidden="true"></i>${e.label}</span>`;
+    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:7px;font-size:0.72rem;font-weight:700;background:${e.bg};color:${e.color};border:1px solid ${e.color}40;"><i class="${e.faIcon}" aria-hidden="true"></i>${e.label}</span>`;
 }
 
 function prioridadBadge(prio) {
     const p = getPrioridad(prio);
-    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:0.72rem;font-weight:700;background:${p.bg};color:${p.color};"><i class="${p.faIcon}" aria-hidden="true"></i>${p.label}</span>`;
+    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:7px;font-size:0.72rem;font-weight:700;background:${p.bg};color:${p.color};"><i class="${p.faIcon}" aria-hidden="true"></i>${p.label}</span>`;
 }
 
 /** Insignia visible cuando Soporte elevó el ticket a otra área.
@@ -738,7 +738,7 @@ function colorTextoContraste(hex) {
 function rolBadgeHtml(rol) {
     const def = obtenerRolBadge(rol);
     const texto = colorTextoContraste(def.color);
-    return `<span class="ps-ticket-role-badge" data-role="${def.id}" title="Rol: ${escapeHtmlSoporte(def.label)}" style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:100px;font-size:0.62rem;font-weight:800;letter-spacing:.35px;text-transform:uppercase;line-height:1.5;color:${texto};background:${def.color};border:1px solid ${def.color};"><i class="${def.icon}" aria-hidden="true"></i><span>${escapeHtmlSoporte(def.label)}</span></span>`;
+    return `<span class="ps-ticket-role-badge" data-role="${def.id}" title="Rol: ${escapeHtmlSoporte(def.label)}" style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:7px;font-size:0.62rem;font-weight:800;letter-spacing:.35px;text-transform:uppercase;line-height:1.5;color:${texto};background:${def.color};border:1px solid ${def.color};"><i class="${def.icon}" aria-hidden="true"></i><span>${escapeHtmlSoporte(def.label)}</span></span>`;
 }
 
 /* ── Identidad de los mensajes del chat ────────────────────────

@@ -282,7 +282,7 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
   font-size: 0.72rem;
   text-transform: uppercase;
   padding: 3px 8px;
-  border-radius: 100px;
+  border-radius: 7px;
 }
 
 /* Stats Cards Grid */
@@ -507,7 +507,7 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
   font-weight: 700;
   font-size: 0.75rem;
   padding: 4px 10px;
-  border-radius: 100px;
+  border-radius: 6px;
   display: inline-block;
 }
 
@@ -1038,7 +1038,7 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
 .accounts-count-badge {
   background: rgba(0,176,255,0.08);
   border: 1px solid rgba(0,176,255,0.2);
-  border-radius: 100px;
+  border-radius: 6px;
   color: var(--color-primary-light);
   font-size: 0.75rem;
   font-weight: 800;
@@ -1123,7 +1123,7 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
   font-size: 0.62rem;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 100px;
+  border-radius: 5px;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.08);
   color: var(--admin-text-secondary);
@@ -1133,7 +1133,7 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
   font-size: 0.68rem;
   font-weight: 800;
   padding: 4px 10px;
-  border-radius: 100px;
+  border-radius: 7px;
   border: 1px solid;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1283,4 +1283,13 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
   .account-role-row { flex-direction: column; }
   .account-save-btn { width: 100%; text-align: center; }
   .accounts-search-input { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .admin-sidebar-overlay { left: 0 !important; }
+  .dashboard-content { padding-left: .6rem !important; padding-right: .6rem !important; padding-bottom: .6rem !important; }
+  .admin-table { min-width: 0 !important; display: block; overflow-x: auto; }
+  .admin-table th, .admin-table td { padding: .45rem .5rem !important; font-size: .78rem !important; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: .5rem !important; }
+  .admin-card { padding: .9rem !important; border-radius: 12px !important; }
+  .form-input, .form-textarea, .form-select { font-size: 16px !important; }
 }

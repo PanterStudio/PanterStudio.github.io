@@ -65,7 +65,7 @@
     gap: 7px;
     margin-top: .15rem;
     padding: 5px 12px;
-    border-radius: 100px;
+    border-radius: 7px;
     font-size: .7rem;
     font-weight: 700;
     color: #6ee7b7;
@@ -95,7 +95,7 @@
     align-items: center;
     gap: 7px;
     padding: 5px 13px;
-    border-radius: 100px;
+    border-radius: 7px;
     font-size: .72rem;
     font-weight: 700;
     color: #7dd3fc;
@@ -189,7 +189,7 @@
     align-items: center;
     gap: 6px;
     padding: 3px 11px;
-    border-radius: 100px;
+    border-radius: 7px;
     font-size: .68rem;
     font-weight: 800;
     color: #08111f;
@@ -201,7 +201,7 @@
     font-style: normal;
     font-size: .64rem;
     padding: 0 6px;
-    border-radius: 100px;
+    border-radius: 7px;
     background: rgba(0, 0, 0, .20);
 }
 .ps-org-tier-people {
@@ -290,7 +290,7 @@
 .ps-org-fallback-badge {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 100px;
+    border-radius: 7px;
     font-size: .6rem;
     font-weight: 800;
     color: var(--ps-org-color);
@@ -347,7 +347,7 @@
     .ps-org-person { grid-template-columns: 36px minmax(0, 1fr); column-gap: .5rem; }
     .ps-org-avatar { width: 36px; height: 36px; }
     .ps-org-name { font-size: .76rem; }
-    .ps-org-badge { transform: scale(.7); }
+    .ps-org-badge { transform: scale(.85); }
     .ps-org-person.is-big { width: 150px; }
     .ps-org-person.is-big .ps-org-avatar { width: 48px; height: 48px; }
 }

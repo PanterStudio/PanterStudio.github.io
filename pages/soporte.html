@@ -548,10 +548,34 @@
         text-transform: none; letter-spacing: 0; font-size: .7rem;
     }
 
+    /* Chat estilo WhatsApp: «mío» a la derecha, «del otro» a la izquierda.
+       Sólo geometría: los colores/bordes por rango siguen viniendo del JS. */
+    .comentario-item.sp-msg--mine {
+        justify-content: flex-end;
+        flex-direction: row-reverse;
+    }
+    .comentario-item.sp-msg--other {
+        justify-content: flex-start;
+    }
+    .comentario-item.sp-msg--mine .comentario-bubble,
+    .comentario-item.sp-msg--other .comentario-bubble {
+        flex: 0 1 min(78%, 520px);
+        max-width: min(78%, 520px);
+    }
+    .comentario-item.sp-msg--mine .comentario-bubble {
+        border-radius: 12px 12px 2px 12px;
+    }
+    .comentario-item.sp-msg--other .comentario-bubble {
+        border-radius: 12px 12px 12px 2px;
+    }
+    .comentario-item.sp-msg--mine .comentario-meta {
+        justify-content: flex-end;
+    }
+
     /* ── Insignia de ticket elevado a otra área ── */
     .sp-escalado-badge {
         display: inline-flex; align-items: center; gap: 5px;
-        padding: 2px 9px; border-radius: 100px;
+        padding: 2px 9px; border-radius: 7px;
         font-size: .68rem; font-weight: 800; letter-spacing: .03em;
         text-transform: uppercase; white-space: nowrap;
         color: var(--sp-escalado-color, #f59e0b);
@@ -707,7 +731,7 @@
     .sp-lang-badge {
         position: absolute; top: 16px; right: 16px;
         display: inline-flex; align-items: center; gap: 6px;
-        padding: 6px 11px; border-radius: 999px;
+        padding: 6px 11px; border-radius: 8px;
         background: rgba(255,255,255,.05);
         border: 1px solid rgba(255,255,255,.1);
         color: #e5e7eb; font-size: .72rem; font-weight: 800; letter-spacing: .08em;
@@ -818,6 +842,20 @@
         .sp-extra-btn { flex-direction: row; justify-content: center; gap: 10px; }
         .sp-extra-btn small { margin: 0; }
         .soporte-shell .sp-tab { flex: 1 0 auto; min-width: 110px; font-size: .76rem; }
+    }
+    @media (max-width: 640px) {
+        .soporte-shell { padding: 1rem !important; border-radius: 14px !important; }
+        .soporte-layout { grid-template-columns: 1fr !important; }
+        .soporte-shell .sp-tab { min-width: 0 !important; flex: 1 1 auto; padding: .5rem .4rem; font-size: .78rem; }
+        .sp-modal { width: calc(100% - 1rem) !important; margin: 0 .5rem !important; padding: 1rem !important; }
+        .comentario-bubble { padding: 8px 11px !important; }
+        .comentario-item.sp-msg--mine .comentario-bubble,
+        .comentario-item.sp-msg--other .comentario-bubble { max-width: 86% !important; }
+    }
+    @media (max-width: 480px) {
+        .comentario-avatar { width: 28px; height: 28px; }
+        .comentario-texto { font-size: .82rem; }
+        .soporte-shell .sp-stat strong { font-size: 1.15rem; }
     }
     </style>
 
@@ -1484,6 +1522,26 @@
         let staffTicketsUnsub = null;
         let pendingStaffTab = false;
         let onlineStaffAt = 0;
+
+        // El rango puede cambiar en vivo mientras el modal está abierto.
+        // Recalcularlo justo antes de pintar evita que el primer render use
+        // un `currentStaff` viejo (p. ej. `panter:roles-config` llega antes
+        // que `panter:staff-changed`).
+        function refreshCurrentStaff() {
+            const R = window.PanterRoles;
+            const S = window.PanterStaff;
+            let role = currentUserRole;
+            if (S && typeof S.resolveRoleFor === 'function' && currentUser) {
+                try { role = S.resolveRoleFor(currentUser) || 'usuario'; } catch (e) { /* se mantiene */ }
+            }
+            currentUserRole = role;
+            currentStaff = R
+                ? Boolean(R.isTicketStaff(role))
+                : Boolean(window.SoporteJS && window.SoporteJS.isStaff(role));
+            const staffTabBtn = document.getElementById('staffTabBtn');
+            if (staffTabBtn) staffTabBtn.hidden = !currentStaff;
+            return currentStaff;
+        }
 
         // ---- TABS ----
         document.querySelectorAll('.sp-tab').forEach(tab => {
@@ -2235,7 +2293,7 @@
                     return `<div class="sp-ticket-item" data-ticket-id="${escHtml(t.id)}" style="cursor:pointer;">
                         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
                             <strong style="color:#fff;font-size:.86rem;">${escHtml(t.titulo || 'Informe')}</strong>
-                            <span style="font-size:.7rem;font-weight:800;color:${color};border:1px solid ${color}55;background:${color}14;padding:3px 10px;border-radius:100px;">${escHtml(t.estado || 'Abierto')}</span>
+                            <span style="font-size:.7rem;font-weight:800;color:${color};border:1px solid ${color}55;background:${color}14;padding:3px 10px;border-radius:7px;">${escHtml(t.estado || 'Abierto')}</span>
                         </div>
                         <div style="font-size:.74rem;color:var(--text-muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;">
                             <span><i class="fa-solid fa-hashtag" aria-hidden="true"></i> ${escHtml(t.codigo)}</span>
@@ -2425,6 +2483,7 @@
 
         async function renderComentariosList(comentarios) {
             const list = document.getElementById('comentariosList');
+            refreshCurrentStaff();
             if (!comentarios || !comentarios.length) {
                 list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Sin comentarios aún.</p></div>';
                 return;
@@ -2511,8 +2570,13 @@
             );
             // El color sale de la paleta oficial (hex sanitizado).
             const color = /^#[0-9a-f]{3,8}$/i.test(id.color) ? id.color : '#94a3b8';
+            // «Mío» = el lado de quien mira: staff ve el staff a la derecha;
+            // usuario ve el usuario a la derecha. Se usa la MISMA señal que
+            // ya decide nombre/insignia/avatar (id.esStaffMsg).
+            const esMio = verComoStaff ? id.esStaffMsg : !id.esStaffMsg;
             div.className = 'comentario-item'
-                + (id.anonimo ? ' staff-anonimo' : (id.esStaffMsg ? ' staff' : ''));
+                + (id.anonimo ? ' staff-anonimo' : (id.esStaffMsg ? ' staff' : ''))
+                + (esMio ? ' sp-msg--mine' : ' sp-msg--other');
 
             const avatarStyle = id.anonimo
                 ? ` style="color:${color};border-color:${color}66;background:${color}18;"`

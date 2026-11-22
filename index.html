@@ -88,7 +88,7 @@
             padding: 5px 14px;
             background: rgba(0, 176, 255, 0.12);
             border: 1px solid var(--color-primary-light);
-            border-radius: 100px;
+            border-radius: 8px;
             font-size: 0.75rem;
             font-weight: 800;
             color: var(--color-primary-light);
@@ -433,6 +433,22 @@
                 padding: 2rem 1.5rem;
             }
         }
+        @media (max-width: 640px) {
+            .index-hero-container {
+                padding: 1.5rem 1.1rem !important;
+                gap: 1.25rem !important;
+                border-radius: 16px !important;
+                margin-bottom: 1.5rem;
+            }
+            .stats-counter-strip { grid-template-columns: repeat(2, 1fr) !important; gap: .65rem !important; }
+            .stat-card { padding: 1rem .8rem !important; border-radius: 14px; }
+            .stat-card-number { font-size: 1.7rem !important; }
+            .hero-badge-tag { padding: 4px 10px; letter-spacing: .04em; }
+        }
+        @media (max-width: 480px) {
+            .index-hero-container { padding: 1.2rem .9rem !important; }
+            .stats-counter-strip { grid-template-columns: 1fr !important; }
+        }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -674,7 +690,7 @@
                 <img decoding="async" fetchpriority="high" width="1015" height="455" src="recursos/imagenes/garage.jpg" alt="Nuestra Tierra Simulator Garage" class="hero-media-img">
                 <div class="hero-media-overlay-badge">
                     <span style="font-size: 0.8rem; font-weight: 700; color: #ffffff;"><i class="fa-solid fa-truck" aria-hidden="true"></i> Simulación Móvil 3D</span>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 100px;">Lanzamiento Proximo</span>
+                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 8px;">Lanzamiento Proximo</span>
                 </div>
             </div>
         </section>
@@ -717,7 +733,7 @@
             <div class="beta-banner-left">
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
                     <span class="beta-banner-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> Convocatoria Abierta</span>
-                    <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 12px; border-radius:100px; display:inline-flex; align-items:center; gap:6px;">
+                    <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 12px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
                         <span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
                         <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers Inscritos</span>
                     </span>

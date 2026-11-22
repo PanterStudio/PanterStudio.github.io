@@ -247,7 +247,7 @@ header > p {
 .auth-role-badge {
   padding: 2px 8px;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-  border-radius: 20px;
+  border-radius: 7px;
   font-size: 0.65rem;
   font-weight: 800;
   color: white;
@@ -982,7 +982,7 @@ section {
   padding: 0.4rem 1rem;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 100px;
+  border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -2847,7 +2847,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   font-size: 0.65rem;
   font-weight: 800;
   padding: 2px 8px;
-  border-radius: 100px;
+  border-radius: 7px;
   margin-bottom: 0.5rem;
 }
 
@@ -3311,7 +3311,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   background: rgba(10, 14, 24, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 100px;
+  border-radius: 7px;
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--color-primary-light);
@@ -3567,7 +3567,7 @@ nav > .nav-right {
   gap: 5px;
   flex: 0 0 auto;
   padding: 6px 10px;
-  border-radius: 100px;
+  border-radius: 8px;
   border: 1px solid rgba(0, 176, 255, .35);
   background: rgba(0, 176, 255, .08);
   color: #7dd3fc;
@@ -3602,6 +3602,7 @@ nav > .nav-right {
   white-space: nowrap;
   font-size: 0.56rem;
   padding: 2px 6px;
+  border-radius: 6px;
   flex: 0 1 auto;
 }
 
