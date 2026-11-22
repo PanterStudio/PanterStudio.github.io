@@ -2188,14 +2188,14 @@ function preventScroll(side, isOpen) {
             }
         });
 
-        // Cerrar al pulsar un link del menú móvil
-        const mobileLinks = nav.querySelectorAll('.nav-mobile-menu a');
-        mobileLinks.forEach(function(link) {
-            link.addEventListener('click', function() {
-                nav.classList.remove('nav-open');
-                btn.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-            });
+        // Cerrar al pulsar cualquier link del menú móvil (incluidos los que
+        // se insertan después de initHamburger, como el enlace a Panel Admin).
+        nav.addEventListener('click', function(e) {
+            const link = e.target.closest && e.target.closest('.nav-mobile-menu a');
+            if (!link) return;
+            nav.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
         });
 
         // Cerrar con Escape

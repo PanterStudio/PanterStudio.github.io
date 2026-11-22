@@ -168,8 +168,12 @@
         }
     }
 
+    /**
+     * Estado inicial: el gate se retira para que la portada sea navegable.
+     * El botón "Iniciar sesión" sigue disponible en la barra superior.
+     */
     function renderGuest(message) {
-        lock();
+        unlock();
         setState('guest');
         renderProfile(null);
         setText(MESSAGES.guestTitle, MESSAGES.guestText);
@@ -187,9 +191,13 @@
         setStatus('Verificando membresía…');
     }
 
+    /**
+     * El visitante ve la portada igualmente; el aviso de acceso se muestra
+     * como estado del gate pero sin overlay bloqueante.
+     */
     function renderDenied(result) {
+        unlock();
         const user = result && result.user ? result.user : null;
-        lock();
         renderProfile(user);
         if (els.invite) els.invite.href = (result && result.inviteUrl) || INVITE_FALLBACK;
 
