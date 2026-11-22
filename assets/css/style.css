@@ -1557,11 +1557,16 @@ nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rota
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 16px 40px rgba(0,0,0,0.5);
   animation: menuDrop 0.3s var(--ease-elastic);
+  /* En pantallas bajas el drawer debe desplazarse, no salirse del viewport. */
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 998;
 }
 @keyframes menuDrop {
-  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { transform: translateY(-10px) scale(0.97); }
+  to   { transform: translateY(0) scale(1); }
 }
 nav.nav-open .nav-mobile-menu { display: flex; }
 
@@ -1620,6 +1625,8 @@ nav.nav-open .nav-mobile-menu { display: flex; }
     overflow: visible;
     position: sticky;
   }
+  .nav-left, .nav-right { min-width: 0; flex-shrink: 1; }
+  .nav-logo { min-width: 0; }
   .nav-logo span {
     font-size: 0.88rem;
     white-space: nowrap;
@@ -3653,4 +3660,62 @@ nav > .nav-right {
   .nav-logo span { max-width: 105px; font-size: 0.82rem; }
   .nav-brand-avatar-link { margin-left: 6px; }
   .nav-user-chevron { display: none; }
+}
+
+/* ========================================
+   FIX MÓVIL ADAPTATIVO — drawer y solapes
+   ======================================== */
+/* El drawer es un <nav> anidado: hereda width/margin/max-width del selector
+   `nav` global. Se neutraliza esa herencia para que siempre quede alineado
+   con la barra y no se encime con el contenido. */
+nav > .nav-mobile-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: .75rem;
+  box-sizing: border-box;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  z-index: 1001;
+}
+nav.nav-open > .nav-mobile-menu { display: flex; }
+nav > .nav-hamburger { position: relative; z-index: 1002; flex: 0 0 40px; }
+nav > .nav-right { min-width: 0; }
+
+@media (max-width: 640px) {
+  nav > .nav-mobile-menu { padding: .65rem; }
+  .nav-mobile-menu a,
+  .nav-mobile-menu .nav-dropdown-toggle { padding: .65rem .9rem; }
+  .nav-mobile-sub { padding-left: .6rem; }
+}
+
+@media (max-width: 360px) {
+  nav > .nav-mobile-menu { left: -.15rem; right: -.15rem; width: auto; }
+  .nav-logo span { max-width: 82px; font-size: .78rem; }
+  .nav-mobile-menu a,
+  .nav-mobile-menu .nav-dropdown-toggle { padding: .55rem .7rem; font-size: .9rem; }
+  .nav-mobile-sub { padding-left: .35rem; }
+}
+
+/* Contenido de inicio: Evita que el hero quede debajo de la nav sticky y
+   mantiene las tarjetas dentro del ancho disponible en móvil. */
+@media (max-width: 640px) {
+  .main-container { padding-top: 1.25rem !important; }
+  .index-hero-container,
+  .stats-counter-strip,
+  .novedades-live-banner,
+  .beta-recruitment-banner,
+  .features-grid { width: 100%; max-width: 100%; }
+  .stats-counter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 360px) {
+  .stats-counter-strip { grid-template-columns: 1fr !important; }
+  .stat-card { padding: .8rem .6rem !important; }
 }

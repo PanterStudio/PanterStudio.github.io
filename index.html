@@ -447,7 +447,20 @@
         }
         @media (max-width: 480px) {
             .index-hero-container { padding: 1.2rem .9rem !important; }
+            .stats-counter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .btn-novedades-action {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                white-space: normal;
+                text-align: center;
+                padding: 12px 14px;
+            }
+        }
+        @media (max-width: 360px) {
             .stats-counter-strip { grid-template-columns: 1fr !important; }
+            .stat-card { padding: .8rem .6rem !important; }
         }
     </style>
 
@@ -553,18 +566,20 @@
                 var status = document.getElementById('psAuthGateStatus');
                 if (status) status.textContent = 'Verificando tu acceso al servidor…';
                 window.setTimeout(function () {
-                    // Failsafe: si el motor de auth no llegó a cargar, no dejar
-                    // al usuario encerrado en el overlay. Nunca actúa si el
-                    // motor ya asumió el control (__psAuthGateReady) ni si el
-                    // overlay ya muestra un estado definitivo (no "verifying").
+                    // Failsafe: si la verificación no llega a una decisión,
+                    // liberar la portada. __psAuthGateReady sólo se marca en
+                    // unlock(), así que aquí sigue siendo válido como señal de
+                    // "aún no hay respuesta". Los estados guest/denied son
+                    // definitivos y no se tocan.
                     var card = gate.querySelector('.ps-auth-gate-card');
                     var stillVerifying = card && card.getAttribute('data-gate-state') === 'verifying';
                     if (!stillVerifying) return;
                     if (!window.__psAuthGateReady) {
                         gate.hidden = true;
                         document.documentElement.classList.remove('ps-auth-locked');
+                        document.body.style.overflow = '';
                     }
-                }, 9000);
+                }, 15000);
             }
         })();
     </script>

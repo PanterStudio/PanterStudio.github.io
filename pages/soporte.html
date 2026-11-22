@@ -857,6 +857,46 @@
         .comentario-texto { font-size: .82rem; }
         .soporte-shell .sp-stat strong { font-size: 1.15rem; }
     }
+    /* Ajustes adaptativos: tabs deslizables, modales sin doble inset y
+       contenido sin recortes en pantallas pequeñas. */
+    @media (max-width: 640px) {
+        .soporte-shell { overflow: visible; }
+        .soporte-shell .soporte-tabs {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .soporte-shell .soporte-tabs::-webkit-scrollbar { display: none; }
+        .soporte-shell .sp-tab {
+            flex: 0 0 auto;
+            min-width: max-content;
+            padding: .5rem .7rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #ticketModal.sp-modal-overlay,
+        #reporteModal.sp-modal-overlay {
+            padding: .5rem;
+            align-items: flex-start;
+        }
+        .sp-modal {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: .75rem !important;
+        }
+        .sp-modal-header, .sp-modal-body { padding: .9rem !important; }
+        .sp-modal-header { gap: .5rem; }
+        .sp-modal-header h3 { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 480px) {
+        .soporte-shell { padding: .8rem !important; }
+        .soporte-shell .sp-tab { font-size: .72rem; }
+    }
+    @media (max-width: 360px) {
+        .sp-modal-header { flex-wrap: wrap; }
+        .sp-extras-row { grid-template-columns: 1fr !important; }
+    }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">

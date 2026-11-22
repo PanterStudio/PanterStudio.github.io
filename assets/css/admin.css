@@ -1287,9 +1287,14 @@ body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
 @media (max-width: 480px) {
   .admin-sidebar-overlay { left: 0 !important; }
   .dashboard-content { padding-left: .6rem !important; padding-right: .6rem !important; padding-bottom: .6rem !important; }
-  .admin-table { min-width: 0 !important; display: block; overflow-x: auto; }
-  .admin-table th, .admin-table td { padding: .45rem .5rem !important; font-size: .78rem !important; }
+  .admin-table-scroll { overflow-x: auto; max-width: 100%; }
+  .admin-table { display: table !important; min-width: 520px !important; width: max-content; }
+  .admin-table th, .admin-table td { padding: .45rem .5rem !important; font-size: .78rem !important; white-space: nowrap; }
   .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: .5rem !important; }
   .admin-card { padding: .9rem !important; border-radius: 12px !important; }
   .form-input, .form-textarea, .form-select { font-size: 16px !important; }
+}
+@media (max-width: 360px) {
+  .stats-grid { grid-template-columns: 1fr !important; }
+  .admin-table { min-width: 460px !important; }
 }

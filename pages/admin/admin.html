@@ -858,10 +858,28 @@
     .ticket-role-person-empty { color: var(--admin-text-muted, #8a99ad); }
     .ticket-role-note { margin: .7rem 0 0; font-size: .68rem; color: var(--admin-text-muted, #8a99ad); }
     @media (max-width: 480px) {
-        #ticketReportTable { min-width: 0 !important; }
+        #ticketReportTable { min-width: 560px !important; }
         .ticket-report-table { font-size: .68rem !important; }
         .admin-table-scroll { border-radius: 8px; }
         input, select, textarea { font-size: 16px !important; }
+    }
+    /* Las tablas se deslizan en su contenedor; no se convierten en block
+       porque eso desalinea celdas y provoca el solape en móvil. */
+    @media (max-width: 640px) {
+        .admin-table-scroll { overflow-x: auto; max-width: 100%; }
+        .admin-table {
+            display: table !important;
+            min-width: 560px !important;
+            width: max-content;
+            table-layout: auto;
+        }
+        .admin-welcome-card { padding: 1.2rem; }
+        .admin-welcome h2 { font-size: 1.6rem; }
+    }
+    @media (max-width: 360px) {
+        .admin-table, #ticketReportTable { min-width: 460px !important; }
+        .admin-mobile-toggle { width: 36px; height: 36px; }
+        .content-header { gap: .5rem; }
     }
     </style>
 

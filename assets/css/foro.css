@@ -440,8 +440,19 @@
 @media (max-width: 480px) {
     .foro-hero h1 { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; }
     .foro-topic-row { grid-template-columns: 30px minmax(0,1fr) !important; gap: .5rem; }
+    /* La fila tiene 3 celdas en el DOM; en 2 columnas la de respuestas
+       sobrante crea una fila implícita y se pisa con la siguiente. */
+    .foro-topic-row > .foro-topic-cell:not(.vistas) { display: none; }
+    .foro-topic-title { min-width: 0; overflow-wrap: anywhere; }
     .foro-more-menu { min-width: 150px !important; }
     .foro-emoji-panel { width: 100% !important; max-width: 244px; }
     .foro-author-badge { transform: scale(.9) !important; }
     input, select, textarea { font-size: 16px !important; }
+}
+@media (max-width: 360px) {
+    .foro-topic-row { padding: .6rem .7rem; gap: .4rem; }
+    .foro-topic-ico { width: 28px; height: 28px; }
+    .foro-more-menu { min-width: 0 !important; width: min(150px, 62vw) !important; }
+    .foro-sticky-actions { flex-wrap: wrap; }
+    .foro-breadcrumb .current { max-width: 46vw; }
 }

@@ -64,6 +64,11 @@
     function unlock() {
         gate.hidden = true;
         document.documentElement.classList.remove('ps-auth-locked');
+        // El hamburger de script.js también puede dejar overflow inline.
+        // Al liberar el gate debe restaurarse el scroll sí o sí.
+        document.body.style.overflow = '';
+        // Ready debe significar "el gate tomó una decisión", no "el script
+        // empezó a cargar", para que el failsafe inline siga pudiendo actuar.
         window.__psAuthGateReady = true;
     }
 
@@ -296,9 +301,9 @@
 
     function bind() {
         window.__psAuthGateBound = true;
-        // El motor de auth ya está activo: el failsafe inline de index.html no
-        // debe retirar el overlay por su cuenta. Solo unlock() decide.
-        window.__psAuthGateReady = true;
+        // No marcar __psAuthGateReady aquí: si la verificación se cuelga, el
+        // failsafe inline debe poder retirar el overlay. Solo unlock() marca
+        // el gate como resuelto.
 
         // Sincronización inicial ÚNICA del roster de rangos.
         const S = window.PanterStaff;

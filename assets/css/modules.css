@@ -950,7 +950,10 @@ html.ps-auth-locked body {
     background: rgba(4, 7, 13, 0.82);
     -webkit-backdrop-filter: blur(14px) saturate(120%);
     backdrop-filter: blur(14px) saturate(120%);
-    animation: ps-gate-fade 0.35s ease both;
+    /* Sin fade de opacidad: en móvil/pestañas en segundo plano la animación
+       puede quedarse en el frame 0 y dejar el gate invisible pero capturando
+       clics. El overlay debe ser visible desde el primer paint. */
+    animation: none;
 }
 
 .ps-auth-gate[hidden] {
@@ -1242,14 +1245,11 @@ html.ps-auth-locked body {
 .ps-auth-gate-spinner span:nth-child(2) { animation-delay: 0.15s; }
 .ps-auth-gate-spinner span:nth-child(3) { animation-delay: 0.3s; }
 
-@keyframes ps-gate-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
+/* La tarjeta sólo anima transform: si el navegador pausa la animación, el
+   contenido sigue legible (no se queda con opacity:0). */
 @keyframes ps-gate-rise {
-    from { opacity: 0; transform: translateY(16px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { transform: translateY(16px) scale(0.985); }
+    to { transform: translateY(0) scale(1); }
 }
 
 @keyframes ps-gate-pulse {
@@ -1338,4 +1338,17 @@ html.ps-auth-locked body {
     .btn { min-height: 40px; }
     .card { padding: .9rem !important; }
     h1 { letter-spacing: -.02em; }
+}
+
+/* Gate de acceso: tarjeta adaptada a móviles estrechos, sin ocultarla. */
+@media (max-width: 640px) {
+    .ps-auth-gate { padding: .75rem !important; }
+    .ps-auth-gate-card { width: 100%; max-width: 420px; border-radius: 18px; }
+    .ps-auth-gate-actions { flex-direction: column; }
+    .ps-auth-gate-btn { width: 100%; }
+    html.ps-auth-locked body { overscroll-behavior: contain; }
+}
+@media (max-width: 360px) {
+    .ps-auth-gate-card { padding: 1.1rem .85rem !important; }
+    .ps-auth-gate-text { font-size: .8rem !important; }
 }
