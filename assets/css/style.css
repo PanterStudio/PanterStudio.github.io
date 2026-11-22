@@ -333,6 +333,40 @@ nav {
   box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.06);
 }
 
+/* ── Scrollbar global (acorde a la paleta Panter) ─────────────── */
+/* Firefox */
+html, body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.38) rgba(255, 255, 255, 0.04);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.34) rgba(255, 255, 255, 0.03);
+}
+
+/* Chromium / Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.55), rgba(64, 196, 255, 0.30));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.78), rgba(64, 196, 255, 0.48));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* La nav y las pestañas deslizables siguen sin barra visible */
 nav::-webkit-scrollbar { display: none; }
 
 .nav-left, .nav-right {
@@ -845,16 +879,28 @@ section {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Scrollbar personalizado para modales */
-.promo-content::-webkit-scrollbar, .auth-modal-card::-webkit-scrollbar {
-  width: 8px;
+/* Scrollbar de modales: mismo estilo que el global, un poco más estrecho */
+.promo-content::-webkit-scrollbar,
+.auth-modal-card::-webkit-scrollbar,
+.username-modal-card::-webkit-scrollbar { width: 8px; height: 8px; }
+.promo-content::-webkit-scrollbar-track,
+.auth-modal-card::-webkit-scrollbar-track,
+.username-modal-card::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+.promo-content::-webkit-scrollbar-thumb,
+.auth-modal-card::-webkit-scrollbar-thumb,
+.username-modal-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.55), rgba(64, 196, 255, 0.30));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
 }
-.promo-content::-webkit-scrollbar-track { background: transparent; }
-.promo-content::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.1);
-  border-radius: 4px;
+.promo-content::-webkit-scrollbar-thumb:hover,
+.auth-modal-card::-webkit-scrollbar-thumb:hover,
+.username-modal-card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.78), rgba(64, 196, 255, 0.48));
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
-.promo-content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
 
 .promo-close, .auth-modal-close {
   position: absolute;
@@ -2519,6 +2565,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
     padding-bottom: 5px;
     scrollbar-width: none;
 }
+.store-tabs::-webkit-scrollbar { display: none; }
 .store-tab {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);

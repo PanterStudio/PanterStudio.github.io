@@ -1207,14 +1207,16 @@
                             </div>
 
                             <!-- ASIGNACIÓN POR RANGO -->
-                            <div class="ps-assign-intro">
-                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                                Elige un rango, selecciona un usuario en la lista y pulsa <strong>Agregar</strong>.
-                                Las personas aparecen aquí mismo y en el árbol de <strong>Personal</strong> al instante.
-                            </div>
-                            <div id="staffAssignMsg" class="ps-assign-msg" aria-live="polite"></div>
-                            <div id="roleAssignmentList" class="ps-assign-list">
-                                <div class="empty-state">Cargando rangos y usuarios...</div>
+                            <div id="roleAssignmentPanel">
+                                <div class="ps-assign-intro">
+                                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                    Elige un rango, selecciona un usuario en la lista y pulsa <strong>Agregar</strong>.
+                                    Las personas aparecen aquí mismo y en el árbol de <strong>Personal</strong> al instante.
+                                </div>
+                                <div id="staffAssignMsg" class="ps-assign-msg" aria-live="polite"></div>
+                                <div id="roleAssignmentList" class="ps-assign-list">
+                                    <div class="empty-state">Cargando rangos y usuarios...</div>
+                                </div>
                             </div>
 
                             <!-- Códigos de referido de Creadores de Contenido -->
@@ -1239,7 +1241,7 @@
                             </section>
 
                             <!-- Alta manual: plegada, para usuarios que no estén en la lista -->
-                            <details class="ps-admin-collapsible ps-assign-manual">
+                            <details class="ps-admin-collapsible ps-assign-manual" id="staffManualTools">
                                 <summary><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Alta manual <small>(si el usuario no aparece en el desplegable)</small></summary>
                                 <div class="ps-staff-picker">
                                     <label for="staffUserPicker">Elegir una cuenta registrada (opcional)</label>
@@ -1287,7 +1289,7 @@
                             </details>
 
                             <!-- Herramientas avanzadas: plegadas para mantener el panel simple -->
-                            <details class="ps-admin-collapsible">
+                            <details class="ps-admin-collapsible" id="roleAdvancedTools">
                                 <summary><i class="fa-solid fa-sliders" aria-hidden="true"></i> Herramientas avanzadas <small>(paleta de roles y servidor Discord)</small></summary>
 
                             <!-- Gestor de roles y colores -->
@@ -1360,7 +1362,7 @@
                                 </form>
                             </section>
 
-                            <div class="ps-discord-map">
+                            <div class="ps-discord-map" id="discordServerConfig">
                                 <h4><i class="fa-brands fa-discord" aria-hidden="true"></i> Servidor oficial de Discord</h4>
                                 <p>La pertenencia al servidor se usa <strong>sólo</strong> para validar el acceso a la web. Los rangos se asignan por correo (Director) o manualmente en <strong>Panel Admin → Personal</strong>. Ningún rol, ID o permiso de Discord otorga <strong>ADMIN / OWNER</strong>.</p>
                                 <div class="ps-admin-grid">

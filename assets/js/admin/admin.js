@@ -80,6 +80,7 @@ let welcomeTimer = null;
 let hasPlayedWelcome = false;
 let ceoUsersList = [];
 let currentUser = null;
+let currentAdminRole = 'usuario';
 let adminAuthListenerBound = false;
 let adminAuthDebounceTimer = null;
 
@@ -156,6 +157,51 @@ function getRoleLabel(role) {
 function canRoleAccessPanel(role) {
     if (window.PanterRoles) return window.PanterRoles.canAccessAdminPanel(role);
     return PANEL_ACCESS_ROLES.has(normalizeRole(role));
+}
+
+/**
+ * Gestión de rangos = whitelist estricta, NO comparación genérica de
+ * prioridad. Así un rol personalizado con prioridad 999 no puede escalar.
+ * Sólo Administrador y Fundador/CEO pueden editar rangos (superiores o
+ * inferiores) o asignar rangos a otras personas.
+ */
+function esAdminOFundador(role = currentAdminRole) {
+    const id = normalizeRole(role);
+    return id === 'administrador' || id === 'founder_ceo';
+}
+
+function requireRoleEditPermission() {
+    if (esAdminOFundador()) return true;
+    const mensaje = 'Sólo Administrador o Fundador/CEO puede gestionar rangos.';
+    roleManagerSetMessage(mensaje, 'error');
+    assignSetMessage(mensaje, 'error');
+    staffSetMessage(mensaje, 'error');
+    staffDiscordSetMessage(mensaje, true);
+    return false;
+}
+
+function applyRoleEditPermissions(role) {
+    currentAdminRole = normalizeRole(role);
+    // Espejo para la capa de datos: evita bloquear una sesión guardada
+    // revalidada por el panel cuando DiscordAuth aún no expone el usuario.
+    window.__psAdminRole = currentAdminRole;
+
+    const editable = esAdminOFundador(currentAdminRole);
+    const toggles = [
+        'roleAdvancedTools',
+        'roleAssignmentPanel',
+        'staffManualTools'
+    ];
+    toggles.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = !editable;
+    });
+
+    // El listado del directorio se mantiene visible para el resto del staff,
+    // pero sin acciones de edición de rangos.
+    document.querySelectorAll('[data-staff-action]').forEach((btn) => {
+        btn.hidden = !editable;
+    });
 }
 
 function setCeoMessage(message, isError = false) {
@@ -1464,6 +1510,8 @@ function setupCeoTools(user, role) {
     if (sidebarAccountsTab) {
         sidebarAccountsTab.hidden = !isManager;
     }
+    // El gestor de rangos y las asignaciones son sólo para Admin/CEO.
+    applyRoleEditPermissions(role);
 }
 
 async function handleEmailPasswordLogin(emailInput, passwordInput) {
@@ -2669,6 +2717,7 @@ function buildStaffPayload(raw = {}) {
 }
 
 async function persistStaffMember(uid, payload) {
+    if (!requireRoleEditPermission()) return { record: null, local: false, error: new Error('sin permiso') };
     const now = new Date().toISOString();
     const record = Object.assign({ uid }, payload, {
         actualizadoEn: now,
@@ -2725,6 +2774,7 @@ function staffUidFromInput(value) {
 }
 
 async function saveStaffFromForm() {
+    if (!requireRoleEditPermission()) return;
     const nombreInput = document.getElementById('staffFieldNombre');
     const nombreRaw = String(nombreInput?.value || '').trim();
     const uidInput = document.getElementById('staffFieldUid');
@@ -2789,6 +2839,7 @@ async function saveStaffFromForm() {
 }
 
 async function deleteStaffMember(uid) {
+    if (!requireRoleEditPermission()) return { local: false, error: new Error('sin permiso') };
     let remoteError = null;
 
     if (window.db && window.fsDoc && window.setDoc) {
@@ -3083,6 +3134,7 @@ function collectRoleDraft() {
 }
 
 async function saveRoleFromEditor() {
+    if (!requireRoleEditPermission()) return;
     const R = window.PanterRoles;
     if (!R) {
         roleManagerSetMessage('El módulo de roles no está disponible.', 'error');
@@ -3134,6 +3186,7 @@ async function saveRoleFromEditor() {
 }
 
 async function deleteRoleFromEditor() {
+    if (!requireRoleEditPermission()) return;
     const R = window.PanterRoles;
     if (!R) return;
     const id = String(document.getElementById('roleEditorId')?.value || '').trim();
@@ -3176,6 +3229,7 @@ async function deleteRoleFromEditor() {
 }
 
 async function restoreOfficialRolePalette() {
+    if (!requireRoleEditPermission()) return;
     const R = window.PanterRoles;
     if (!R) return;
     if (!window.confirm('¿Restaurar los colores oficiales de los rangos base? Los roles personalizados conservarán su color.')) return;
@@ -3299,6 +3353,7 @@ async function loadDiscordRoleMapping() {
 }
 
 async function saveDiscordRoleMapping() {
+    if (!requireRoleEditPermission()) return;
     if (!window.PanterRoles) {
         staffDiscordSetMessage('El módulo de roles aún no está disponible.', true);
         return;
@@ -3988,6 +4043,7 @@ async function resetCreatorReferralCode() {
 }
 
 async function assignPerson(uid, role) {
+    if (!requireRoleEditPermission()) return;
     if (!uid || !role) return;
     const R = window.PanterRoles;
     const account = assignmentAccounts.find(item => String(item.uid) === String(uid)) || {};
@@ -4020,6 +4076,7 @@ async function assignPerson(uid, role) {
 }
 
 async function removeAssignedPerson(uid) {
+    if (!requireRoleEditPermission()) return;
     if (!uid) return;
     staffWriteLocal(staffReadLocal().filter(item => String(item.uid) !== String(uid)));
     staffHideUid(String(uid));

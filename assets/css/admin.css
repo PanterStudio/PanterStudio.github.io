@@ -26,7 +26,47 @@ body.admin-page {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  /* Firefox: versión oscura del scrollbar global */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.45) rgba(0, 0, 0, 0.4);
 }
+body.admin-page * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.38) rgba(0, 0, 0, 0.35);
+}
+
+/* Firefox: <html> es quien muestra la barra de la página */
+html { scrollbar-color: rgba(0, 176, 255, 0.45) rgba(0, 0, 0, 0.4); }
+
+/* Chromium / Safari: scrollbar del panel admin sobre fondo oscuro.
+   También se aplica a <html>, que es quien muestra la barra de la página. */
+html::-webkit-scrollbar,
+body.admin-page::-webkit-scrollbar,
+body.admin-page ::-webkit-scrollbar { width: 10px; height: 10px; }
+html::-webkit-scrollbar-track,
+body.admin-page::-webkit-scrollbar-track,
+body.admin-page ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb,
+body.admin-page::-webkit-scrollbar-thumb,
+body.admin-page ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.65), rgba(64, 196, 255, 0.34));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover,
+body.admin-page::-webkit-scrollbar-thumb:hover,
+body.admin-page ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.85), rgba(64, 196, 255, 0.52));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-corner,
+body.admin-page::-webkit-scrollbar-corner,
+body.admin-page ::-webkit-scrollbar-corner { background: transparent; }
 
 /* Background Glow */
 .admin-bg-glow {

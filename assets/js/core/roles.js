@@ -475,7 +475,31 @@
         return applyRoleConfig(migrateRoleConfig(config || defaultRoleConfig()));
     }
 
+    /* Defensa en profundidad: la UI del panel ya restringe la edición a
+       Administrador/Founder, pero las APIs públicas también deben negarla.
+       Se usa un espejo del rol resuelto por admin.js para no depender de que
+       DiscordAuth tenga una sesión activa en el momento del guardado. */
+    const ROLE_EDITOR_IDS = new Set(['founder_ceo', 'administrador']);
+    function puedeEditarRoles() {
+        // El panel admin ya resolvió el rango contra `equipo`; ese valor manda.
+        let role = global.__psAdminRole || '';
+        if (!role) {
+            try {
+                const S = global.PanterStaff;
+                const A = global.DiscordAuth;
+                const user = A && typeof A.getUser === 'function' ? A.getUser() : null;
+                if (S && typeof S.resolveRoleFor === 'function' && user) {
+                    role = S.resolveRoleFor(user);
+                }
+            } catch (e) { /* sin sesión resoluble */ }
+        }
+        return ROLE_EDITOR_IDS.has(normalize(role));
+    }
+
     async function saveRoleConfig(config) {
+        if (!puedeEditarRoles()) {
+            throw new Error('Sólo Administrador o Fundador/CEO puede editar rangos.');
+        }
         const incoming = Array.isArray(config) ? { roles: config } : (config || {});
         const applied = applyRoleConfig({
             version: ROLE_CONFIG_VERSION,
@@ -817,6 +841,9 @@
     }
 
     async function saveDiscordConfig(config) {
+        if (!puedeEditarRoles()) {
+            throw new Error('Sólo Administrador o Fundador/CEO puede editar la configuración del servidor.');
+        }
         const merged = setDiscordConfig(config);
         if (global.db && global.fsDoc && global.setDoc) {
             // Sin `merge`: así se limpian de una vez los campos heredados
