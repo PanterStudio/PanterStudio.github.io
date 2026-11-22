@@ -2170,22 +2170,78 @@ function preventScroll(side, isOpen) {
         const btn = document.querySelector('.nav-hamburger');
         if (!nav || !btn) return;
 
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            nav.classList.toggle('nav-open');
-            const isOpen = nav.classList.contains('nav-open');
-            btn.setAttribute('aria-expanded', isOpen);
-            // Bloquear scroll body mientras el menú está abierto
-            document.body.style.overflow = isOpen ? 'hidden' : '';
+        // Capa oscura detrás del drawer, igual que en el Panel Admin.
+        let overlay = document.getElementById('navMobileOverlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'nav-mobile-overlay';
+            overlay.id = 'navMobileOverlay';
+            document.body.appendChild(overlay);
+        }
+
+        // Iconos decorativos para que el drawer tenga la misma jerarquía
+        // visual que el sidebar del admin. Se omite si el enlace ya trae uno.
+        const icons = {
+            'inicio': 'fa-house',
+            'nuestra tierra': 'fa-gamepad',
+            'novedades': 'fa-newspaper',
+            'actualizaciones': 'fa-satellite-dish',
+            'galeria': 'fa-images',
+            'galería': 'fa-images',
+            'videos': 'fa-video',
+            'apoyanos': 'fa-heart',
+            'apóyanos': 'fa-heart',
+            'personal': 'fa-users',
+            'mi perfil': 'fa-user',
+            'soporte': 'fa-ticket',
+            'foro': 'fa-comments',
+            'panel admin': 'fa-gear'
+        };
+        nav.querySelectorAll('.nav-mobile-menu a, .nav-mobile-menu .nav-dropdown-toggle').forEach(function(link) {
+            if (link.querySelector('i')) return;
+            const label = (link.textContent || '').trim().toLowerCase();
+            const key = Object.keys(icons).find(function(k) { return label === k || label.indexOf(k + ' ') === 0; });
+            if (!key) return;
+            link.insertAdjacentHTML('afterbegin', '<i class="fa-solid ' + icons[key] + '" aria-hidden="true"></i> ');
         });
 
-        // Cerrar al hacer clic fuera del nav
-        document.addEventListener('click', function(e) {
-            if (!nav.contains(e.target)) {
-                nav.classList.remove('nav-open');
-                btn.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
+        // Cada página puede dar un z-index distinto al nav (Perfil, p. ej.,
+        // usa 799). La capa debe quedar justo debajo para no tapar el drawer
+        // ni los modales que sí deben ir por encima.
+        function syncOverlayDepth() {
+            const z = parseInt(getComputedStyle(nav).zIndex, 10);
+            overlay.style.zIndex = Number.isFinite(z) && z > 1 ? String(z - 1) : '998';
+        }
+        syncOverlayDepth();
+
+        function closeMenu() {
+            nav.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (nav.classList.contains('nav-open')) {
+                closeMenu();
+                return;
             }
+            nav.classList.add('nav-open');
+            btn.setAttribute('aria-expanded', 'true');
+            syncOverlayDepth();
+            overlay.classList.add('open');
+            // Bloquear scroll body mientras el menú está abierto
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Cerrar al hacer clic en la capa oscura o fuera del nav
+        document.addEventListener('click', function(e) {
+            if (overlay.contains(e.target)) {
+                closeMenu();
+                return;
+            }
+            if (!nav.contains(e.target)) closeMenu();
         });
 
         // Cerrar al pulsar cualquier link del menú móvil (incluidos los que
@@ -2193,18 +2249,12 @@ function preventScroll(side, isOpen) {
         nav.addEventListener('click', function(e) {
             const link = e.target.closest && e.target.closest('.nav-mobile-menu a');
             if (!link) return;
-            nav.classList.remove('nav-open');
-            btn.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
+            closeMenu();
         });
 
         // Cerrar con Escape
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && nav.classList.contains('nav-open')) {
-                nav.classList.remove('nav-open');
-                btn.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-            }
+            if (e.key === 'Escape' && nav.classList.contains('nav-open')) closeMenu();
         });
     }
 

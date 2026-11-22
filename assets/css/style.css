@@ -1515,24 +1515,31 @@ footer p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  width: 42px;
+  height: 42px;
+  background: rgba(11,14,20,0.92);
+  border: 1px solid rgba(0,176,255,0.25);
   border-radius: 10px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.2s;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transition: background 0.2s, border-color 0.2s;
   padding: 0;
 }
-.nav-hamburger:hover { background: rgba(0, 176, 255,0.15); border-color: var(--color-primary); }
+.nav-hamburger:hover,
+nav.nav-open .nav-hamburger {
+  background: rgba(0,176,255,0.15);
+  border-color: rgba(0,176,255,0.6);
+}
 .nav-hamburger span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
-  background: var(--text-primary);
+  background: #fff;
   border-radius: 2px;
-  transition: all 0.3s var(--ease-elastic);
+  transition: all 0.25s ease;
   transform-origin: center;
 }
 /* Estado abierto — X */
@@ -1552,6 +1559,10 @@ nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rota
   border-radius: 16px;
   padding: 0.75rem;
   flex-direction: column;
+  /* La barra padre centra sus hijos: el drawer debe estirarse y alinear
+     todo a la izquierda para que no queden bloques estrechos y centrados. */
+  align-items: stretch;
+  flex-wrap: nowrap;
   gap: 4px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -3686,7 +3697,7 @@ nav > .nav-mobile-menu {
   z-index: 1001;
 }
 nav.nav-open > .nav-mobile-menu { display: flex; }
-nav > .nav-hamburger { position: relative; z-index: 1002; flex: 0 0 40px; }
+nav > .nav-hamburger { position: relative; z-index: 1002; flex: 0 0 42px; }
 nav > .nav-right { min-width: 0; }
 
 @media (max-width: 640px) {
@@ -3718,4 +3729,150 @@ nav > .nav-right { min-width: 0; }
 @media (max-width: 360px) {
   .stats-counter-strip { grid-template-columns: 1fr !important; }
   .stat-card { padding: .8rem .6rem !important; }
+}
+
+/* ========================================
+   DRAWER MÓVIL — mismo lenguaje visual que
+   el sidebar del Panel Admin (lateral oscuro,
+   deslizamiento y capa oscura detrás)
+   ======================================== */
+@media (max-width: 1100px) {
+  /* Sin backdrop-filter el drawer puede ser fixed respecto al viewport. */
+  nav:not(.nav-mobile-menu) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11,14,20,0.96);
+    border-color: rgba(0,176,255,0.25);
+  }
+  /* script.js ajusta el z-index según el nav de cada página (Perfil usa 799). */
+  .nav-mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 998;
+  }
+  .nav-mobile-overlay.open { display: block; }
+
+  nav > .nav-mobile-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 280px;
+  max-width: 82vw;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem 1.2rem;
+  box-sizing: border-box;
+  border: 1px solid rgba(0,176,255,0.18);
+  border-left: none;
+  border-radius: 0 20px 20px 0;
+  background: #0b0e14;
+  box-shadow: none;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateX(-105%);
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+  animation: none;
+  z-index: 1100;
+}
+  nav.nav-open > .nav-mobile-menu {
+    display: flex;
+    transform: translateX(0);
+    box-shadow: 8px 0 40px rgba(0,0,0,0.6);
+  }
+}
+
+/* Cabecera del drawer: misma jerarquía que .sidebar-brand del admin. */
+nav > .nav-mobile-menu::before {
+  content: 'PANTER STUDIO';
+  display: block;
+  flex: 0 0 auto;
+  padding: 0 .35rem .9rem;
+  color: #40c4ff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nav-mobile-menu > .nav-mobile-user-section {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0 .35rem 1rem;
+  margin: 0 0 .5rem;
+  border-bottom: 1px solid rgba(0,176,255,0.16);
+}
+.nav-mobile-menu > a,
+.nav-mobile-menu > .nav-dropdown-toggle,
+.nav-mobile-user-section a,
+.nav-mobile-user-section .btn-logout-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 42px;
+  padding: .7rem .85rem;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.nav-mobile-menu > a i,
+.nav-mobile-menu > .nav-dropdown-toggle i,
+.nav-mobile-user-section i {
+  width: 20px;
+  flex: 0 0 20px;
+  text-align: center;
+  color: #40c4ff;
+  font-size: .9rem;
+}
+.nav-mobile-menu > a:hover,
+.nav-mobile-menu > a:focus-visible,
+.nav-mobile-menu > .nav-dropdown-toggle:hover,
+.nav-mobile-user-section a:hover,
+.nav-mobile-user-section .btn-logout-link:hover {
+  background: rgba(0,176,255,0.10);
+  color: #40c4ff;
+  padding-left: .95rem;
+}
+.nav-mobile-menu > a.active {
+  color: #40c4ff;
+  background: rgba(0,176,255,0.10);
+  box-shadow: inset 3px 0 0 #00b0ff;
+}
+.nav-mobile-menu hr {
+  width: 100%;
+  margin: .5rem 0;
+  border-top: 1px solid rgba(0,176,255,0.10);
+}
+.nav-mobile-menu > span {
+  flex: 0 0 auto;
+  padding: .35rem .85rem !important;
+  color: #64748b !important;
+}
+.nav-mobile-sub {
+  width: 100%;
+  padding-left: .85rem !important;
+}
+.nav-mobile-sub a {
+  font-size: .82rem;
+  min-height: 36px;
+  padding: .5rem .8rem;
+}
+@media (max-width: 360px) {
+  nav > .nav-mobile-menu { width: 88vw; padding: 1.2rem .9rem; }
 }
