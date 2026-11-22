@@ -612,6 +612,10 @@
                     <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÑA</label>
                     <input type="password" id="authLoginPassword" name="password" required placeholder="••••••••" style="width:100%; padding:10px 12px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                 </div>
+                <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
+                    <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
+                    Mantener la sesión iniciada en este dispositivo
+                </label>
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px;">INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </form>
             <button type="button" id="authTabRegister" class="auth-tab" hidden></button>

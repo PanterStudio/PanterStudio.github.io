@@ -27,6 +27,8 @@
     const REST = SUPABASE_URL + '/rest/v1';
     const AUTH = SUPABASE_URL + '/auth/v1';
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const AUTH_SESSION_KEY = 'ps_supabase_auth_session';
+    const REMEMBER_KEY = 'ps_auth_remember';
 
     window.SUPABASE_URL = SUPABASE_URL;
     window.SUPABASE_KEY = SUPABASE_KEY;
@@ -47,6 +49,120 @@
             'Content-Type': 'application/json'
         };
         return Object.assign(h, extra || {});
+    }
+
+    /* ── Sesión persistente (Recordarme) ─────────────────────────────────────
+       Supabase guarda el refresh token en localStorage, igual que el SDK
+       oficial. Así el móvil no vuelve a pedir correo/contraseña al cerrar
+       el navegador o al perder la pestaña. El checkbox «Mantener la sesión
+       iniciada» permite desactivarlo; por defecto está activo.
+       ───────────────────────────────────────────────────────────────────────── */
+    function readRememberFlag() {
+        const box = document.querySelector('[data-auth-remember]');
+        if (box && typeof box.checked === 'boolean') return box.checked;
+        try { return localStorage.getItem(REMEMBER_KEY) !== '0'; } catch (e) { return true; }
+    }
+
+    function setRememberFlag(value) {
+        try { localStorage.setItem(REMEMBER_KEY, value ? '1' : '0'); } catch (e) { /* ignore */ }
+    }
+
+    function getAuthSession() {
+        try {
+            const raw = localStorage.getItem(AUTH_SESSION_KEY);
+            if (!raw) return null;
+            const session = JSON.parse(raw);
+            return session && session.access_token ? session : null;
+        } catch (e) { return null; }
+    }
+
+    function saveAuthSession(session) {
+        setRememberFlag(true);
+        try {
+            if (session && session.access_token) {
+                localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+            }
+        } catch (e) { /* ignore */ }
+    }
+
+    function clearAuthSession() {
+        try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) { /* ignore */ }
+    }
+
+    /** Llamada autenticada directa (usuario, no clave publishable). */
+    async function authFetch(path, options) {
+        const opts = options || {};
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        const headers = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + (opts.accessToken || SUPABASE_KEY),
+            'Content-Type': 'application/json'
+        };
+        const init = {
+            method: opts.method || 'GET',
+            headers: headers,
+            mode: 'cors',
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+        };
+        if (opts.body !== undefined && opts.method !== 'GET') init.body = JSON.stringify(opts.body);
+        try {
+            const res = await fetch(path, init);
+            if (!res.ok) {
+                let detail = '';
+                try { detail = await res.text(); } catch (e) { /* ignore */ }
+                const err = new Error(detail || ('Auth HTTP ' + res.status));
+                err.status = res.status;
+                throw err;
+            }
+            if (res.status === 204) return null;
+            const text = await res.text();
+            return text ? JSON.parse(text) : null;
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+
+    async function refreshAuthSession(session) {
+        if (!session || !session.refresh_token) return null;
+        try {
+            const next = await authFetch(AUTH + '/token?grant_type=refresh_token', {
+                method: 'POST',
+                body: { refresh_token: session.refresh_token }
+            });
+            return next && next.access_token ? next : null;
+        } catch (e) { return null; }
+    }
+
+    /** Restaura la sesión al cargar la web: valida y renueva el token si hace falta. */
+    async function restorePersistentSession() {
+        let session = getAuthSession();
+        if (!session) return null;
+        const exp = Number(session.expires_at || 0);
+        const needsRefresh = !exp || Date.now() >= (exp - 60) * 1000;
+        if (needsRefresh) {
+            session = await refreshAuthSession(session);
+            if (!session) { clearAuthSession(); return null; }
+            saveAuthSession(session);
+        }
+        let user = null;
+        try {
+            user = await authFetch(AUTH + '/user', { accessToken: session.access_token });
+        } catch (e) {
+            user = null;
+        }
+        if (!user || !user.id) {
+            session = await refreshAuthSession(session);
+            if (!session) { clearAuthSession(); return null; }
+            saveAuthSession(session);
+            try { user = await authFetch(AUTH + '/user', { accessToken: session.access_token }); }
+            catch (e) { clearAuthSession(); return null; }
+        }
+        if (user && user.id && window.DiscordAuth && typeof window.DiscordAuth.adoptFirebaseUser === 'function') {
+            window.DiscordAuth.adoptFirebaseUser(Object.assign({}, user, { uid: user.id }));
+        }
+        return user;
     }
 
     /* Control de concurrencia: varias suscripciones en vivo pueden pedir el
@@ -287,7 +403,15 @@
 
     const authClient = {
         async signOut() {
-            try { await restRequest('POST', AUTH + '/logout', {}, null); } catch (e) { /* ignore */ }
+            try {
+                const session = getAuthSession();
+                await authFetch(AUTH + '/logout', {
+                    method: 'POST',
+                    body: {},
+                    accessToken: session ? session.access_token : null
+                });
+            } catch (e) { /* ignore */ }
+            clearAuthSession();
             return { error: null };
         },
         async signInWithOAuth(options) {
@@ -299,12 +423,24 @@
         },
         async signInWithPassword(credentials) {
             return restRequest('POST', AUTH + '/token?grant_type=password', credentials, null)
-                .then((data) => ({ data: { user: data && data.user ? data.user : null, session: data }, error: null }))
+                .then((data) => {
+                    const remember = readRememberFlag();
+                    setRememberFlag(remember);
+                    if (data && data.access_token && remember) saveAuthSession(data);
+                    else clearAuthSession();
+                    return { data: { user: data && data.user ? data.user : null, session: data }, error: null };
+                })
                 .catch((error) => ({ data: null, error }));
         },
         async signUp(credentials) {
             return restRequest('POST', AUTH + '/signup', credentials, null)
-                .then((data) => ({ data: { user: data && data.user ? data.user : null }, error: null }))
+                .then((data) => {
+                    const remember = readRememberFlag();
+                    setRememberFlag(remember);
+                    const session = data && data.session ? data.session : data;
+                    if (session && session.access_token && remember) saveAuthSession(session);
+                    return { data: { user: data && data.user ? data.user : null }, error: null };
+                })
                 .catch((error) => ({ data: null, error }));
         },
         async resetPasswordForEmail(email) {
@@ -318,6 +454,13 @@
                 .catch((error) => ({ data: null, error }));
         },
         async getUser() {
+            const session = getAuthSession();
+            if (session && session.access_token) {
+                try {
+                    const user = await authFetch(AUTH + '/user', { accessToken: session.access_token });
+                    return { data: { user }, error: null };
+                } catch (e) { /* se renueva en restorePersistentSession */ }
+            }
             return restRequest('GET', AUTH + '/user', null, null)
                 .then((data) => ({ data: { user: data }, error: null }))
                 .catch((error) => ({ data: null, error }));
@@ -989,10 +1132,24 @@
         });
     }
 
-    window.signOut = (...args) => {
-        if (window.DiscordAuth && window.DiscordAuth.logout) return window.DiscordAuth.logout();
-        return authClient.signOut(...args);
+    window.signOut = async (...args) => {
+        try {
+            if (window.DiscordAuth && window.DiscordAuth.logout) await window.DiscordAuth.logout();
+            else await authClient.signOut(...args);
+        } finally {
+            clearAuthSession();
+        }
     };
+
+    // Cualquier salida (nav, perfil, panel) invalida también el token guardado.
+    if (window.DiscordAuth && typeof window.DiscordAuth.logout === 'function') {
+        const discordLogout = window.DiscordAuth.logout.bind(window.DiscordAuth);
+        window.DiscordAuth.logout = async (...args) => {
+            const result = await discordLogout(...args);
+            clearAuthSession();
+            return result;
+        };
+    }
     window.onAuthStateChanged = (_authObj, callback) => {
         const cb = typeof _authObj === 'function' ? _authObj : callback;
         if (window.DiscordAuth && typeof window.DiscordAuth.onAuthStateChanged === 'function') {
@@ -1002,7 +1159,8 @@
     };
 
     window.SupabaseAuthHelper = {
-        signInWithOAuth: (provider) => authClient.signInWithOAuth({ provider })
+        signInWithOAuth: (provider) => authClient.signInWithOAuth({ provider }),
+        restore: () => restorePersistentSession()
     };
 
     window.firebaseAuth = {
@@ -1014,7 +1172,15 @@
     window.signInWithEmailAndPassword = async (_auth, email, password) => {
         const { data, error } = await authClient.signInWithPassword({ email, password });
         if (error) throw error;
-        return { user: data && data.user ? { ...data.user, uid: data.user.id } : null };
+        const rawUser = data && data.user ? data.user : null;
+        const user = rawUser ? { ...rawUser, uid: rawUser.id } : null;
+        // La sesión unificada de la web debe adoptarse aquí: sin esto el
+        // modal parecía iniciar sesión pero al recargar volvía a pedir cla-
+        // ves. adoptFirebaseUser persiste el usuario y emite el cambio.
+        if (user && window.DiscordAuth && typeof window.DiscordAuth.adoptFirebaseUser === 'function') {
+            window.DiscordAuth.adoptFirebaseUser(user);
+        }
+        return { user };
     };
     window.createUserWithEmailAndPassword = async (_auth, email, password) => {
         const { data, error } = await authClient.signUp({ email, password });
@@ -1043,6 +1209,10 @@
     function fireReady() {
         document.dispatchEvent(new Event('supabaseReady'));
         document.dispatchEvent(new Event('firebaseReady'));
+        // Solo hay algo que restaurar si el usuario marcó «Recordarme».
+        // Se ejecuta en silencio: si falla, la sesión local Discord sigue
+        // vigente y no se muestra ningún error al visitante.
+        restorePersistentSession().catch(() => {});
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', fireReady, { once: true });

@@ -2485,7 +2485,9 @@ function preventScroll(side, isOpen) {
             link.href = href;
             link.id = 'navForoMobileLink';
             if (isCurrent) link.className = 'active';
-            link.textContent = 'Foro';
+            // initHamburger ya pasó cuando se inyecta este enlace, así que
+            // el icono se añade aquí para que no falte en el drawer móvil.
+            link.innerHTML = '<i class="fa-solid fa-comments" aria-hidden="true"></i> Foro';
             const admin = mobile.querySelector('#adminNavLink, #adminNavLinkMobile');
             if (admin && admin.parentNode === mobile) mobile.insertBefore(link, admin);
             else mobile.appendChild(link);
