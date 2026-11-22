@@ -325,6 +325,27 @@
 }
 
 /* ── Tablet ────────────────────────────────────────────────── */
+/* Con dos columnas de personas por rango, el badge sin escalar imponía
+   un ancho mínimo mayor que la tarjeta y se recortaba en 640/768px. */
+@media (max-width: 900px) {
+    .ps-org-tier-people { grid-template-columns: minmax(0, 1fr); }
+    .ps-org-badge { width: 100%; min-width: 0; }
+    .ps-org-badge .ps-role-badge {
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 2px 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .ps-org-badge .ps-role-badge-text {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
 @media (max-width: 760px) {
     .team-container { padding: .85rem .65rem 2.5rem; }
     .ps-team-intro { padding: 1rem .85rem; border-radius: 15px; }

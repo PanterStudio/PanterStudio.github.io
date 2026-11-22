@@ -60,13 +60,13 @@
         }
         .wiki-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 2rem;
             margin-top: 1rem;
         }
         @media(min-width: 992px) {
             .wiki-grid {
-                grid-template-columns: 280px 1fr;
+                grid-template-columns: minmax(280px, 280px) minmax(0, 1fr);
             }
         }
         .wiki-sidebar {
@@ -199,6 +199,28 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             min-height: 480px;
+            /* Tablas anchas se deslizan dentro de la tarjeta sin ensanchar
+               la columna del grid ni desbordar la pantalla. */
+            min-width: 0;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+        .wiki-sidebar { min-width: 0; box-sizing: border-box; }
+        .wiki-tab-panel { min-width: 0; }
+        @media (max-width: 991px) {
+            .wiki-sidebar,
+            .wiki-content-card { padding: 1rem; }
+            .wiki-content-card { border-radius: 18px; }
+            .wiki-tab-panel h2 { font-size: 1.35rem; }
+        }
+        @media (max-width: 480px) {
+            .wiki-sidebar,
+            .wiki-content-card { padding: .8rem; }
+            .wiki-nav-btn { font-size: .82rem; padding: 9px 10px; }
+            .wiki-nested-btn { font-size: .76rem; }
+            .job-stat-table { font-size: .78rem; }
+            .job-stat-table th,
+            .job-stat-table td { padding: 7px 8px; }
         }
         .wiki-tab-panel {
             animation: wikiFadeIn 0.4s ease forwards;

@@ -665,7 +665,9 @@
     @media (max-width: 600px) {
         .soporte-hero { padding: 1.2rem 1rem; }
         .soporte-hero-stats { margin-left: 0; width: 100%; justify-content: space-around; }
-        .sp-cat-grid { grid-template-columns: repeat(3, 1fr); }
+        /* 3 columnas forzaban un ancho mínimo de ~330px y desbordaban a 320. */
+        .sp-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .sp-cat-item { min-width: 0; }
         .soporte-tabs { gap: 2px; }
         .sp-tab { font-size: 0.78rem; padding: 8px 10px; }
     }
@@ -861,10 +863,18 @@
        contenido sin recortes en pantallas pequeñas. */
     @media (max-width: 640px) {
         .soporte-shell { overflow: visible; }
+        /* Evita que el contenido se desborde cuando el ancho disponible
+           es menor que el de una tarjeta o del panel activo. */
+        .soporte-layout > *,
+        .sp-tab-panel,
+        .sp-card { min-width: 0; }
         .soporte-shell .soporte-tabs {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
+            /* Centrar una fila más ancha que el contenedor deja la primera
+               pestaña fuera del área visible (left negativo). */
+            justify-content: flex-start;
         }
         .soporte-shell .soporte-tabs::-webkit-scrollbar { display: none; }
         .soporte-shell .sp-tab {

@@ -3355,6 +3355,14 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   margin: 0;
 }
 
+@media (max-width: 480px) {
+  /* minmax(320px, 1fr) desbordaba en pantallas de 320px. */
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .gallery-card-body { padding: 1rem; }
+  .gallery-card-title { font-size: 1rem; }
+  .gallery-card-desc { font-size: .8rem; }
+}
+
 /* Lightbox Modal */
 .lightbox-modal {
   position: fixed;
@@ -3723,12 +3731,45 @@ nav > .nav-right { min-width: 0; }
   .stats-counter-strip,
   .novedades-live-banner,
   .beta-recruitment-banner,
-  .features-grid { width: 100%; max-width: 100%; }
+  .features-grid { width: 100%; max-width: 100%; box-sizing: border-box; }
   .stats-counter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* Los banners dejan de competir por espacio: texto arriba y acción
+     completa debajo, sin `white-space:nowrap` que recorte el botón. */
+  .novedades-live-banner,
+  .beta-recruitment-banner {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+    border-radius: 18px;
+  }
+  .novedades-live-left,
+  .beta-banner-left { width: 100%; max-width: 100%; min-width: 0; }
+  .novedades-live-title,
+  .beta-banner-title { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .novedades-live-desc,
+  .beta-banner-desc { overflow-wrap: anywhere; }
+  .btn-novedades-action,
+  .btn-beta-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    white-space: normal;
+    text-align: center;
+    font-size: .85rem;
+  }
 }
 @media (max-width: 360px) {
   .stats-counter-strip { grid-template-columns: 1fr !important; }
   .stat-card { padding: .8rem .6rem !important; }
+  .novedades-live-banner,
+  .beta-recruitment-banner { padding: 1rem .75rem; }
+  .btn-novedades-action,
+  .btn-beta-action { padding: 11px 10px; font-size: .8rem; }
 }
 
 /* ========================================

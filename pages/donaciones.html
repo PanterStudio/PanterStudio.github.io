@@ -309,6 +309,22 @@
                 from { opacity: 0; transform: translateY(-5px); }
                 to { opacity: 1; transform: translateY(0); }
             }
+            /* En móvil el hero y las tarjetas deben caber en el ancho
+               disponible: se quitan los mínimos de 280px/320px. */
+            @media (max-width: 600px) {
+                .donations-hero { padding: 1rem !important; gap: 1rem !important; }
+                .donations-hero-content { min-width: 0 !important; width: 100%; flex: 1 1 100% !important; }
+                .donations-hero-visual { max-width: 100% !important; width: 100% !important; }
+                .donation-center { padding: 1rem !important; }
+                .donation-panel.active { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem !important; }
+                .method-card { padding: 1.1rem !important; }
+                .donation-tab-btn { padding: 9px 12px; font-size: .82rem; }
+            }
+            @media (max-width: 360px) {
+                .donations-hero { padding: .8rem !important; }
+                .donation-center { padding: .75rem !important; }
+                .method-card { padding: .9rem !important; }
+            }
         </style>
 
         <!-- Anuncio superior (banner horizontal) -->

@@ -36,10 +36,12 @@
             height: 100%;
             object-fit: cover;
             filter: brightness(0.3) saturate(1.4);
-            transform: scale(1.02);
+            /* Sin escala base: la imagen no genera overflow permanente.
+               El zoom se aplica sólo al pasar el cursor (effecto decorativo). */
+            transform: none;
             transition: transform 0.8s ease;
         }
-        .bt-hero:hover .bt-hero-bg { transform: scale(1.06); }
+        .bt-hero:hover .bt-hero-bg { transform: scale(1.04); }
         .bt-hero-overlay {
             position: absolute;
             inset: 0;
