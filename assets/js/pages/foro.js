@@ -1316,19 +1316,18 @@
             respuestas: 0, vistas: 1, fijado: false, cerrado: false, reacciones: 0
         });
         const btn = document.querySelector('[data-foro-submit="foroTopicBody"]');
-        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Publicando...'; }
-        try {
-            const ok = await saveTopic(t);
-            ['foroTopicTitle', 'foroTopicBody', 'foroTopicTags'].forEach(id => { const el = $(id); if (el) el.value = ''; });
-            closeCreateAndGoIndex();
+        // El tema ya está en la copia local cuando saveTopic() devuelve el
+        // promise: navegamos de inmediato y avisamos del resultado al terminar.
+        Promise.resolve(saveTopic(t)).then((ok) => {
             toast(ok ? 'Tema publicado. Ya es visible para todos.' : 'Tema publicado (guardado en este navegador).', 'success');
-            go('tema=' + t.id);
-        } catch (e) {
+        }).catch((e) => {
             fail('No se pudo publicar el tema. Inténtalo de nuevo.');
             console.warn('[Foro] Error al crear tema:', e);
-        } finally {
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Publicar tema'; }
-        }
+        });
+        ['foroTopicTitle', 'foroTopicBody', 'foroTopicTags'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Publicar tema'; }
+        closeCreateAndGoIndex();
+        go('tema=' + t.id);
     }
 
     async function submitReply() {
@@ -1354,25 +1353,24 @@
             actualizadoEn: now
         });
         const btn = document.querySelector('[data-foro-submit="foroReplyText"]');
-        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Enviando...'; }
-        try {
-            const ok = await saveMessage(m, updated);
-            ta.value = '';
-            const prev = $('foroReplyText_preview');
-            if (prev) prev.hidden = true;
+        // saveMessage() es local-first: al llamarlo ya pintó el mensaje. No hay
+        // motivo para dejar el botón en «Enviando…» esperando a la nube.
+        Promise.resolve(saveMessage(m, updated)).then((ok) => {
             toast(ok ? 'Respuesta publicada.' : 'Respuesta publicada (guardada en este navegador).', 'success');
-            scheduleRender();
-            setTimeout(() => {
-                const posts = $('foroPosts');
-                const last = posts && posts.lastElementChild;
-                if (last) last.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 120);
-        } catch (e) {
+        }).catch((e) => {
             toast('No se pudo enviar la respuesta. Inténtalo de nuevo.', 'error');
             console.warn('[Foro] Error al responder:', e);
-        } finally {
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar'; }
-        }
+        });
+        ta.value = '';
+        const prev = $('foroReplyText_preview');
+        if (prev) prev.hidden = true;
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar'; }
+        scheduleRender();
+        setTimeout(() => {
+            const posts = $('foroPosts');
+            const last = posts && posts.lastElementChild;
+            if (last) last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
     }
 
     /* ── Acciones ───────────────────────────────────────────── */

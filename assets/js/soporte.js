@@ -248,13 +248,39 @@ function appendLocalComment(ticketId, comment) {
     writeJson(LOCAL_COMMENTS_KEY, all);
     notifyLocalChange();
 }
+
+/* Cuando el mensaje optimista sube, se sustituye su id temporal por el id real
+   de Supabase SIN emitir otro evento: la nube manda y mergeComments() evita
+   duplicados cuando llegue el snapshot con ese mismo id. */
+function confirmarComentarioLocal(ticketId, idAnterior, idNube) {
+    if (!ticketId || !idNube || idAnterior === idNube) return;
+    const all = localComments();
+    const list = Array.isArray(all[ticketId]) ? all[ticketId] : [];
+    const index = list.findIndex(c => c && c.id === idAnterior);
+    if (index < 0) return;
+    const confirmado = Object.assign({}, list[index], { id: idNube });
+    delete confirmado._psOptimistic;
+    list[index] = confirmado;
+    all[ticketId] = list;
+    writeJson(LOCAL_COMMENTS_KEY, all);
+}
+function commentContentKey(c) {
+    return [String(c && c.texto || ''), String(c && c.autorId || ''), String(c && c.creadoEn || '')].join('|');
+}
 function mergeComments(ticketId, remote) {
     const stored = localComments()[ticketId];
     const local = Array.isArray(stored) ? stored : [];
     const map = new Map();
+    const remoteList = Array.isArray(remote) ? remote : [];
+    const remoteKeys = new Set(remoteList.map(commentContentKey));
     // La nube manda; la copia local sólo aporta mensajes que aún no subieron.
-    (Array.isArray(remote) ? remote : []).forEach(c => { if (c && c.id) map.set(c.id, c); });
-    local.forEach(c => { if (c && c.id && !map.has(c.id)) map.set(c.id, c); });
+    remoteList.forEach(c => { if (c && c.id) map.set(c.id, c); });
+    local.forEach(c => {
+        // Si el snapshot remoto llegó antes de confirmar el id temporal, el
+        // mensaje optimista ya está en la nube: no debe pintarse dos veces.
+        if (c && c._psOptimistic && remoteKeys.has(commentContentKey(c))) return;
+        if (c && c.id && !map.has(c.id)) map.set(c.id, c);
+    });
     return Array.from(map.values())
         .sort((a, b) => String(a.creadoEn || '').localeCompare(String(b.creadoEn || '')));
 }
@@ -1571,6 +1597,7 @@ async function actualizarTicket(ticketId, updates = {}) {
         console.warn('[SoporteJS] Firestore rechazó la escritura; sólo copia local:', err);
     }
 
+    if (typeof window.__psPollCollection === 'function') window.__psPollCollection('soporte_tickets');
     return { id: ticketId, ...(merged || payload), cloudOk };
 }
 
@@ -1592,8 +1619,13 @@ async function agregarComentario(ticketId, texto, autor, autorId, esStaff = fals
             .forEach(key => { if (meta[key] !== undefined) comentario[key] = meta[key]; });
     }
 
-    // El comentario SIEMPRE se guarda (nube si puede, copia local si no).
-    let savedId = `local_${Date.now().toString(36)}`;
+    // Local PRIMERO: quien escribe ve su mensaje al instante, sin esperar a la
+    // red. Supabase sigue siendo la autoridad: al confirmarse, el id temporal
+    // se cambia por el real y el snapshot remoto gana por id.
+    const optimisticId = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    appendLocalComment(ticketId, Object.assign({ id: optimisticId, _psOptimistic: true }, comentario));
+
+    let savedId = optimisticId;
     let cloudOk = false;
     try {
         await ensureFirestore();
@@ -1603,30 +1635,37 @@ async function agregarComentario(ticketId, texto, autor, autorId, esStaff = fals
         );
         savedId = ref.id;
         cloudOk = true;
+        confirmarComentarioLocal(ticketId, optimisticId, savedId);
     } catch (err) {
         console.warn('[SoporteJS] Comentario guardado en copia local:', err);
     }
-    appendLocalComment(ticketId, Object.assign({ id: savedId }, comentario));
 
-    // El contador es informativo: si falla, el comentario ya quedó guardado.
+    // El contador es informativo: se lanza en segundo plano para que el botón
+    // de enviar y el chat no esperen una segunda escritura en la nube.
     if (window.db && window.fsDoc && window.setDoc) {
-        try {
-            let contador = null;
-            if (window.increment) {
-                contador = window.increment(1);
-            } else {
-                const snap = await window.getDoc(window.fsDoc(window.db, SOPORTE_COLLECTION, ticketId));
-                contador = Number(snap.data()?.comentariosCount || 0) + 1;
+        (async () => {
+            try {
+                let contador = null;
+                if (window.increment) {
+                    contador = window.increment(1);
+                } else {
+                    const snap = await window.getDoc(window.fsDoc(window.db, SOPORTE_COLLECTION, ticketId));
+                    contador = Number(snap.data()?.comentariosCount || 0) + 1;
+                }
+                await window.setDoc(
+                    window.fsDoc(window.db, SOPORTE_COLLECTION, ticketId),
+                    { actualizadoEn: now, comentariosCount: contador },
+                    { merge: true }
+                );
+            } catch (counterErr) {
+                console.warn('[SoporteJS] El comentario se guardó, pero no se pudo actualizar el contador:', counterErr);
             }
-            await window.setDoc(
-                window.fsDoc(window.db, SOPORTE_COLLECTION, ticketId),
-                { actualizadoEn: now, comentariosCount: contador },
-                { merge: true }
-            );
-        } catch (counterErr) {
-            console.warn('[SoporteJS] El comentario se guardó, pero no se pudo actualizar el contador:', counterErr);
-        }
+        })();
     }
+
+    // Refresco inmediato de los canales de tickets: la escritura ya invalidó
+    // la caché REST, así que el snapshot siguiente trae el dato confirmado.
+    if (typeof window.__psPollCollection === 'function') window.__psPollCollection('soporte_tickets');
     return { id: savedId, ...comentario, cloudOk };
 }
 

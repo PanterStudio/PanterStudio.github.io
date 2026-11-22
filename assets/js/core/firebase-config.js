@@ -174,12 +174,12 @@
     const restQueue = [];
     const inflightRest = new Map();
 
-    /* Caché muy corta de lecturas: el polling en vivo consulta el mismo
-       documento desde varios módulos con desfase de 1 s. Sin esta caché,
-       cada módulo lanzaba su propio GET de ~400-1000 ms. Con TTL de 3,5 s
-       (menor que el intervalo de 4 s del ticker) cada URL se descarga como
-       máximo una vez por ciclo y las escrituras la invalidan de inmediato. */
-    const GET_CACHE_TTL = 3500;
+    /* Caché corta de lecturas: evita que varios módulos lancen el MISMO GET en
+       el mismo ciclo, pero caduca antes del intervalo de los canales activos
+       (1,5 s) para que el polling en vivo traiga datos nuevos de verdad. Las
+       escrituras la invalidan de inmediato y las peticiones en vuelo se
+       deduplican, así que no hay picos de red. */
+    const GET_CACHE_TTL = 1200;
     const getCache = new Map();
 
     /* Configuración y roster cambian muy poco: sondearlos cada 4 s no aporta
@@ -189,6 +189,14 @@
     const SLOW_POLL_COLLECTIONS = new Set([
         'roles_config', 'discord_role_mappings', 'equipo',
         'settings', 'sponsors', 'donations'
+    ]);
+
+    /* Conversación y presencia: son lo único que el usuario percibe como
+       «en vivo». Se sondean más rápido que el resto (el ticker de 1 s redondea
+       el intervalo efectivo a ~2 s) sin tocar las colecciones lentas. */
+    const HOT_POLL_MS = 1500;
+    const HOT_POLL_COLLECTIONS = new Set([
+        'soporte_tickets', 'foro_temas', 'presencia'
     ]);
 
     function acquireRestSlot() {
@@ -356,18 +364,29 @@
     const channels = new Set();
     const lastChannelEmit = new WeakMap();
     let channelTimer = null;
+    let resumeBoostTicks = 0;
+    if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') resumeBoostTicks = 1;
+        });
+    }
     function startChannelTicker() {
         if (channelTimer) return;
         channelTimer = setInterval(() => {
             const now = Date.now();
-            // Ningún canal se consulta más de una vez cada 4 s (igual que antes),
-            // pero se reparten entre los ticks de 1 s para evitar picos.
-            // Si la pestaña está en segundo plano no hay nada que repintar.
+            // Cada canal respeta su propio intervalo (1,5 s en conversación,
+            // 12 s en configuración). Si la pestaña está oculta no se consulta
+            // ni se repinta nada, como antes.
             if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
             const due = Array.from(channels).filter((ch) =>
                 ch.active && now - (lastChannelEmit.get(ch) || 0) >= (ch.intervalMs || 4000));
             if (!due.length) return;
-            const batch = Math.max(1, Math.ceil(due.length / 4));
+            // Al volver del segundo plano se ponen al día TODOS los canales en
+            // un solo tick. En régimen se reparten en dos ticks (con 6 slots
+            // REST y dedup de peticiones no saturaba, pero sí retrasaba 4 s).
+            const boost = resumeBoostTicks > 0;
+            if (boost) resumeBoostTicks = 0;
+            const batch = boost ? due.length : Math.max(1, Math.ceil(due.length / 2));
             const payload = { eventType: '*', new: {}, old: {} };
             for (let i = 0; i < batch; i++) {
                 const ch = due[i];
@@ -959,6 +978,7 @@
 
         const emit = async () => {
             if (!listeners.size) return;
+            emitTimer = null;
             try {
                 const snap = (target && target.__type === 'doc')
                     ? await getDocImpl(target)
@@ -989,12 +1009,17 @@
         if (colName === 'conductores') {
             channel.on('postgres_changes', { event: '*', schema: 'public', table: 'perfiles' }, scheduleEmit);
         }
-        channel.intervalMs = SLOW_POLL_COLLECTIONS.has(colName) ? SLOW_POLL_MS : 4000;
+        const isHotCollection = Array.from(HOT_POLL_COLLECTIONS).some(name =>
+            colName === name || colName.startsWith(name + '/'));
+        channel.intervalMs = isHotCollection
+            ? HOT_POLL_MS
+            : (SLOW_POLL_COLLECTIONS.has(colName) ? SLOW_POLL_MS : 4000);
         channel.subscribe();
         lastChannelEmit.set(channel, Date.now());
 
         entry = {
             listeners,
+            collection: colName,
             add(sub) {
                 listeners.add(sub);
                 if (hasSnapshot) {
@@ -1009,11 +1034,32 @@
                     sharedSnapshotChannels.delete(key);
                 }
             },
-            start() { emit(); }
+            start() { emit(); },
+            /* Fuerza un sondeo inmediato de este canal compartido. Se usa tras
+               escribir para que quien pulsa vea el dato confirmado sin esperar
+               al siguiente tick; el fingerprint sigue evitando repintados. */
+            poll() {
+                lastChannelEmit.set(channel, Date.now());
+                if (!emitTimer) emit();
+            }
         };
         sharedSnapshotChannels.set(key, entry);
         return entry;
     }
+
+    /* Sondeo bajo demanda. Acepta una colección («soporte_tickets» también
+       cubre sus subcolecciones) o una clave completa de canal compartido. */
+    window.__psPollCollection = function (name) {
+        if (!name) return 0;
+        let count = 0;
+        sharedSnapshotChannels.forEach((entry) => {
+            const col = entry.collection || '';
+            if (col !== name && !col.startsWith(name + '/')) return;
+            count++;
+            try { entry.poll(); } catch (e) { /* noop */ }
+        });
+        return count;
+    };
 
     function onSnapshotImpl(target, onNext, onError) {
         const key = snapshotTargetKey(target);
