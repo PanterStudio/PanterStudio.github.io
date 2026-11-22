@@ -572,6 +572,162 @@
         justify-content: flex-end;
     }
 
+    /* ── Conversación tipo chat ─────────────────────────────────────────────
+       El historial tiene altura propia y scroll; la cabecera y el composer
+       quedan fijos dentro del modal. La identidad, los colores por rango y
+       la alerta siguen siendo generados por SoporteJS / buildComentario(). */
+    .sp-chat-shell {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border: 1px solid rgba(0,176,255,.16);
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(10,15,27,.97), rgba(7,10,18,.99));
+        overflow: hidden;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .sp-chat-header {
+        display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+        padding: .65rem .8rem;
+        background: rgba(0,176,255,.045);
+        border-bottom: 1px solid rgba(0,176,255,.14);
+    }
+    .sp-chat-heading { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+    .sp-chat-heading-icon {
+        width: 30px; height: 30px; flex: 0 0 30px;
+        display: grid; place-items: center;
+        border-radius: 8px; color: #38bdf8; font-size: .85rem;
+        background: rgba(0,176,255,.1); border: 1px solid rgba(0,176,255,.22);
+    }
+    .sp-chat-heading-title {
+        font-size: .82rem; font-weight: 800; color: #fff;
+        letter-spacing: .02em; white-space: nowrap;
+    }
+    .sp-chat-heading-sub {
+        font-size: .68rem; color: var(--text-muted, #6b7a90);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sp-chat-live {
+        display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+        font-size: .62rem; font-weight: 800; letter-spacing: .09em;
+        color: #4ade80; text-transform: uppercase;
+    }
+    .sp-chat-live-dot {
+        width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+        box-shadow: 0 0 0 3px rgba(74,222,128,.13);
+        animation: spChatPulse 2s ease-in-out infinite;
+    }
+    @keyframes spChatPulse { 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(74,222,128,.05); } }
+
+    .sp-chat-shell .comentario-list {
+        margin: 0;
+        gap: 5px;
+        min-height: 240px;
+        height: clamp(260px, 48vh, 440px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: .8rem .7rem .55rem;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,210,255,.55) rgba(255,255,255,.035);
+    }
+    .sp-chat-shell .comentario-list::-webkit-scrollbar { width: 5px; }
+    .sp-chat-shell .comentario-list::-webkit-scrollbar-track { background: rgba(255,255,255,.035); }
+    .sp-chat-shell .comentario-list::-webkit-scrollbar-thumb {
+        background: rgba(0,210,255,.5); border-radius: 99px;
+    }
+    .sp-chat-day {
+        align-self: center;
+        margin: .35rem 0 .45rem;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: rgba(0,176,255,.07);
+        border: 1px solid rgba(0,176,255,.16);
+        color: #7dd3fc; font-size: .64rem; font-weight: 800;
+        letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+    }
+
+    /* Burbujas con cola y agrupación de mensajes consecutivos. */
+    .comentario-bubble { position: relative; min-width: 0; }
+    .comentario-item.sp-msg--mine .comentario-bubble {
+        --sp-bubble-bg: rgba(0,110,190,.24);
+        background: var(--sp-bubble-bg);
+        border-color: rgba(0,176,255,.3);
+    }
+    .comentario-item.sp-msg--other .comentario-bubble {
+        --sp-bubble-bg: rgba(255,255,255,.055);
+        background: var(--sp-bubble-bg);
+    }
+    .comentario-item.sp-msg--mine.sp-msg--tail .comentario-bubble::after,
+    .comentario-item.sp-msg--other.sp-msg--tail .comentario-bubble::after {
+        content: ''; position: absolute; bottom: 0; width: 9px; height: 11px;
+        background: var(--sp-bubble-bg); pointer-events: none;
+    }
+    .comentario-item.sp-msg--mine.sp-msg--tail .comentario-bubble::after {
+        right: -6px; clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+    .comentario-item.sp-msg--other.sp-msg--tail .comentario-bubble::after {
+        left: -6px; clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+    .comentario-item.sp-msg--group { margin-top: -2px; }
+    .comentario-item.sp-msg--group .comentario-avatar { visibility: hidden; }
+    .comentario-item.sp-msg--group .comentario-bubble {
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+    }
+    .comentario-item.sp-msg--mine.sp-msg--group .comentario-bubble { border-top-right-radius: 3px; }
+    .comentario-item.sp-msg--other.sp-msg--group .comentario-bubble { border-top-left-radius: 3px; }
+
+    .sp-chat-stamp {
+        display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+        margin-top: 3px;
+        font-size: .62rem; font-weight: 600; line-height: 1;
+        color: rgba(148,163,184,.9);
+    }
+    .comentario-item.sp-msg--other .sp-chat-stamp { justify-content: flex-start; }
+    .sp-chat-ticks { display: inline-flex; color: #38bdf8; font-size: .68rem; }
+    .sp-chat-ticks i + i { margin-left: -5px; }
+
+    .sp-chat-composer {
+        border-top: 1px solid rgba(255,255,255,.07);
+        background: rgba(8,12,21,.98);
+        padding: .6rem;
+    }
+    .sp-chat-compose-row { display: flex; align-items: flex-end; gap: .5rem; }
+    .sp-chat-compose-row textarea {
+        flex: 1 1 auto; min-width: 0;
+        min-height: 42px; max-height: 120px;
+        resize: none; overflow-y: auto;
+        padding: .62rem .7rem;
+        border-radius: 10px;
+        border: 1px solid rgba(0,176,255,.22);
+        background: rgba(15,23,42,.9);
+        color: #e5e7eb; font: inherit; font-size: .84rem; line-height: 1.4;
+        scrollbar-width: thin; scrollbar-color: rgba(0,210,255,.5) transparent;
+    }
+    .sp-chat-compose-row textarea::placeholder { color: #64748b; }
+    .sp-chat-compose-row textarea:focus {
+        outline: none; border-color: rgba(0,210,255,.6);
+        box-shadow: 0 0 0 2px rgba(0,176,255,.1);
+    }
+    .sp-chat-send {
+        flex: 0 0 42px; width: 42px; height: 42px;
+        display: grid; place-items: center;
+        border: 0; border-radius: 10px; cursor: pointer;
+        color: #fff; font-size: .95rem;
+        background: linear-gradient(135deg, #00b0ff, #0066ff);
+        box-shadow: 0 5px 14px rgba(0,102,255,.28);
+        transition: transform .16s ease, filter .16s ease;
+    }
+    .sp-chat-send:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+    .sp-chat-send:disabled { opacity: .5; cursor: not-allowed; }
+    .sp-chat-hint {
+        margin-top: .35rem;
+        font-size: .64rem; color: var(--text-muted, #6b7a90);
+        display: flex; align-items: center; gap: 5px;
+    }
+
     /* ── Insignia de ticket elevado a otra área ── */
     .sp-escalado-badge {
         display: inline-flex; align-items: center; gap: 5px;
@@ -852,7 +1008,16 @@
         .sp-modal { width: calc(100% - 1rem) !important; margin: 0 .5rem !important; padding: 1rem !important; }
         .comentario-bubble { padding: 8px 11px !important; }
         .comentario-item.sp-msg--mine .comentario-bubble,
-        .comentario-item.sp-msg--other .comentario-bubble { max-width: 86% !important; }
+        .comentario-item.sp-msg--other .comentario-bubble { max-width: 88% !important; }
+        .sp-chat-shell .comentario-list {
+            height: clamp(230px, 44vh, 360px);
+            min-height: 210px;
+            padding: .7rem .55rem .45rem;
+        }
+        .sp-chat-header { padding: .55rem .65rem; }
+        .sp-chat-composer { padding: .5rem; }
+        .sp-chat-compose-row textarea { font-size: 16px; }
+        .sp-chat-send { flex-basis: 44px; width: 44px; height: 44px; }
     }
     @media (max-width: 480px) {
         .comentario-avatar { width: 28px; height: 28px; }
@@ -1474,21 +1639,34 @@
                     <div id="modalDescripcion" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:10px; padding:14px; font-size:0.88rem; color:var(--text-secondary); line-height:1.6; white-space:pre-wrap; word-break:break-word;"></div>
                 </div>
 
-                <!-- Comentarios -->
-                <div>
-                    <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;">Comentarios y Respuestas</div>
-                    <div class="comentario-list" id="comentariosList">
+                <!-- Conversación -->
+                <div class="sp-chat-shell">
+                    <div class="sp-chat-header">
+                        <div class="sp-chat-heading">
+                            <span class="sp-chat-heading-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+                            <div style="min-width:0;">
+                                <div class="sp-chat-heading-title">Conversación</div>
+                                <div class="sp-chat-heading-sub" id="spChatCounter">Sin mensajes</div>
+                            </div>
+                        </div>
+                        <span class="sp-chat-live"><span class="sp-chat-live-dot" aria-hidden="true"></span> En vivo</span>
+                    </div>
+
+                    <div class="comentario-list" id="comentariosList" aria-live="polite">
                         <div class="sp-empty" style="padding:1rem;">
                             <p>Sin comentarios aún.</p>
                         </div>
                     </div>
 
                     <!-- Agregar comentario -->
-                    <div id="addComentarioSection" style="margin-top:1rem; display:none;">
-                        <textarea id="nuevoComentario" class="sp-input" rows="3" data-rich-paste placeholder="Escribe tu respuesta o pega un enlace de Imgur / imagen para adjuntarla. El formato pegado (colores, negritas, listas) se conserva."></textarea>
-                        <button class="sp-btn sp-btn-primary" id="enviarComentarioBtn" style="margin-top:8px; max-width:220px;">
-                            <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Enviar Comentario
-                        </button>
+                    <div id="addComentarioSection" class="sp-chat-composer" style="display:none;">
+                        <div class="sp-chat-compose-row">
+                            <textarea id="nuevoComentario" rows="1" data-rich-paste aria-label="Escribe tu mensaje" placeholder="Escribe un mensaje o pega una imagen…"></textarea>
+                            <button type="button" class="sp-chat-send" id="enviarComentarioBtn" aria-label="Enviar mensaje" title="Enviar mensaje">
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="sp-chat-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Enter para enviar · Mayús + Enter para salto de línea</div>
                     </div>
                 </div>
             </div>
@@ -2535,11 +2713,64 @@
         // ---- COMENTARIOS ----
         let comentariosRenderSeq = 0;
 
+        /* Utilidades del chat: TODO se calcula en UTC+0, igual que el resto
+           del sitio. No sustituyen a SoporteJS.formatDate(); sólo producen
+           la hora corta y el separador de día de la conversación. */
+        function spFechaComentario(c) {
+            const raw = c && c.creadoEn;
+            let d;
+            if (raw instanceof Date) d = raw;
+            else if (raw && typeof raw.toDate === 'function') {
+                try { d = raw.toDate(); } catch (e) { d = null; }
+            } else if (raw && typeof raw.seconds === 'number') d = new Date(raw.seconds * 1000);
+            else d = new Date(raw || Date.now());
+            return d && !isNaN(d.getTime()) ? d : new Date();
+        }
+
+        function spClaveDiaUTC(c) {
+            const d = spFechaComentario(c);
+            return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+        }
+
+        function spEtiquetaDiaUTC(c) {
+            const clave = spClaveDiaUTC(c);
+            const hoy = spClaveDiaUTC({ creadoEn: new Date() });
+            const ayerFecha = new Date();
+            ayerFecha.setUTCDate(ayerFecha.getUTCDate() - 1);
+            if (clave === hoy) return 'Hoy · UTC+0';
+            if (clave === spClaveDiaUTC({ creadoEn: ayerFecha })) return 'Ayer · UTC+0';
+            return spFechaComentario(c).toLocaleDateString('es-CO', {
+                timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric'
+            }) + ' · UTC+0';
+        }
+
+        function spHoraUTC(c) {
+            const d = spFechaComentario(c);
+            return String(d.getUTCHours()).padStart(2, '0') + ':'
+                + String(d.getUTCMinutes()).padStart(2, '0') + ' UTC';
+        }
+
+        function spMismoGrupo(anterior, actual) {
+            if (!anterior || !actual || anterior.c.esSistema || actual.c.esSistema) return false;
+            if (!anterior.id || !actual.id) return false;
+            if (spClaveDiaUTC(anterior.c) !== spClaveDiaUTC(actual.c)) return false;
+            const izquierda = Boolean(currentStaff) ? anterior.id.esStaffMsg : !anterior.id.esStaffMsg;
+            const derecha = Boolean(currentStaff) ? actual.id.esStaffMsg : !actual.id.esStaffMsg;
+            if (izquierda !== derecha) return false;
+            if (window.SoporteJS.claveAutorComentario(anterior.c)
+                !== window.SoporteJS.claveAutorComentario(actual.c)) return false;
+            const delta = Math.abs(spFechaComentario(actual.c).getTime() - spFechaComentario(anterior.c).getTime());
+            return delta <= 5 * 60 * 1000;
+        }
+
         async function renderComentariosList(comentarios) {
             const list = document.getElementById('comentariosList');
+            const counter = document.getElementById('spChatCounter');
             refreshCurrentStaff();
             if (!comentarios || !comentarios.length) {
                 list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Sin comentarios aún.</p></div>';
+                if (counter) counter.textContent = 'Sin mensajes';
+                delete list.dataset.spChatReady;
                 return;
             }
 
@@ -2548,22 +2779,60 @@
             // Evita pintar una respuesta antigua si llegó otra snapshot mientras resolvíamos roles.
             if (seq !== comentariosRenderSeq) return;
 
-            list.innerHTML = '';
-            comentarios.forEach(c => {
+            const verComoStaff = Boolean(currentStaff);
+            const items = comentarios.map(c => {
                 const rol = roles.get(window.SoporteJS.claveAutorComentario(c)) || 'usuario';
-                list.appendChild(buildComentario(c, rol));
+                return { c, rol, id: window.SoporteJS.identidadComentario(c, verComoStaff, rol) };
             });
-            list.scrollTop = list.scrollHeight;
+            items.forEach((item, i) => {
+                item.grupo = i > 0 && spMismoGrupo(items[i - 1], item);
+                item.grupoFin = !items[i + 1] || !spMismoGrupo(item, items[i + 1]);
+            });
+
+            // Scroll inteligente: si el usuario está leyendo el historial se
+            // conserva su posición; si ya estaba al final, sigue el chat vivo.
+            const prevTop = list.scrollTop;
+            const prevHeight = list.scrollHeight;
+            const primeraCarga = list.dataset.spChatReady !== '1';
+            const estabaAbajo = primeraCarga || (prevHeight - prevTop - list.clientHeight) < 120;
+
+            list.innerHTML = '';
+            let diaActual = '';
+            let mensajes = 0;
+            items.forEach(item => {
+                const dia = spClaveDiaUTC(item.c);
+                if (dia !== diaActual) {
+                    diaActual = dia;
+                    const separador = document.createElement('div');
+                    separador.className = 'sp-chat-day';
+                    separador.textContent = spEtiquetaDiaUTC(item.c);
+                    list.appendChild(separador);
+                }
+                if (!item.c.esSistema) mensajes++;
+                list.appendChild(buildComentario(item.c, item.rol, {
+                    id: item.id,
+                    grupo: item.grupo,
+                    grupoFin: item.grupoFin
+                }));
+            });
+
+            if (counter) counter.textContent = mensajes + (mensajes === 1 ? ' mensaje' : ' mensajes');
+            if (estabaAbajo) list.scrollTop = list.scrollHeight;
+            else list.scrollTop = Math.max(0, prevTop + (list.scrollHeight - prevHeight));
+            list.dataset.spChatReady = '1';
         }
 
         async function loadComentarios(ticketId) {
             const list = document.getElementById('comentariosList');
+            const counter = document.getElementById('spChatCounter');
             if (comentariosUnsub) {
                 comentariosUnsub();
             }
             if (comentariosRolesUnsub) comentariosRolesUnsub();
             comentariosRolesUnsub = null;
             comentariosActuales = [];
+            delete list.dataset.spChatReady;
+            if (counter) counter.textContent = 'Cargando…';
             list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Cargando...</p></div>';
             try {
                 const unsubscribeComments = await window.SoporteJS.suscribirComentarios(ticketId, comentarios => {
@@ -2574,6 +2843,7 @@
                     console.error(err);
                     if (currentTicketId === ticketId) {
                         list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Error al cargar.</p></div>';
+                        if (counter) counter.textContent = 'Sin conexión';
                     }
                 });
                 if (currentTicketId !== ticketId) {
@@ -2599,11 +2869,13 @@
                     if (currentTicketId === ticketId) renderComentariosList(comentarios);
                 } catch (e) {
                     list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Error al cargar.</p></div>';
+                    if (counter) counter.textContent = 'Sin conexión';
                 }
             }
         }
 
-        function buildComentario(c, rol) {
+        function buildComentario(c, rol, info) {
+            const extra = info || {};
             const div = document.createElement('div');
             const verComoStaff = Boolean(currentStaff);
             const cuerpo = window.SoporteJS.renderTextoComentario(c, verComoStaff);
@@ -2619,7 +2891,7 @@
             // Mensajes del staff: el usuario ve «SOPORTE PANTER STUDIO» SIN
             // rango escrito, pero con el color y el icono del rango DE QUIEN
             // escribió ese mensaje. El staff ve nombre + insignia.
-            const id = window.SoporteJS.identidadComentario(
+            const id = extra.id || window.SoporteJS.identidadComentario(
                 c, verComoStaff, rol || 'usuario'
             );
             // El color sale de la paleta oficial (hex sanitizado).
@@ -2628,9 +2900,13 @@
             // usuario ve el usuario a la derecha. Se usa la MISMA señal que
             // ya decide nombre/insignia/avatar (id.esStaffMsg).
             const esMio = verComoStaff ? id.esStaffMsg : !id.esStaffMsg;
+            const agrupado = Boolean(extra.grupo);
+            const conSello = !agrupado || extra.grupoFin !== false;
             div.className = 'comentario-item'
                 + (id.anonimo ? ' staff-anonimo' : (id.esStaffMsg ? ' staff' : ''))
-                + (esMio ? ' sp-msg--mine' : ' sp-msg--other');
+                + (esMio ? ' sp-msg--mine' : ' sp-msg--other')
+                + (agrupado ? ' sp-msg--group' : '')
+                + (conSello ? ' sp-msg--tail' : '');
 
             const avatarStyle = id.anonimo
                 ? ` style="color:${color};border-color:${color}66;background:${color}18;"`
@@ -2639,19 +2915,42 @@
                 ? ` style="border-left:3px solid ${color};"`
                 : '';
             const nombreStyle = id.anonimo ? ` style="color:${color};"` : '';
+            const metaHtml = agrupado ? '' : `
+                    <div class="comentario-meta">
+                        <strong${nombreStyle}>${escHtml(id.nombre)}</strong>
+                        ${id.badgeHtml}
+                    </div>`;
+            const selloHtml = conSello ? `
+                    <div class="sp-chat-stamp" title="${escHtml(window.SoporteJS.formatDate(c.creadoEn))}">
+                        <span>${spHoraUTC(c)}</span>
+                        ${esMio ? '<span class="sp-chat-ticks" aria-label="Enviado"><i class="fa-solid fa-check" aria-hidden="true"></i><i class="fa-solid fa-check" aria-hidden="true"></i></span>' : ''}
+                    </div>` : '';
 
             div.innerHTML = `
                 <div class="comentario-avatar"${avatarStyle}>${id.avatarHtml}</div>
                 <div class="comentario-bubble"${burbujaStyle}>
-                    <div class="comentario-meta">
-                        <strong${nombreStyle}>${escHtml(id.nombre)}</strong>
-                        ${id.badgeHtml}
-                        <span>${window.SoporteJS.formatDate(c.creadoEn)}</span>
-                    </div>
+                    ${metaHtml}
                     <div class="comentario-texto">${cuerpo}</div>
+                    ${selloHtml}
                 </div>`;
             return div;
         }
+
+        /* Composer: crece con el texto, Enter envía y Mayús+Enter salta línea.
+           El evento se detiene para que ningún atajo global intercepte Enter. */
+        const chatInput = document.getElementById('nuevoComentario');
+        function ajustarAlturaChatInput() {
+            if (!chatInput) return;
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+        }
+        chatInput?.addEventListener('input', ajustarAlturaChatInput);
+        chatInput?.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('enviarComentarioBtn')?.click();
+        });
 
         document.getElementById('enviarComentarioBtn')?.addEventListener('click', async () => {
             if (!currentUser || !currentTicketId) return;
@@ -2682,7 +2981,8 @@
                     currentUser.email
                 );
                 avisarSincronizacion(resultado);
-                document.getElementById('nuevoComentario').value = '';
+                chatInput.value = '';
+                ajustarAlturaChatInput();
                 if (!comentariosUnsub) await loadComentarios(currentTicketId);
                 showToast('Comentario enviado', 'success');
             } catch (err) {
