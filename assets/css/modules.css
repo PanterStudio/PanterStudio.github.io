@@ -66,7 +66,7 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     gap: 5px;
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius: 7px;
     font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.045em;
@@ -88,7 +88,7 @@ h1, h2, h3, h4, h5, h6,
     padding: 0 !important;
     background: none !important;
     box-shadow: none !important;
-    border-radius: 999px;
+    border-radius: 7px;
 }
 
 .auth-role-badge.ps-role-badge-host {
@@ -103,18 +103,58 @@ h1, h2, h3, h4, h5, h6,
     text-overflow: ellipsis;
 }
 
-/* Fallback por si el badge se construye sólo con clases (paleta oficial). */
+/* Fallback por si el badge se construye sólo con clases (paleta oficial).
+   Las variables en línea que imprime roles.js#badgeHtml mandan siempre;
+   si no hay inline, se usa la paleta global de role-colors.js y, como
+   último recurso, el hexadecimal oficial de cada rango. Así el texto de
+   Administrador es rojo (#ff0000), nunca amarillo. */
 .ps-role-admin_owner,
-.ps-role-founder_ceo { color: #f1c40f; background: rgba(241, 196, 15, 0.13); border-color: rgba(241, 196, 15, 0.4); }
-.ps-role-director    { color: #ff0000; background: rgba(255, 0, 0, 0.12); border-color: rgba(255, 0, 0, 0.35); }
-.ps-role-administrador { color: #f1c40f; background: rgba(241, 196, 15, 0.12); border-color: rgba(241, 196, 15, 0.35); }
-.ps-role-programador { color: #ffbc00; background: rgba(255, 188, 0, 0.12); border-color: rgba(255, 188, 0, 0.35); }
-.ps-role-modelador   { color: #6f5cff; background: rgba(111, 92, 255, 0.12); border-color: rgba(111, 92, 255, 0.35); }
-.ps-role-moderador   { color: #e67e22; background: rgba(230, 126, 34, 0.12); border-color: rgba(230, 126, 34, 0.35); }
-.ps-role-soporte     { color: #00a715; background: rgba(0, 167, 21, 0.12); border-color: rgba(0, 167, 21, 0.35); }
-.ps-role-creador_contenido { color: #9d00ff; background: rgba(157, 0, 255, 0.12); border-color: rgba(157, 0, 255, 0.35); }
-.ps-role-vip         { color: #ff7ddf; background: rgba(255, 125, 223, 0.12); border-color: rgba(255, 125, 223, 0.35); }
-.ps-role-usuario     { color: #0055ff; background: rgba(0, 85, 255, 0.12); border-color: rgba(0, 85, 255, 0.3); }
+.ps-role-founder_ceo {
+    color: var(--ps-role-color, var(--ps-role-founder_ceo, #f1c40f));
+    background: var(--ps-role-bg, var(--ps-role-founder_ceo-bg, rgba(241, 196, 15, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-founder_ceo-border, rgba(241, 196, 15, 0.35)));
+}
+.ps-role-administrador,
+.ps-role-director {
+    color: var(--ps-role-color, var(--ps-role-administrador, #ff0000));
+    background: var(--ps-role-bg, var(--ps-role-administrador-bg, rgba(255, 0, 0, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-administrador-border, rgba(255, 0, 0, 0.35)));
+}
+.ps-role-programador {
+    color: var(--ps-role-color, var(--ps-role-programador, #ffbc00));
+    background: var(--ps-role-bg, var(--ps-role-programador-bg, rgba(255, 188, 0, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-programador-border, rgba(255, 188, 0, 0.35)));
+}
+.ps-role-modelador {
+    color: var(--ps-role-color, var(--ps-role-modelador, #6f5cff));
+    background: var(--ps-role-bg, var(--ps-role-modelador-bg, rgba(111, 92, 255, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-modelador-border, rgba(111, 92, 255, 0.35)));
+}
+.ps-role-moderador {
+    color: var(--ps-role-color, var(--ps-role-moderador, #e67e22));
+    background: var(--ps-role-bg, var(--ps-role-moderador-bg, rgba(230, 126, 34, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-moderador-border, rgba(230, 126, 34, 0.35)));
+}
+.ps-role-soporte {
+    color: var(--ps-role-color, var(--ps-role-soporte, #00a715));
+    background: var(--ps-role-bg, var(--ps-role-soporte-bg, rgba(0, 167, 21, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-soporte-border, rgba(0, 167, 21, 0.35)));
+}
+.ps-role-creador_contenido {
+    color: var(--ps-role-color, var(--ps-role-creador_contenido, #9d00ff));
+    background: var(--ps-role-bg, var(--ps-role-creador_contenido-bg, rgba(157, 0, 255, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-creador_contenido-border, rgba(157, 0, 255, 0.35)));
+}
+.ps-role-vip {
+    color: var(--ps-role-color, var(--ps-role-vip, #ff7ddf));
+    background: var(--ps-role-bg, var(--ps-role-vip-bg, rgba(255, 125, 223, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-vip-border, rgba(255, 125, 223, 0.35)));
+}
+.ps-role-usuario {
+    color: var(--ps-role-color, var(--ps-role-usuario, #0055ff));
+    background: var(--ps-role-bg, var(--ps-role-usuario-bg, rgba(0, 85, 255, 0.12)));
+    border-color: var(--ps-role-border, var(--ps-role-usuario-border, rgba(0, 85, 255, 0.3)));
+}
 
 /* Nav: el nombre no debe romper el layout con badges largos. */
 .nav-user-name {
@@ -144,7 +184,7 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     gap: 7px;
     padding: 8px 14px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.09);
     background: rgba(22, 27, 40, 0.7);
     color: #94a3b8;
@@ -170,7 +210,7 @@ h1, h2, h3, h4, h5, h6,
 .ps-team-count {
     margin-left: 0.35rem;
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: 7px;
     font-size: 0.68rem;
     background: rgba(255, 255, 255, 0.07);
 }
@@ -753,7 +793,7 @@ h1, h2, h3, h4, h5, h6,
 
 .ps-role-custom-pill {
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid rgba(168, 85, 247, 0.4);
     background: rgba(168, 85, 247, 0.12);
     color: #d8b4fe;
@@ -772,7 +812,7 @@ h1, h2, h3, h4, h5, h6,
 
 .ps-role-perm {
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.04);
     color: #64748b;
@@ -910,7 +950,10 @@ html.ps-auth-locked body {
     background: rgba(4, 7, 13, 0.82);
     -webkit-backdrop-filter: blur(14px) saturate(120%);
     backdrop-filter: blur(14px) saturate(120%);
-    animation: ps-gate-fade 0.35s ease both;
+    /* Sin fade de opacidad: en móvil/pestañas en segundo plano la animación
+       puede quedarse en el frame 0 y dejar el gate invisible pero capturando
+       clics. El overlay debe ser visible desde el primer paint. */
+    animation: none;
 }
 
 .ps-auth-gate[hidden] {
@@ -979,7 +1022,7 @@ html.ps-auth-locked body {
     gap: 0.45rem;
     margin: 0 0 0.55rem;
     padding: 4px 12px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid rgba(0, 210, 255, 0.3);
     background: rgba(0, 176, 255, 0.08);
     color: #67e8f9;
@@ -1202,14 +1245,11 @@ html.ps-auth-locked body {
 .ps-auth-gate-spinner span:nth-child(2) { animation-delay: 0.15s; }
 .ps-auth-gate-spinner span:nth-child(3) { animation-delay: 0.3s; }
 
-@keyframes ps-gate-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
+/* La tarjeta sólo anima transform: si el navegador pausa la animación, el
+   contenido sigue legible (no se queda con opacity:0). */
 @keyframes ps-gate-rise {
-    from { opacity: 0; transform: translateY(16px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { transform: translateY(16px) scale(0.985); }
+    to { transform: translateY(0) scale(1); }
 }
 
 @keyframes ps-gate-pulse {
@@ -1264,4 +1304,51 @@ html.ps-auth-locked body {
     .ps-auth-gate-spinner span {
         animation: none !important;
     }
+}
+
+/* ── Badges/rangos: radios compactos en todo el sitio ───────── */
+.auth-role-badge,
+.ps-role-badge,
+.ps-role-badge-host,
+.auth-role-badge.ps-role-badge-host,
+.ps-role-custom-pill,
+.ps-role-perm,
+.ps-team-filter,
+.ps-team-count,
+.ps-auth-gate-kicker,
+.feature-badge,
+.ann-banner-badge,
+.gallery-category-badge,
+.nav-right > #adminNavLink.nav-admin-chip { border-radius: 8px; }
+.nav-user-pill .auth-role-badge,
+.nav-user-pill .ps-role-badge { border-radius: 6px; }
+@media (max-width: 720px) {
+    .ps-role-badge, .auth-role-badge { border-radius: 6px; }
+}
+
+/* ── Móvil (Android/iOS): escala y campos ───────────────────── */
+@media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    input, select, textarea { font-size: 16px !important; }
+    .container { padding-left: .75rem !important; padding-right: .75rem !important; }
+    img, video, canvas { max-width: 100%; height: auto; }
+    *, *::before, *::after { box-sizing: border-box; }
+}
+@media (max-width: 480px) {
+    .btn { min-height: 40px; }
+    .card { padding: .9rem !important; }
+    h1 { letter-spacing: -.02em; }
+}
+
+/* Gate de acceso: tarjeta adaptada a móviles estrechos, sin ocultarla. */
+@media (max-width: 640px) {
+    .ps-auth-gate { padding: .75rem !important; }
+    .ps-auth-gate-card { width: 100%; max-width: 420px; border-radius: 18px; }
+    .ps-auth-gate-actions { flex-direction: column; }
+    .ps-auth-gate-btn { width: 100%; }
+    html.ps-auth-locked body { overscroll-behavior: contain; }
+}
+@media (max-width: 360px) {
+    .ps-auth-gate-card { padding: 1.1rem .85rem !important; }
+    .ps-auth-gate-text { font-size: .8rem !important; }
 }

@@ -161,7 +161,7 @@
 }
 .foro-panel-head h2, .foro-side-head h3 { font-size: .88rem; font-weight: 800; letter-spacing: .02em; display: inline-flex; align-items: center; gap: 8px; }
 .foro-panel-head h2 i, .foro-side-head h3 i { color: var(--foro-cyan); }
-.foro-side-head .count { font-size: .7rem; font-weight: 800; color: var(--foro-dim); background: rgba(255,255,255,.05); padding: 2px 8px; border-radius: 100px; }
+.foro-side-head .count { font-size: .7rem; font-weight: 800; color: var(--foro-dim); background: rgba(255,255,255,.05); padding: 2px 8px; border-radius: 6px; }
 .foro-side-body { padding: .75rem 1rem; }
 
 /* ── BARRA DE HERRAMIENTAS DEL ÍNDICE ──────────────────────── */
@@ -277,7 +277,7 @@
 .foro-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foro-author-name { font-size: .95rem; font-weight: 900; color: #fff; word-break: break-word; }
 .foro-author-badge { margin: .5rem 0; transform: scale(.9); }
-.foro-author-op { display: inline-block; margin-top: .4rem; padding: 2px 9px; border-radius: 100px; font-size: .64rem; font-weight: 800; background: rgba(0,176,255,.12); color: #7dd3fc; border: 1px solid var(--foro-line-strong); }
+.foro-author-op { display: inline-block; margin-top: .4rem; padding: 2px 9px; border-radius: 6px; font-size: .64rem; font-weight: 800; background: rgba(0,176,255,.12); color: #7dd3fc; border: 1px solid var(--foro-line-strong); }
 .foro-author-stats { margin-top: .75rem; padding-top: .7rem; border-top: 1px dashed var(--foro-line); text-align: left; }
 .foro-author-stats div { display: flex; justify-content: space-between; gap: .4rem; font-size: .7rem; color: var(--foro-dim); padding: 2px 0; }
 .foro-author-stats b { color: var(--foro-text); }
@@ -436,4 +436,23 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .foro-wrap * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 480px) {
+    .foro-hero h1 { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; }
+    .foro-topic-row { grid-template-columns: 30px minmax(0,1fr) !important; gap: .5rem; }
+    /* La fila tiene 3 celdas en el DOM; en 2 columnas la de respuestas
+       sobrante crea una fila implícita y se pisa con la siguiente. */
+    .foro-topic-row > .foro-topic-cell:not(.vistas) { display: none; }
+    .foro-topic-title { min-width: 0; overflow-wrap: anywhere; }
+    .foro-more-menu { min-width: 150px !important; }
+    .foro-emoji-panel { width: 100% !important; max-width: 244px; }
+    .foro-author-badge { transform: scale(.9) !important; }
+    input, select, textarea { font-size: 16px !important; }
+}
+@media (max-width: 360px) {
+    .foro-topic-row { padding: .6rem .7rem; gap: .4rem; }
+    .foro-topic-ico { width: 28px; height: 28px; }
+    .foro-more-menu { min-width: 0 !important; width: min(150px, 62vw) !important; }
+    .foro-sticky-actions { flex-wrap: wrap; }
+    .foro-breadcrumb .current { max-width: 46vw; }
 }

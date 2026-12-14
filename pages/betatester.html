@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/modules.css">
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script src="../assets/js/core/roles.js"></script>
     <script src="../assets/js/core/role-colors.js"></script>
     <script src="../assets/js/core/bbcode.js"></script>
@@ -37,10 +36,12 @@
             height: 100%;
             object-fit: cover;
             filter: brightness(0.3) saturate(1.4);
-            transform: scale(1.02);
+            /* Sin escala base: la imagen no genera overflow permanente.
+               El zoom se aplica sólo al pasar el cursor (effecto decorativo). */
+            transform: none;
             transition: transform 0.8s ease;
         }
-        .bt-hero:hover .bt-hero-bg { transform: scale(1.06); }
+        .bt-hero:hover .bt-hero-bg { transform: scale(1.04); }
         .bt-hero-overlay {
             position: absolute;
             inset: 0;
@@ -525,7 +526,7 @@
     <nav class="navbar">
         <div class="nav-left">
             <a href="../index.html" class="nav-logo">
-                <img src="../recursos/PSGD.png" alt="PS Logo" style="height:32px;">
+                <img decoding="async" src="../recursos/PSGD.png" alt="PS Logo" style="height:32px;">
                 <span>Panter Studio</span>
             </a>
         </div>
@@ -572,7 +573,7 @@
         
         <!-- HERO BANNER ÉPICO -->
         <div class="bt-hero">
-            <img src="https://i.imgur.com/1IRRyFY.jpeg" alt="Beta Tester" class="bt-hero-bg">
+            <img decoding="async" src="https://i.imgur.com/1IRRyFY.jpeg" alt="Beta Tester" class="bt-hero-bg">
             <div class="bt-hero-overlay"></div>
             <div class="bt-hero-content">
                 <div>

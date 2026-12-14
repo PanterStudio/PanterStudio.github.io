@@ -247,7 +247,7 @@ header > p {
 .auth-role-badge {
   padding: 2px 8px;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-  border-radius: 20px;
+  border-radius: 7px;
   font-size: 0.65rem;
   font-weight: 800;
   color: white;
@@ -333,6 +333,40 @@ nav {
   box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.06);
 }
 
+/* ── Scrollbar global (acorde a la paleta Panter) ─────────────── */
+/* Firefox */
+html, body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.38) rgba(255, 255, 255, 0.04);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 176, 255, 0.34) rgba(255, 255, 255, 0.03);
+}
+
+/* Chromium / Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.55), rgba(64, 196, 255, 0.30));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.78), rgba(64, 196, 255, 0.48));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* La nav y las pestañas deslizables siguen sin barra visible */
 nav::-webkit-scrollbar { display: none; }
 
 .nav-left, .nav-right {
@@ -482,7 +516,8 @@ nav a.active,
 }
 
 #mainContent {
-  animation: fadeIn 0.6s var(--ease-smooth);
+  /* Sin animación de entrada: los listados en vivo se repintan solos y
+     reiniciar el fade se percibía como parpadeo. */
 }
 
 @keyframes fadeIn {
@@ -492,11 +527,8 @@ nav a.active,
 
 section {
   margin-bottom: 4rem;
-  animation: fadeInUp 0.8s var(--ease-smooth) both;
+  /* La animación de entrada se eliminó por el mismo motivo que #mainContent. */
 }
-
-section:nth-child(2) { animation-delay: 0.1s; }
-section:nth-child(3) { animation-delay: 0.2s; }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }
@@ -847,16 +879,28 @@ section:nth-child(3) { animation-delay: 0.2s; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Scrollbar personalizado para modales */
-.promo-content::-webkit-scrollbar, .auth-modal-card::-webkit-scrollbar {
-  width: 8px;
+/* Scrollbar de modales: mismo estilo que el global, un poco más estrecho */
+.promo-content::-webkit-scrollbar,
+.auth-modal-card::-webkit-scrollbar,
+.username-modal-card::-webkit-scrollbar { width: 8px; height: 8px; }
+.promo-content::-webkit-scrollbar-track,
+.auth-modal-card::-webkit-scrollbar-track,
+.username-modal-card::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+.promo-content::-webkit-scrollbar-thumb,
+.auth-modal-card::-webkit-scrollbar-thumb,
+.username-modal-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.55), rgba(64, 196, 255, 0.30));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
 }
-.promo-content::-webkit-scrollbar-track { background: transparent; }
-.promo-content::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.1);
-  border-radius: 4px;
+.promo-content::-webkit-scrollbar-thumb:hover,
+.auth-modal-card::-webkit-scrollbar-thumb:hover,
+.username-modal-card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 176, 255, 0.78), rgba(64, 196, 255, 0.48));
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
-.promo-content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
 
 .promo-close, .auth-modal-close {
   position: absolute;
@@ -938,7 +982,7 @@ section:nth-child(3) { animation-delay: 0.2s; }
   padding: 0.4rem 1rem;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 100px;
+  border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -1471,24 +1515,31 @@ footer p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  width: 42px;
+  height: 42px;
+  background: rgba(11,14,20,0.92);
+  border: 1px solid rgba(0,176,255,0.25);
   border-radius: 10px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.2s;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transition: background 0.2s, border-color 0.2s;
   padding: 0;
 }
-.nav-hamburger:hover { background: rgba(0, 176, 255,0.15); border-color: var(--color-primary); }
+.nav-hamburger:hover,
+nav.nav-open .nav-hamburger {
+  background: rgba(0,176,255,0.15);
+  border-color: rgba(0,176,255,0.6);
+}
 .nav-hamburger span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
-  background: var(--text-primary);
+  background: #fff;
   border-radius: 2px;
-  transition: all 0.3s var(--ease-elastic);
+  transition: all 0.25s ease;
   transform-origin: center;
 }
 /* Estado abierto — X */
@@ -1508,16 +1559,25 @@ nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rota
   border-radius: 16px;
   padding: 0.75rem;
   flex-direction: column;
+  /* La barra padre centra sus hijos: el drawer debe estirarse y alinear
+     todo a la izquierda para que no queden bloques estrechos y centrados. */
+  align-items: stretch;
+  flex-wrap: nowrap;
   gap: 4px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 16px 40px rgba(0,0,0,0.5);
   animation: menuDrop 0.3s var(--ease-elastic);
+  /* En pantallas bajas el drawer debe desplazarse, no salirse del viewport. */
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 998;
 }
 @keyframes menuDrop {
-  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { transform: translateY(-10px) scale(0.97); }
+  to   { transform: translateY(0) scale(1); }
 }
 nav.nav-open .nav-mobile-menu { display: flex; }
 
@@ -1576,6 +1636,8 @@ nav.nav-open .nav-mobile-menu { display: flex; }
     overflow: visible;
     position: sticky;
   }
+  .nav-left, .nav-right { min-width: 0; flex-shrink: 1; }
+  .nav-logo { min-width: 0; }
   .nav-logo span {
     font-size: 0.88rem;
     white-space: nowrap;
@@ -2521,6 +2583,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
     padding-bottom: 5px;
     scrollbar-width: none;
 }
+.store-tabs::-webkit-scrollbar { display: none; }
 .store-tab {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
@@ -2698,6 +2761,17 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   min-height: 250px; /* rectangle estándar */
 }
 
+/* Top Conductores en vivo: comfortable en pantallas pequeñas */
+@media (max-width: 600px) {
+  #live-drivers-section {
+    padding: 1.25rem !important;
+    border-radius: 18px !important;
+    margin-bottom: 2rem !important;
+  }
+  #live-drivers-section h2 { font-size: 1.2rem !important; }
+  #liveTopDriversGrid { grid-template-columns: 1fr !important; }
+}
+
 /* En móvil: alturas reducidas */
 @media (max-width: 600px) {
   .ad-slot-wrapper.ad-horizontal .ad-slot-inner {
@@ -2791,7 +2865,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   font-size: 0.65rem;
   font-weight: 800;
   padding: 2px 8px;
-  border-radius: 100px;
+  border-radius: 7px;
   margin-bottom: 0.5rem;
 }
 
@@ -3255,7 +3329,7 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   background: rgba(10, 14, 24, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 100px;
+  border-radius: 7px;
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--color-primary-light);
@@ -3279,6 +3353,14 @@ nav.nav-open .nav-mobile-menu { display: flex; }
   color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
+}
+
+@media (max-width: 480px) {
+  /* minmax(320px, 1fr) desbordaba en pantallas de 320px. */
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .gallery-card-body { padding: 1rem; }
+  .gallery-card-title { font-size: 1rem; }
+  .gallery-card-desc { font-size: .8rem; }
 }
 
 /* Lightbox Modal */
@@ -3511,7 +3593,7 @@ nav > .nav-right {
   gap: 5px;
   flex: 0 0 auto;
   padding: 6px 10px;
-  border-radius: 100px;
+  border-radius: 8px;
   border: 1px solid rgba(0, 176, 255, .35);
   background: rgba(0, 176, 255, .08);
   color: #7dd3fc;
@@ -3546,6 +3628,7 @@ nav > .nav-right {
   white-space: nowrap;
   font-size: 0.56rem;
   padding: 2px 6px;
+  border-radius: 6px;
   flex: 0 1 auto;
 }
 
@@ -3596,4 +3679,241 @@ nav > .nav-right {
   .nav-logo span { max-width: 105px; font-size: 0.82rem; }
   .nav-brand-avatar-link { margin-left: 6px; }
   .nav-user-chevron { display: none; }
+}
+
+/* ========================================
+   FIX MÓVIL ADAPTATIVO — drawer y solapes
+   ======================================== */
+/* El drawer es un <nav> anidado: hereda width/margin/max-width del selector
+   `nav` global. Se neutraliza esa herencia para que siempre quede alineado
+   con la barra y no se encime con el contenido. */
+nav > .nav-mobile-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: .75rem;
+  box-sizing: border-box;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  z-index: 1001;
+}
+nav.nav-open > .nav-mobile-menu { display: flex; }
+nav > .nav-hamburger { position: relative; z-index: 1002; flex: 0 0 42px; }
+nav > .nav-right { min-width: 0; }
+
+@media (max-width: 640px) {
+  nav > .nav-mobile-menu { padding: .65rem; }
+  .nav-mobile-menu a,
+  .nav-mobile-menu .nav-dropdown-toggle { padding: .65rem .9rem; }
+  .nav-mobile-sub { padding-left: .6rem; }
+}
+
+@media (max-width: 360px) {
+  nav > .nav-mobile-menu { left: -.15rem; right: -.15rem; width: auto; }
+  .nav-logo span { max-width: 82px; font-size: .78rem; }
+  .nav-mobile-menu a,
+  .nav-mobile-menu .nav-dropdown-toggle { padding: .55rem .7rem; font-size: .9rem; }
+  .nav-mobile-sub { padding-left: .35rem; }
+}
+
+/* Contenido de inicio: Evita que el hero quede debajo de la nav sticky y
+   mantiene las tarjetas dentro del ancho disponible en móvil. */
+@media (max-width: 640px) {
+  .main-container { padding-top: 1.25rem !important; }
+  .index-hero-container,
+  .stats-counter-strip,
+  .novedades-live-banner,
+  .beta-recruitment-banner,
+  .features-grid { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .stats-counter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* Los banners dejan de competir por espacio: texto arriba y acción
+     completa debajo, sin `white-space:nowrap` que recorte el botón. */
+  .novedades-live-banner,
+  .beta-recruitment-banner {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+    border-radius: 18px;
+  }
+  .novedades-live-left,
+  .beta-banner-left { width: 100%; max-width: 100%; min-width: 0; }
+  .novedades-live-title,
+  .beta-banner-title { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .novedades-live-desc,
+  .beta-banner-desc { overflow-wrap: anywhere; }
+  .btn-novedades-action,
+  .btn-beta-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    white-space: normal;
+    text-align: center;
+    font-size: .85rem;
+  }
+}
+@media (max-width: 360px) {
+  .stats-counter-strip { grid-template-columns: 1fr !important; }
+  .stat-card { padding: .8rem .6rem !important; }
+  .novedades-live-banner,
+  .beta-recruitment-banner { padding: 1rem .75rem; }
+  .btn-novedades-action,
+  .btn-beta-action { padding: 11px 10px; font-size: .8rem; }
+}
+
+/* ========================================
+   DRAWER MÓVIL — mismo lenguaje visual que
+   el sidebar del Panel Admin (lateral oscuro,
+   deslizamiento y capa oscura detrás)
+   ======================================== */
+@media (max-width: 1100px) {
+  /* Sin backdrop-filter el drawer puede ser fixed respecto al viewport. */
+  nav:not(.nav-mobile-menu) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11,14,20,0.96);
+    border-color: rgba(0,176,255,0.25);
+  }
+  /* script.js ajusta el z-index según el nav de cada página (Perfil usa 799). */
+  .nav-mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 998;
+  }
+  .nav-mobile-overlay.open { display: block; }
+
+  nav > .nav-mobile-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 280px;
+  max-width: 82vw;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem 1.2rem;
+  box-sizing: border-box;
+  border: 1px solid rgba(0,176,255,0.18);
+  border-left: none;
+  border-radius: 0 20px 20px 0;
+  background: #0b0e14;
+  box-shadow: none;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateX(-105%);
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+  animation: none;
+  z-index: 1100;
+}
+  nav.nav-open > .nav-mobile-menu {
+    display: flex;
+    transform: translateX(0);
+    box-shadow: 8px 0 40px rgba(0,0,0,0.6);
+  }
+}
+
+/* Cabecera del drawer: misma jerarquía que .sidebar-brand del admin. */
+nav > .nav-mobile-menu::before {
+  content: 'PANTER STUDIO';
+  display: block;
+  flex: 0 0 auto;
+  padding: 0 .35rem .9rem;
+  color: #40c4ff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nav-mobile-menu > .nav-mobile-user-section {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0 .35rem 1rem;
+  margin: 0 0 .5rem;
+  border-bottom: 1px solid rgba(0,176,255,0.16);
+}
+.nav-mobile-menu > a,
+.nav-mobile-menu > .nav-dropdown-toggle,
+.nav-mobile-user-section a,
+.nav-mobile-user-section .btn-logout-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 42px;
+  padding: .7rem .85rem;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.nav-mobile-menu > a i,
+.nav-mobile-menu > .nav-dropdown-toggle i,
+.nav-mobile-user-section i {
+  width: 20px;
+  flex: 0 0 20px;
+  text-align: center;
+  color: #40c4ff;
+  font-size: .9rem;
+}
+.nav-mobile-menu > a:hover,
+.nav-mobile-menu > a:focus-visible,
+.nav-mobile-menu > .nav-dropdown-toggle:hover,
+.nav-mobile-user-section a:hover,
+.nav-mobile-user-section .btn-logout-link:hover {
+  background: rgba(0,176,255,0.10);
+  color: #40c4ff;
+  padding-left: .95rem;
+}
+.nav-mobile-menu > a.active {
+  color: #40c4ff;
+  background: rgba(0,176,255,0.10);
+  box-shadow: inset 3px 0 0 #00b0ff;
+}
+.nav-mobile-menu hr {
+  width: 100%;
+  margin: .5rem 0;
+  border-top: 1px solid rgba(0,176,255,0.10);
+}
+.nav-mobile-menu > span {
+  flex: 0 0 auto;
+  padding: .35rem .85rem !important;
+  color: #64748b !important;
+}
+.nav-mobile-sub {
+  width: 100%;
+  padding-left: .85rem !important;
+}
+.nav-mobile-sub a {
+  font-size: .82rem;
+  min-height: 36px;
+  padding: .5rem .8rem;
+}
+@media (max-width: 360px) {
+  nav > .nav-mobile-menu { width: 88vw; padding: 1.2rem .9rem; }
 }

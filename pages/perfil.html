@@ -30,10 +30,7 @@
     <link rel="stylesheet" href="../assets/css/modules.css">
   
   <!-- Scripts Externos (Async/Defer) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-8870488962578785">
-  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
-  
   <!-- Config Firebase -->
   <script src="../assets/js/core/roles.js"></script>
     <script src="../assets/js/core/role-colors.js"></script>
@@ -844,7 +841,7 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border-radius: var(--radius-full);
+    border-radius: 8px;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.1);
     color: var(--text-primary);
@@ -1126,7 +1123,7 @@
     font-weight: 800;
     letter-spacing: .03em;
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius: 7px;
     border: 1px solid #94a3b866;
     color: #94a3b8;
     background: #94a3b81f;
@@ -1358,7 +1355,7 @@
   .rdm-status {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--radius-full);
+    border-radius: 7px;
     font-size: .7rem;
     font-weight: 800;
   }
@@ -1955,6 +1952,12 @@
     background: rgba(255,255,255,0.05);
     border-color: var(--text-primary);
   }
+  /* Rangos e insignias: bordes compactos en todo Perfil */
+  .bp, .ref-tier-badge, .rdm-status { border-radius: 7px; }
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+    .bp, .ref-tier-badge, .rdm-status { border-radius: 6px; }
+  }
   </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -1969,7 +1972,7 @@
   <nav role="navigation" aria-label="Menú principal">
     <div class="nav-left">
       <a href="../index.html" class="nav-logo">
-        <img src="../recursos/PSGD.png" alt="Panter Studio">
+        <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio">
         <span>Panter Studio</span>
       </a>
     </div>
@@ -2016,7 +2019,7 @@
   <main id="profileAuthSection" class="auth-gate" role="main">
     <div class="auth-card" role="dialog" aria-labelledby="authTitle" style="max-width:440px; border-radius:24px; background:rgba(13, 18, 31, 0.95); border:1px solid rgba(0, 210, 255, 0.2); box-shadow:0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.15); padding:2rem;">
       <div style="text-align:center; margin-bottom:1.25rem;">
-          <img src="../recursos/PSGD.png" alt="Panter Studio" class="auth-logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;">
+          <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio" class="auth-logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;">
           <h1 id="authTitle" style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">SOPORTE PS GAME DEV</h1>
           <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y Gestión de Servicios</p>
       </div>
@@ -2050,6 +2053,11 @@
                   <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748b;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
               </div>
           </div>
+
+          <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
+              <input type="checkbox" id="perfilRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
+              Mantener la sesión iniciada en este dispositivo
+          </label>
 
           <button type="submit" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(0,102,255,0.3);">
               INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -2414,7 +2422,7 @@
     <div id="tab-games" class="profile-tab-content" role="tabpanel">
       <div class="game-library" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
         <a href="https://nuestratierra-2bb4a.web.app" target="_blank" rel="noopener" class="game-card">
-          <img src="https://media.discordapp.net/attachments/1475940325280321556/1500515683736223744/Nuestra_Tierra_Job_Simulator.png?ex=6a1da1a1&is=6a1c5021&hm=4b631211f8be9a6f6d14c6af439ddab1f3745a986980ed10f4d103fe59beeeb9&=&format=webp&quality=lossless&width=1730&height=508" alt="Nuestra Tierra" class="game-card-img">
+          <img loading="lazy" decoding="async" src="https://media.discordapp.net/attachments/1475940325280321556/1500515683736223744/Nuestra_Tierra_Job_Simulator.png?ex=6a1da1a1&is=6a1c5021&hm=4b631211f8be9a6f6d14c6af439ddab1f3745a986980ed10f4d103fe59beeeb9&=&format=webp&quality=lossless&width=1730&height=508" alt="Nuestra Tierra" class="game-card-img">
           <div class="game-card-body">
             <span class="game-card-title">Nuestra Tierra</span>
             <span class="game-card-info">Simulador Job 3D</span>
@@ -2438,7 +2446,7 @@
         
         <!-- Identidad Discord: el CORREO es la clave de identidad (solo lectura) -->
         <div class="pm-grp" style="background: rgba(88, 101, 242, 0.12); border: 1.5px solid rgba(88, 101, 242, 0.35); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px;">
-          <img id="editDiscordAvatarPreview" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #5865F2; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 12px rgba(88,101,242,0.4);">
+          <img loading="lazy" decoding="async" id="editDiscordAvatarPreview" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #5865F2; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 12px rgba(88,101,242,0.4);">
           <div style="flex: 1; min-width: 0;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span id="editDiscordNamePreview" style="font-weight: 800; font-size: 1.05rem; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Usuario Discord</span>

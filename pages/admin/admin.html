@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#00b0ff">
     <title>Panel Administrativo - Panter Studio</title>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
     <link rel="icon" href="../../recursos/PSGD.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
@@ -68,7 +67,7 @@
     }
     .kanban-col-count {
         background: rgba(255,255,255,0.08);
-        border-radius: 100px;
+        border-radius: 7px;
         padding: 2px 8px;
         font-size: 0.7rem;
         font-weight: 700;
@@ -114,7 +113,7 @@
         font-size: 0.65rem;
         font-weight: 700;
         padding: 2px 7px;
-        border-radius: 100px;
+        border-radius: 7px;
         border: 1px solid;
     }
     .tag-gameplay { color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.1); }
@@ -280,7 +279,6 @@
         align-items: flex-start;
         gap: 12px;
         transition: all 0.2s;
-        animation: fadeIn 0.25s ease-out;
     }
     .idea-item:hover { background: rgba(255,255,255,0.04); border-color: rgba(0,176,255,0.2); }
     .idea-item.discarded { opacity: 0.4; }
@@ -579,7 +577,7 @@
         font-size: 0.72rem;
         font-weight: 800;
         padding: 3px 10px;
-        border-radius: 100px;
+        border-radius: 7px;
         border: 1px solid;
     }
 
@@ -758,13 +756,131 @@
     .ps-assign-people { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
     .ps-assign-chip {
         display: inline-flex; align-items: center; gap: .45rem;
-        padding: 5px 10px; border-radius: 100px;
+        padding: 5px 10px; border-radius: 7px;
         background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
         font-size: .76rem; color: #e2e8f0;
     }
     .ps-assign-chip button { background: none; border: none; color: #f87171; cursor: pointer; font-size: .85rem; line-height: 1; padding: 0; }
     .ps-assign-empty { font-size: .75rem; color: var(--admin-text-muted, #8a99ad); }
     .ps-assign-manual { margin-top: 1.5rem; }
+
+    /* ── Registro de tickets por staff ── */
+    .ticket-report-summary {
+        margin: .2rem 0 1rem; font-size: .82rem; color: var(--admin-text-muted, #8a99ad);
+    }
+    .ticket-report-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: .85rem;
+    }
+    .ticket-staff-card {
+        border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+        background: rgba(15,23,42,.55); padding: 1rem; min-width: 0;
+    }
+    .ticket-staff-head {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;
+        flex-wrap: wrap; margin-bottom: .7rem;
+    }
+    .ticket-staff-name { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .ticket-staff-name strong { color: #fff; font-size: .92rem; }
+    .ticket-staff-name small { display: block; width: 100%; color: var(--admin-text-muted, #8a99ad); font-size: .7rem; }
+    .ticket-staff-total {
+        font-size: 1.15rem; font-weight: 900; color: #7dd3fc; white-space: nowrap;
+    }
+    .ticket-staff-total small { font-size: .68rem; font-weight: 700; color: var(--admin-text-muted, #8a99ad); }
+    .ticket-cat-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .65rem; }
+    .ticket-cat-chip {
+        display: inline-flex; align-items: center; gap: .35rem;
+        padding: 4px 9px; border-radius: 7px; font-size: .7rem; font-weight: 700;
+        color: var(--chip-color, #94a3b8);
+        background: color-mix(in srgb, var(--chip-color, #94a3b8) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--chip-color, #94a3b8) 38%, transparent);
+    }
+    .ticket-cat-chip b { color: #fff; }
+    .ticket-report-detail summary {
+        cursor: pointer; font-size: .75rem; font-weight: 800; color: #7dd3fc; padding: .35rem 0;
+    }
+    .ticket-report-table-wrap { overflow-x: auto; margin-top: .5rem; }
+    .ticket-report-table { width: 100%; border-collapse: collapse; font-size: .72rem; min-width: 520px; }
+    .ticket-report-table th, .ticket-report-table td {
+        padding: .45rem .55rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .ticket-report-table th {
+        color: var(--admin-text-muted, #8a99ad); font-size: .66rem; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .ticket-report-table td { color: #e2e8f0; }
+    .ticket-report-code { font-family: monospace; color: #7dd3fc; font-weight: 700; }
+    .ticket-report-empty { color: var(--admin-text-muted, #8a99ad); font-size: .82rem; }
+
+    /* ── Estadísticas del equipo por rango ── */
+    .ticket-team-stats {
+        margin: 0 0 1.25rem; padding: 1rem; border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.07); background: rgba(2,6,23,.35);
+    }
+    .ticket-team-stats > h4 {
+        margin: 0 0 .85rem; font-size: .82rem; font-weight: 800;
+        color: #e2e8f0; display: flex; align-items: center; gap: .45rem;
+    }
+    .ticket-team-stats > h4 i { color: #7dd3fc; }
+    .ticket-role-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .7rem;
+    }
+    .ticket-role-stat {
+        border: 1px solid color-mix(in srgb, var(--ticket-role-color, #64748b) 32%, transparent);
+        border-left: 3px solid var(--ticket-role-color, #64748b);
+        border-radius: 12px; padding: .8rem .9rem; background: rgba(15,23,42,.55); min-width: 0;
+    }
+    .ticket-role-stat-head { display: flex; align-items: center; gap: .55rem; }
+    .ticket-role-icon {
+        width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--ticket-role-color, #64748b);
+        background: color-mix(in srgb, var(--ticket-role-color, #64748b) 14%, transparent);
+    }
+    .ticket-role-stat-head > div { flex: 1; min-width: 0; }
+    .ticket-role-stat-head strong { display: block; font-size: .8rem; color: #fff; }
+    .ticket-role-stat-head small { display: block; font-size: .66rem; color: var(--admin-text-muted, #8a99ad); }
+    .ticket-role-total {
+        font-size: 1.25rem; font-weight: 900; color: var(--ticket-role-color, #94a3b8); line-height: 1;
+    }
+    .ticket-role-bar {
+        height: 4px; margin: .7rem 0 .6rem; border-radius: 999px; overflow: hidden;
+        background: rgba(255,255,255,.07);
+    }
+    .ticket-role-bar span {
+        display: block; height: 100%; border-radius: inherit;
+        background: var(--ticket-role-color, #64748b);
+    }
+    .ticket-role-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+    .ticket-role-person {
+        display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+        font-size: .7rem; color: #cbd5e1;
+    }
+    .ticket-role-person b { color: #fff; font-size: .72rem; }
+    .ticket-role-person-empty { color: var(--admin-text-muted, #8a99ad); }
+    .ticket-role-note { margin: .7rem 0 0; font-size: .68rem; color: var(--admin-text-muted, #8a99ad); }
+    @media (max-width: 480px) {
+        #ticketReportTable { min-width: 560px !important; }
+        .ticket-report-table { font-size: .68rem !important; }
+        .admin-table-scroll { border-radius: 8px; }
+        input, select, textarea { font-size: 16px !important; }
+    }
+    /* Las tablas se deslizan en su contenedor; no se convierten en block
+       porque eso desalinea celdas y provoca el solape en móvil. */
+    @media (max-width: 640px) {
+        .admin-table-scroll { overflow-x: auto; max-width: 100%; }
+        .admin-table {
+            display: table !important;
+            min-width: 560px !important;
+            width: max-content;
+            table-layout: auto;
+        }
+        .admin-welcome-card { padding: 1.2rem; }
+        .admin-welcome h2 { font-size: 1.6rem; }
+    }
+    @media (max-width: 360px) {
+        .admin-table, #ticketReportTable { min-width: 460px !important; }
+        .admin-mobile-toggle { width: 36px; height: 36px; }
+        .content-header { gap: .5rem; }
+    }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -792,7 +908,7 @@
     <!-- Login Gate -->
     <main class="admin-shell">
         <section class="admin-gate" id="adminGate">
-            <img src="../../recursos/PSGD.png" alt="Logo Panter Studio" class="admin-logo">
+            <img decoding="async" src="../../recursos/PSGD.png" alt="Logo Panter Studio" class="admin-logo">
             <h1>Panter Panel</h1>
             <p id="adminGateMessage" class="admin-message">Ingresa tus credenciales de administrador</p>
             
@@ -805,6 +921,10 @@
                     <label for="adminPasswordInput" class="form-label">Contraseña</label>
                     <input type="password" id="adminPasswordInput" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
                 </div>
+                <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
+                    <input type="checkbox" id="adminRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
+                    Mantener la sesión iniciada en este dispositivo
+                </label>
                 <button type="submit" id="adminEmailLoginBtn" class="btn btn-block" style="margin-top: 8px; background: rgba(0, 176, 255, 0.2); border-color: rgba(0, 176, 255, 0.4); color: #40c4ff; font-weight: 700;">
                     <i class="fa-solid fa-user-lock" aria-hidden="true"></i> Iniciar Sesión
                 </button>
@@ -824,7 +944,7 @@
                 <!-- Left Sidebar -->
                 <aside class="admin-sidebar">
                     <div class="sidebar-brand">
-                        <img src="../../recursos/PSGD.png" alt="PS Logo">
+                        <img decoding="async" src="../../recursos/PSGD.png" alt="PS Logo">
                         <span>Panter Panel</span>
                     </div>
                     <div class="sidebar-nav">
@@ -834,6 +954,7 @@
                         <button class="sidebar-tab" data-tab="betatesters"><i class="fa-solid fa-gears" aria-hidden="true"></i> Beta Testers</button>
                         <button class="sidebar-tab" data-tab="players"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Jugadores</button>
                         <button class="sidebar-tab" data-tab="staff"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Personal</button>
+                        <button class="sidebar-tab" data-tab="tickets"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Registro Tickets</button>
                         <button class="sidebar-tab" data-tab="siteconfig"><i class="fa-solid fa-gears" aria-hidden="true"></i> Configuración</button>
                         <button class="sidebar-tab" data-tab="visibility"><i class="fa-solid fa-globe" aria-hidden="true"></i> Visibilidad</button>
                     </div>
@@ -1114,14 +1235,16 @@
                             </div>
 
                             <!-- ASIGNACIÓN POR RANGO -->
-                            <div class="ps-assign-intro">
-                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                                Elige un rango, selecciona un usuario en la lista y pulsa <strong>Agregar</strong>.
-                                Las personas aparecen aquí mismo y en el árbol de <strong>Personal</strong> al instante.
-                            </div>
-                            <div id="staffAssignMsg" class="ps-assign-msg" aria-live="polite"></div>
-                            <div id="roleAssignmentList" class="ps-assign-list">
-                                <div class="empty-state">Cargando rangos y usuarios...</div>
+                            <div id="roleAssignmentPanel">
+                                <div class="ps-assign-intro">
+                                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                    Elige un rango, selecciona un usuario en la lista y pulsa <strong>Agregar</strong>.
+                                    Las personas aparecen aquí mismo y en el árbol de <strong>Personal</strong> al instante.
+                                </div>
+                                <div id="staffAssignMsg" class="ps-assign-msg" aria-live="polite"></div>
+                                <div id="roleAssignmentList" class="ps-assign-list">
+                                    <div class="empty-state">Cargando rangos y usuarios...</div>
+                                </div>
                             </div>
 
                             <!-- Códigos de referido de Creadores de Contenido -->
@@ -1146,7 +1269,7 @@
                             </section>
 
                             <!-- Alta manual: plegada, para usuarios que no estén en la lista -->
-                            <details class="ps-admin-collapsible ps-assign-manual">
+                            <details class="ps-admin-collapsible ps-assign-manual" id="staffManualTools">
                                 <summary><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Alta manual <small>(si el usuario no aparece en el desplegable)</small></summary>
                                 <div class="ps-staff-picker">
                                     <label for="staffUserPicker">Elegir una cuenta registrada (opcional)</label>
@@ -1194,7 +1317,7 @@
                             </details>
 
                             <!-- Herramientas avanzadas: plegadas para mantener el panel simple -->
-                            <details class="ps-admin-collapsible">
+                            <details class="ps-admin-collapsible" id="roleAdvancedTools">
                                 <summary><i class="fa-solid fa-sliders" aria-hidden="true"></i> Herramientas avanzadas <small>(paleta de roles y servidor Discord)</small></summary>
 
                             <!-- Gestor de roles y colores -->
@@ -1267,7 +1390,7 @@
                                 </form>
                             </section>
 
-                            <div class="ps-discord-map">
+                            <div class="ps-discord-map" id="discordServerConfig">
                                 <h4><i class="fa-brands fa-discord" aria-hidden="true"></i> Servidor oficial de Discord</h4>
                                 <p>La pertenencia al servidor se usa <strong>sólo</strong> para validar el acceso a la web. Los rangos se asignan por correo (Director) o manualmente en <strong>Panel Admin → Personal</strong>. Ningún rol, ID o permiso de Discord otorga <strong>ADMIN / OWNER</strong>.</p>
                                 <div class="ps-admin-grid">
@@ -1294,19 +1417,31 @@
                         </div>
                     </div>
 
+                    <!-- ══ TAB: Registro de tickets por staff ══ -->
+                    <div class="tab-pane" id="tab-tickets">
+                        <div class="admin-card">
+                            <div class="card-header-actions">
+                                <div>
+                                    <h3><i class="fa-solid fa-ticket" aria-hidden="true"></i> Registro de Tickets por Staff</h3>
+                                    <p style="margin:0;">Tickets tomados por cada miembro del equipo, con desglose por categoría. Fuente: <strong>soporte_tickets</strong> en tiempo real.</p>
+                                </div>
+                                <button class="btn" id="ticketReportRefreshBtn">
+                                    <i class="fa-solid fa-rotate" aria-hidden="true"></i> Actualizar
+                                </button>
+                            </div>
+                            <p id="ticketReportSummary" class="ticket-report-summary" aria-live="polite">Cargando registro…</p>
+                            <div id="ticketTeamStats"></div>
+                            <div id="ticketReportList" class="ticket-report-grid">
+                                <div class="ticket-report-empty">Cargando tickets…</div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- ══ TAB: Configuración del Sitio (settings) ══ -->
                     <div class="tab-pane" id="tab-siteconfig">
                         <div class="admin-card">
                             <h3><i class="fa-solid fa-gears" aria-hidden="true"></i> Configuración Global del Sitio</h3>
                             <p>Modifica los parámetros de recompensa, bonos diarios y enlaces externos almacenados en Firestore.</p>
-
-                            <!-- Catálogo de vehículos: comparte datos con las Guías -->
-                            <div class="admin-card" style="margin-bottom:1.25rem; padding:1.1rem; background:rgba(0,0,0,0.12);">
-                                <h4 style="font-size:0.95rem; color:#40c4ff; margin:0 0 6px;"><i class="fa-solid fa-car" aria-hidden="true"></i> Catálogo de Vehículos</h4>
-                                <p style="font-size:0.8rem; color:var(--admin-text-muted); margin:0 0 .8rem;">Los vehículos, fotos Imgur y categorías que crees en las Guías aparecen aquí y en la web al instante.</p>
-                                <div id="adminVehGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem;"></div>
-                                <a href="../wiki/vehiculos.html" target="_blank" rel="noopener" class="btn" style="margin-top:.9rem;"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir / editar vehículos</a>
-                            </div>
 
                             <form id="siteConfigForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px;" onsubmit="return false;">
                                 <!-- Bonos y Recompensas -->
@@ -1356,14 +1491,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Anuncio del Tablón Superior -->
-                                <div class="admin-card" style="grid-column: 1 / -1; margin-bottom:0; padding:20px; background:rgba(0,0,0,0.15); border-color:rgba(255,255,255,0.04);">
-                                    <h4 style="font-size:0.95rem; color:#40c4ff; margin-top:0; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:6px;"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Anuncio General Superior (Tablón)</h4>
-                                    <div class="form-group" style="margin-bottom:0;">
-                                        <label class="form-label">Texto del Banner (Vacío para ocultar en la página de actualizaciones)</label>
-                                        <textarea id="cfgAnnouncementText" class="form-textarea" rows="2" placeholder="ej. ¡Nuestra Tierra Alpha 0.5 disponible próximamente!"></textarea>
-                                    </div>
-                                </div>
                             </form>
                             <div style="display:flex; justify-content:flex-end; margin-top:20px;">
                                 <button id="btnSaveSiteConfig" class="btn" style="background:rgba(16, 185, 129, 0.15); border-color:rgba(16, 185, 129, 0.4); color:#a7f3d0;"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar Configuración</button>
@@ -1793,7 +1920,6 @@
 
     <script src="../../assets/js/admin/admin.js"></script>
     <script src="../../assets/js/admin/dev-tools.js"></script>
-    <script src="../../assets/js/pages/vehiculos.js"></script>
     <script>
     // ── Mobile sidebar toggle ──
     (function() {

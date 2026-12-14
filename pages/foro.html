@@ -13,8 +13,6 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/modules.css">
     <link rel="stylesheet" href="../assets/css/foro.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
 </head>
 <body data-site-root=".." data-theme="dark" class="dark-mode">
     <div id="tsparticles"></div>
@@ -26,7 +24,7 @@
             <button type="button" class="auth-modal-close" id="authModalCloseBtn" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 
             <div style="text-align:center; margin-bottom:1.25rem;">
-                <img src="../recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
+                <img decoding="async" src="../recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
                 <h3 style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">COMUNIDAD PANTER STUDIO</h3>
                 <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Ingresa para crear temas y responder en el foro.</p>
             </div>
@@ -59,6 +57,10 @@
                         <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748b;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
                     </div>
                 </div>
+                <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
+                    <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
+                    Mantener la sesión iniciada en este dispositivo
+                </label>
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(0,102,255,0.3);">
                     INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
@@ -85,7 +87,7 @@
     <nav>
         <div class="nav-left">
             <a href="../index.html" class="nav-logo">
-                <img src="../recursos/PSGD.png" alt="Panter Studio">
+                <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio">
                 <span>Panter Studio</span>
             </a>
         </div>
@@ -210,11 +212,10 @@
                 <a href="../pages/donaciones.html">Apóyanos</a>
             </div>
             <div class="foro-footer-col">
-                <h4>DOCUMENTOS</h4>
-                <a href="../pages/wiki/como-comenzar.html">Cómo comenzar</a>
-                <a href="../pages/wiki/faq.html">Preguntas frecuentes</a>
-                <a href="../pages/wiki/mecanicas.html">Mecánicas del juego</a>
+                <h4>AYUDA</h4>
+                <a href="#seccion=soporte">Soporte y Ayuda</a>
                 <a href="../pages/soporte.html">Centro de Soporte</a>
+                <a href="#crear">Hacer una pregunta</a>
                 <p style="margin-top:.6rem;">© 2026 Panter Studio Game Dev. Foro de la comunidad. 🐾</p>
             </div>
         </footer>

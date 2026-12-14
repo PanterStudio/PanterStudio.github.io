@@ -26,7 +26,7 @@
     <nav>
         <div class="nav-left">
             <a href="../index.html" class="nav-logo">
-                <img src="../recursos/PSGD.png" alt="Panter Studio">
+                <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio">
                 <span>Panter Studio</span>
             </a>
         </div>
@@ -309,6 +309,22 @@
                 from { opacity: 0; transform: translateY(-5px); }
                 to { opacity: 1; transform: translateY(0); }
             }
+            /* En móvil el hero y las tarjetas deben caber en el ancho
+               disponible: se quitan los mínimos de 280px/320px. */
+            @media (max-width: 600px) {
+                .donations-hero { padding: 1rem !important; gap: 1rem !important; }
+                .donations-hero-content { min-width: 0 !important; width: 100%; flex: 1 1 100% !important; }
+                .donations-hero-visual { max-width: 100% !important; width: 100% !important; }
+                .donation-center { padding: 1rem !important; }
+                .donation-panel.active { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem !important; }
+                .method-card { padding: 1.1rem !important; }
+                .donation-tab-btn { padding: 9px 12px; font-size: .82rem; }
+            }
+            @media (max-width: 360px) {
+                .donations-hero { padding: .8rem !important; }
+                .donation-center { padding: .75rem !important; }
+                .method-card { padding: .9rem !important; }
+            }
         </style>
 
         <!-- Anuncio superior (banner horizontal) -->
@@ -334,7 +350,7 @@
             <!-- Tab: Internacional -->
             <div id="panel-internacional" class="donation-panel active">
                 <div class="method-card">
-                    <img class="method-icon" src="https://logodownload.org/wp-content/uploads/2014/10/paypal-logo-0.png" alt="PayPal">
+                    <img loading="lazy" decoding="async" class="method-icon" src="https://logodownload.org/wp-content/uploads/2014/10/paypal-logo-0.png" alt="PayPal">
                     <div class="method-title">PayPal</div>
                     <div class="method-desc">Dona de forma rápida y segura utilizando tu cuenta de PayPal o tarjetas internacionales.</div>
                     <a id="paypalBtn" class="method-btn" href="https://www.paypal.com/donate/?hosted_button_id=9LJTEL67CKJP4" target="_blank" rel="noopener noreferrer">Apoyar con PayPal</a>
@@ -362,7 +378,7 @@
                     <button class="method-btn" onclick="toggleQRVisualizer('nequi-qr')">Ver QR o Celular</button>
                     
                     <div id="nequi-qr" class="qr-visualizer">
-                        <img class="qr-img" src="../recursos/nequi_qr.png" alt="Nequi QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://nequi.com.co';">
+                        <img loading="lazy" decoding="async" class="qr-img" src="../recursos/nequi_qr.png" alt="Nequi QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://nequi.com.co';">
                         <div class="copy-field">
                             <span>Cel: 3102987151</span>
                             <button class="copy-btn" onclick="copyToClipboard('3102987151', this)">Copiar</button>
@@ -376,7 +392,7 @@
                     <button class="method-btn outline" onclick="toggleQRVisualizer('daviplata-qr')">Ver QR o Celular</button>
                     
                     <div id="daviplata-qr" class="qr-visualizer">
-                        <img class="qr-img" src="../recursos/breve_qr.png" alt="Daviplata QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://daviplata.com';">
+                        <img loading="lazy" decoding="async" class="qr-img" src="../recursos/breve_qr.png" alt="Daviplata QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://daviplata.com';">
                         <div class="copy-field">
                             <span>Cel: 3102987151</span>
                             <button class="copy-btn" onclick="copyToClipboard('3102987151', this)">Copiar</button>
@@ -390,7 +406,7 @@
                     <button class="method-btn outline" onclick="toggleQRVisualizer('breve-qr')">Ver QR o Celular</button>
                     
                     <div id="breve-qr" class="qr-visualizer">
-                        <img class="qr-img" src="../recursos/breve_qr.png" alt="Breve QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://breve.com';">
+                        <img loading="lazy" decoding="async" class="qr-img" src="../recursos/breve_qr.png" alt="Breve QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://breve.com';">
                         <div class="copy-field">
                             <span>Cel: 3102987151</span>
                             <button class="copy-btn" onclick="copyToClipboard('3102987151', this)">Copiar</button>

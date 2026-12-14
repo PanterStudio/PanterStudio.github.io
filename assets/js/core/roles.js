@@ -392,9 +392,21 @@
      * Aplica una configuración de roles sobre la jerarquía activa.
      * Las definiciones ausentes vuelven a los valores de fábrica.
      */
+    let lastAppliedSignature = null;
     function applyRoleConfig(config) {
         const source = config && typeof config === 'object' ? config : {};
         const roles = Array.isArray(source.roles) ? source.roles : [];
+
+        // El polling en vivo entrega el MISMO documento una y otra vez.
+        // Si no cambió nada, no reconstruimos la jerarquía ni disparamos
+        // eventos (eso repintaba la UI y saturaba la capa de datos).
+        const signature = JSON.stringify([
+            source.version, source.updatedAt, source.updatedBy, roles
+        ]);
+        if (cachedRoleConfig && lastAppliedSignature === signature) {
+            return cachedRoleConfig;
+        }
+        lastAppliedSignature = signature;
 
         // Restaurar fábrica y limpiar roles personalizados previos.
         BASE_ROLE_IDS.forEach(id => { ROLE_DEFS[id] = cloneRoleDef(BASE_ROLE_DEFS[id]); });
@@ -463,7 +475,31 @@
         return applyRoleConfig(migrateRoleConfig(config || defaultRoleConfig()));
     }
 
+    /* Defensa en profundidad: la UI del panel ya restringe la edición a
+       Administrador/Founder, pero las APIs públicas también deben negarla.
+       Se usa un espejo del rol resuelto por admin.js para no depender de que
+       DiscordAuth tenga una sesión activa en el momento del guardado. */
+    const ROLE_EDITOR_IDS = new Set(['founder_ceo', 'administrador']);
+    function puedeEditarRoles() {
+        // El panel admin ya resolvió el rango contra `equipo`; ese valor manda.
+        let role = global.__psAdminRole || '';
+        if (!role) {
+            try {
+                const S = global.PanterStaff;
+                const A = global.DiscordAuth;
+                const user = A && typeof A.getUser === 'function' ? A.getUser() : null;
+                if (S && typeof S.resolveRoleFor === 'function' && user) {
+                    role = S.resolveRoleFor(user);
+                }
+            } catch (e) { /* sin sesión resoluble */ }
+        }
+        return ROLE_EDITOR_IDS.has(normalize(role));
+    }
+
     async function saveRoleConfig(config) {
+        if (!puedeEditarRoles()) {
+            throw new Error('Sólo Administrador o Fundador/CEO puede editar rangos.');
+        }
         const incoming = Array.isArray(config) ? { roles: config } : (config || {});
         const applied = applyRoleConfig({
             version: ROLE_CONFIG_VERSION,
@@ -501,7 +537,13 @@
                     const applied = applyRoleConfig(migrateRoleConfig(config));
                     roleConfigLoaded = true;
                     try {
-                        global.localStorage.setItem(ROLE_STORAGE_KEY, JSON.stringify(applied));
+                        // Escribir el MISMO valor cada 12 s disparaba un evento
+                        // `storage` en las demás pestañas y repintaba foro,
+                        // personal y admin sin ningún cambio real.
+                        const serializado = JSON.stringify(applied);
+                        if (global.localStorage.getItem(ROLE_STORAGE_KEY) !== serializado) {
+                            global.localStorage.setItem(ROLE_STORAGE_KEY, serializado);
+                        }
                     } catch (error) {
                         console.warn('[PanterRoles] No se pudo guardar la configuración local:', error);
                     }
@@ -763,16 +805,23 @@
     }
 
     function setDiscordConfig(config, persist) {
-        cachedConfig = mergeConfig(defaultConfig(), config || {});
-        if (persist !== false) {
+        const next = mergeConfig(defaultConfig(), config || {});
+        const serializado = JSON.stringify(next);
+        const cambio = serializado !== JSON.stringify(cachedConfig);
+        cachedConfig = next;
+        if (cambio && persist !== false) {
             try {
-                global.localStorage.setItem(STORAGE_KEY, JSON.stringify(cachedConfig));
+                global.localStorage.setItem(STORAGE_KEY, serializado);
             } catch (e) { /* storage no disponible */ }
         }
-        try {
-            global.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
-            document.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
-        } catch (e) { /* ignore */ }
+        // El polling entrega el mismo guild una y otra vez: emitir eventos
+        // sin cambios repintaba insignias y listas enteras cada 12 s.
+        if (cambio) {
+            try {
+                global.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
+                document.dispatchEvent(new CustomEvent('panter:discord-config', { detail: cachedConfig }));
+            } catch (e) { /* ignore */ }
+        }
         return cachedConfig;
     }
 
@@ -792,6 +841,9 @@
     }
 
     async function saveDiscordConfig(config) {
+        if (!puedeEditarRoles()) {
+            throw new Error('Sólo Administrador o Fundador/CEO puede editar la configuración del servidor.');
+        }
         const merged = setDiscordConfig(config);
         if (global.db && global.fsDoc && global.setDoc) {
             // Sin `merge`: así se limpian de una vez los campos heredados

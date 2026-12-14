@@ -734,14 +734,14 @@
         };
         const aprobadas = Object.entries(labels)
           .filter(([k]) => Boolean(lic[k]))
-          .map(([, txt]) => `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:999px;font-size:0.7rem;font-weight:700;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">${txt}</span>`);
+          .map(([, txt]) => `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:7px;font-size:0.7rem;font-weight:700;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">${txt}</span>`);
         gameLicenses.innerHTML = aprobadas.length ? aprobadas.join('') : '<span style="color:var(--text-muted);">Sin licencias aún</span>';
       }
       if (gameVehicles) {
         const vehs = (cd.vehiculos_comprados && typeof cd.vehiculos_comprados === 'object') ? cd.vehiculos_comprados : {};
         const owned = Object.entries(vehs)
           .filter(([, v]) => Boolean(v))
-          .map(([k]) => `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:999px;font-size:0.7rem;font-weight:700;background:rgba(0,176,255,0.14);color:#38bdf8;border:1px solid rgba(0,176,255,0.3);">${String(k).replace(/_/g, ' ')}</span>`);
+          .map(([k]) => `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:7px;font-size:0.7rem;font-weight:700;background:rgba(0,176,255,0.14);color:#38bdf8;border:1px solid rgba(0,176,255,0.3);">${String(k).replace(/_/g, ' ')}</span>`);
         gameVehicles.innerHTML = owned.length ? owned.join('') : '<span style="color:var(--text-muted);">Sin vehículos comprados</span>';
       }
       const syncDate = cd.last_sync_unix

@@ -8,7 +8,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="description" content="Panter Studio Game Dev — Hub oficial del estudio indie. Sigue el desarrollo de Nuestra Tierra Job Simulator, gana monedas en minijuegos y únete a la comunidad fundadora.">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <title>Inicio — Panter Studio</title>
     <link rel="icon" href="recursos/PSGD.png" type="image/png">
@@ -22,7 +21,6 @@
     <script src="assets/js/core/discord-auth.js"></script>
     <script src="assets/js/core/role-badges.js"></script>
     <script src="assets/js/core/firebase-config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <style>
         /* ===== INDEX SPECIFIC DYNAMIC STYLES ===== */
         :root {
@@ -90,7 +88,7 @@
             padding: 5px 14px;
             background: rgba(0, 176, 255, 0.12);
             border: 1px solid var(--color-primary-light);
-            border-radius: 100px;
+            border-radius: 8px;
             font-size: 0.75rem;
             font-weight: 800;
             color: var(--color-primary-light);
@@ -435,6 +433,35 @@
                 padding: 2rem 1.5rem;
             }
         }
+        @media (max-width: 640px) {
+            .index-hero-container {
+                padding: 1.5rem 1.1rem !important;
+                gap: 1.25rem !important;
+                border-radius: 16px !important;
+                margin-bottom: 1.5rem;
+            }
+            .stats-counter-strip { grid-template-columns: repeat(2, 1fr) !important; gap: .65rem !important; }
+            .stat-card { padding: 1rem .8rem !important; border-radius: 14px; }
+            .stat-card-number { font-size: 1.7rem !important; }
+            .hero-badge-tag { padding: 4px 10px; letter-spacing: .04em; }
+        }
+        @media (max-width: 480px) {
+            .index-hero-container { padding: 1.2rem .9rem !important; }
+            .stats-counter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .btn-novedades-action {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                white-space: normal;
+                text-align: center;
+                padding: 12px 14px;
+            }
+        }
+        @media (max-width: 360px) {
+            .stats-counter-strip { grid-template-columns: 1fr !important; }
+            .stat-card { padding: .8rem .6rem !important; }
+        }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -447,7 +474,7 @@
             <div class="ps-auth-gate-glow" aria-hidden="true"></div>
 
             <div class="ps-auth-gate-logo">
-                <img src="recursos/PSGD.png" alt="Panter Studio Game Dev" width="96" height="96">
+                <img decoding="async" src="recursos/PSGD.png" alt="Panter Studio Game Dev" width="96" height="96">
             </div>
 
             <p class="ps-auth-gate-kicker">
@@ -462,7 +489,7 @@
             </p>
 
             <div id="psAuthGateProfile" class="ps-auth-gate-profile" hidden>
-                <img id="psAuthGateAvatar" src="recursos/PSGD.png" alt="" width="44" height="44">
+                <img decoding="async" id="psAuthGateAvatar" src="recursos/PSGD.png" alt="" width="44" height="44">
                 <div class="ps-auth-gate-profile-info">
                     <strong id="psAuthGateName">—</strong>
                     <span id="psAuthGateRole"></span>
@@ -539,18 +566,20 @@
                 var status = document.getElementById('psAuthGateStatus');
                 if (status) status.textContent = 'Verificando tu acceso al servidor…';
                 window.setTimeout(function () {
-                    // Failsafe: si el motor de auth no llegó a cargar, no dejar
-                    // al usuario encerrado en el overlay. Nunca actúa si el
-                    // motor ya asumió el control (__psAuthGateReady) ni si el
-                    // overlay ya muestra un estado definitivo (no "verifying").
+                    // Failsafe: si la verificación no llega a una decisión,
+                    // liberar la portada. __psAuthGateReady sólo se marca en
+                    // unlock(), así que aquí sigue siendo válido como señal de
+                    // "aún no hay respuesta". Los estados guest/denied son
+                    // definitivos y no se tocan.
                     var card = gate.querySelector('.ps-auth-gate-card');
                     var stillVerifying = card && card.getAttribute('data-gate-state') === 'verifying';
                     if (!stillVerifying) return;
                     if (!window.__psAuthGateReady) {
                         gate.hidden = true;
                         document.documentElement.classList.remove('ps-auth-locked');
+                        document.body.style.overflow = '';
                     }
-                }, 9000);
+                }, 15000);
             }
         })();
     </script>
@@ -562,7 +591,7 @@
         <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" style="max-width:440px; border-radius:24px; background:rgba(13, 18, 31, 0.95); border:1px solid rgba(0, 210, 255, 0.2); box-shadow:0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.15); padding:2rem;">
             <button type="button" class="auth-modal-close" id="authModalCloseBtn" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div style="text-align:center; margin-bottom:1.25rem;">
-                <img src="recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
+                <img decoding="async" src="recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
                 <h3 style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">SOPORTE PS GAME DEV</h3>
                 <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y Gestión de Servicios</p>
             </div>
@@ -583,6 +612,10 @@
                     <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÑA</label>
                     <input type="password" id="authLoginPassword" name="password" required placeholder="••••••••" style="width:100%; padding:10px 12px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                 </div>
+                <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
+                    <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
+                    Mantener la sesión iniciada en este dispositivo
+                </label>
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px;">INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </form>
             <button type="button" id="authTabRegister" class="auth-tab" hidden></button>
@@ -613,7 +646,7 @@
     <nav>
         <div class="nav-left">
             <a href="index.html" class="nav-logo">
-                <img src="recursos/PSGD.png" alt="Panter Studio">
+                <img decoding="async" src="recursos/PSGD.png" alt="Panter Studio">
                 <span>Panter Studio</span>
             </a>
         </div>
@@ -673,10 +706,10 @@
             </div>
 
             <div class="hero-media-wrapper">
-                <img src="recursos/imagenes/garage.png" alt="Nuestra Tierra Simulator Garage" class="hero-media-img">
+                <img decoding="async" fetchpriority="high" width="1015" height="455" src="recursos/imagenes/garage.jpg" alt="Nuestra Tierra Simulator Garage" class="hero-media-img">
                 <div class="hero-media-overlay-badge">
                     <span style="font-size: 0.8rem; font-weight: 700; color: #ffffff;"><i class="fa-solid fa-truck" aria-hidden="true"></i> Simulación Móvil 3D</span>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 100px;">Lanzamiento Proximo</span>
+                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 8px;">Lanzamiento Proximo</span>
                 </div>
             </div>
         </section>
@@ -719,7 +752,7 @@
             <div class="beta-banner-left">
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
                     <span class="beta-banner-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> Convocatoria Abierta</span>
-                    <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 12px; border-radius:100px; display:inline-flex; align-items:center; gap:6px;">
+                    <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 12px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
                         <span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
                         <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers Inscritos</span>
                     </span>
@@ -872,10 +905,22 @@
                 }).join('');
             } catch (e) {
                 console.warn('[Index] Error cargando Top Conductores:', e);
+                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo cargar el ranking en este momento. Intenta recargar la página.</div>';
             }
         }
-        if (window.db && window.getDocs) loadLiveGameRanking();
-        else document.addEventListener('supabaseReady', loadLiveGameRanking, { once: true });
+        function showTimeoutMessage() {
+            const grid = document.getElementById('liveTopDriversGrid');
+            if (grid && /Cargando/i.test(grid.textContent || '')) {
+                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo conectar con Supabase. Verifica tu conexión e inténtalo de nuevo.</div>';
+            }
+        }
+        if (window.db && window.getDocs) {
+            loadLiveGameRanking();
+        } else {
+            document.addEventListener('supabaseReady', loadLiveGameRanking, { once: true });
+            setTimeout(showTimeoutMessage, 8000);
+        }
+        document.addEventListener('panter:data-refresh', loadLiveGameRanking);
     })();
     </script>
 </body>
