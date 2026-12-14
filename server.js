@@ -54,6 +54,7 @@ const pages = [
   'betatester',
   'dashboard',
   'donaciones',
+  'eliminacion-datos',
   'foro',
   'imagenes',
   'meinteresa',
@@ -61,8 +62,10 @@ const pages = [
   'perfil',
   'personal',
   'preregistro',
+  'privacidad',
   'proyecto',
   'soporte',
+  'terminos',
   'videos'
 ];
 

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#00b0ff">
+    <title>Eliminación de Cuenta y Datos — Nuestra Tierra &amp; Panter Studio</title>
+    <meta name="description" content="Instrucciones y solicitud oficial para eliminar tu cuenta y datos personales de Nuestra Tierra Job Simulator y Panter Studio.">
+    <link rel="icon" href="../recursos/PSGD.png" type="image/png">
+    <link rel="apple-touch-icon" href="../recursos/PSGD.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/modules.css">
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+    <style>
+        :root {
+            --nt-blue: #00b0ff;
+            --nt-red: #ef4444;
+            --nt-green: #10b981;
+            --bg-dark: #0a0d14;
+        }
+        body {
+            background-color: var(--bg-dark) !important;
+            background-image:
+                radial-gradient(circle at 20% 12%, rgba(239, 68, 68, 0.08) 0%, transparent 48%),
+                radial-gradient(circle at 80% 85%, rgba(0, 176, 255, 0.08) 0%, transparent 55%) !important;
+            background-attachment: fixed !important;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .legal-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .legal-hero {
+            background: linear-gradient(135deg, rgba(24, 20, 32, 0.9), rgba(13, 17, 25, 0.96));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 24px;
+            padding: 2.3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+        .legal-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #00b0ff);
+        }
+        .legal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .legal-hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 0 0.75rem;
+        }
+        .legal-card {
+            background: rgba(15, 20, 30, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.25rem;
+            backdrop-filter: blur(14px);
+        }
+        .legal-card h2 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legal-card h2 i { color: var(--nt-blue); }
+        .legal-card p, .legal-card li {
+            color: #b0bcce;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .legal-card ul, .legal-card ol {
+            margin: 0.5rem 0 0.75rem;
+            padding-left: 1.35rem;
+        }
+        .legal-card li { margin-bottom: 0.5rem; }
+        .legal-card a { color: #38bdf8; text-decoration: underline; }
+        .step-box {
+            background: rgba(0, 176, 255, 0.07);
+            border: 1px solid rgba(0, 176, 255, 0.22);
+            border-radius: 14px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.85rem 0;
+        }
+        .btn-delete-mail {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 0.75rem;
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+            transition: transform 0.2s ease;
+        }
+        .btn-delete-mail:hover { transform: translateY(-2px); }
+        .btn-support-alt {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 0.75rem;
+            margin-left: 0.5rem;
+        }
+        @media (max-width: 640px) {
+            .legal-hero, .legal-card { padding: 1.35rem 1.2rem; }
+            .btn-support-alt { margin-left: 0; }
+        }
+    </style>
+</head>
+<body data-site-root="../" data-theme="dark" class="dark-mode">
+    <div id="tsparticles"></div>
+
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="nav-logo">
+                <img src="../recursos/PSGD.png" alt="Panter Studio">
+                <span>Panter Studio</span>
+            </a>
+        </div>
+        <div class="nav-middle">
+            <a href="../index.html">Inicio</a>
+            <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="eliminacion-datos.html" class="active">Eliminar Cuenta</a>
+            <a href="terminos.html">Términos</a>
+            <a href="soporte.html">Soporte</a>
+        </div>
+        <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-mobile-menu">
+            <a href="../index.html">Inicio</a>
+            <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="privacidad.html">Privacidad</a>
+            <a href="eliminacion-datos.html" class="active">Eliminar Cuenta</a>
+            <a href="terminos.html">Términos</a>
+            <a href="soporte.html">Soporte</a>
+        </nav>
+    </nav>
+
+    <main class="legal-wrap">
+        <section class="legal-hero">
+            <div class="legal-badge">
+                <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
+                Seguridad de Datos — Google Play
+            </div>
+            <h1>Eliminación de Cuenta y Datos</h1>
+            <p style="color:#cbd5e1; margin:0; line-height:1.65;">
+                En cumplimiento con las políticas de Google Play, puedes solicitar en cualquier momento la eliminación permanente de tu cuenta y los datos asociados en <strong>Nuestra Tierra Job Simulator</strong> (<code>com.panterstudio.nuestratierra</code>) y <strong>Panter Studio Game Dev</strong>.
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-list-check"></i> 1. Cómo Solicitar la Eliminación de tu Cuenta</h2>
+            <p>Para garantizar que eres el titular de la cuenta y evitar eliminaciones accidentales o no autorizadas, sigue estos pasos:</p>
+            <ol>
+                <li>Envía una solicitud desde el <strong>correo electrónico asociado a tu cuenta</strong> (Google o Discord) a <a href="mailto:soporte@panterstudio.lat?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta%20-%20Nuestra%20Tierra">soporte@panterstudio.lat</a>, o abre un ticket en nuestro <a href="soporte.html">Centro de Soporte</a>.</li>
+                <li>Incluye en el mensaje:
+                    <ul>
+                        <li>Asunto: <code>Eliminación de cuenta — Nuestra Tierra</code></li>
+                        <li>Tu <strong>nombre de usuario</strong> en el juego o tu <strong>ID de usuario / Discord</strong>.</li>
+                        <li>Confirmación expresa de que deseas eliminar permanentemente tu cuenta y progreso.</li>
+                    </ul>
+                </li>
+                <li>Nuestro equipo verificará la titularidad y procesará la eliminación completa en un plazo máximo de <strong>15 días hábiles</strong>, enviándote una confirmación cuando haya finalizado.</li>
+            </ol>
+
+            <div class="step-box">
+                <strong>Acción rápida:</strong>
+                <div style="margin-top:0.35rem;">
+                    <a class="btn-delete-mail" href="mailto:soporte@panterstudio.lat?subject=Eliminaci%C3%B3n%20de%20cuenta%20-%20Nuestra%20Tierra&body=Hola%20equipo%20de%20Panter%20Studio%2C%0A%0ASolicito%20la%20eliminaci%C3%B3n%20permanente%20de%20mi%20cuenta%20y%20datos%20asociados%20en%20Nuestra%20Tierra%20Job%20Simulator.%0A%0ANombre%20de%20usuario%3A%20%0ACorreo%20vinculado%3A%20%0AID%20de%20usuario%20(opcional)%3A%20">
+                        <i class="fa-solid fa-envelope"></i> Enviar correo de eliminación
+                    </a>
+                    <a class="btn-support-alt" href="soporte.html">
+                        <i class="fa-solid fa-headset"></i> Abrir ticket en Soporte
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-trash-can"></i> 2. Qué Datos se Eliminan</h2>
+            <p>Al completarse la solicitud, eliminaremos de forma permanente de nuestros servidores (Supabase / Firebase):</p>
+            <ul>
+                <li>Tu registro de autenticación (UID, correo electrónico y vínculo OAuth con Google o Discord).</li>
+                <li>Tu perfil de jugador, nombre de usuario y metadatos de cuenta.</li>
+                <li>Todo tu progreso en la nube: nivel, monedas virtuales, vehículos, licencias y estadísticas.</li>
+                <li>Tu lista de amigos y solicitudes de amistad pendientes.</li>
+            </ul>
+            <p>
+                <strong>Nota sobre datos locales:</strong> Si conservas el juego instalado en tu dispositivo, también puedes desinstalar la aplicación o borrar sus datos desde <em>Ajustes &gt; Aplicaciones &gt; Nuestra Tierra Job Simulator &gt; Almacenamiento &gt; Borrar datos</em> para eliminar los archivos locales de sesión.
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 3. Datos que Pueden Conservarse Temporalmente</h2>
+            <p>
+                Únicamente por motivos de seguridad, prevención de fraude, resolución de disputas o cumplimiento de obligaciones legales, ciertos registros técnicos anónimos o de moderación (por ejemplo, historial de reportes de abuso o registros mínimos de servidor) pueden conservarse durante un máximo de <strong>30 días</strong> antes de su purga automática definitiva.
+            </p>
+            <p>
+                Esta acción es <strong>irreversible</strong>: una vez eliminada tu cuenta, no será posible recuperar tu progreso, vehículos ni monedas virtuales.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
+        <div class="footer-links" style="margin-top:0.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="eliminacion-datos.html">Eliminación de Datos</a>
+            <a href="terminos.html">Términos de Uso</a>
+            <a href="soporte.html">Soporte</a>
+        </div>
+    </footer>
+    <script src="../assets/js/site-visibility.js"></script>
+    <script src="../assets/js/core/staff-sync.js"></script>
+    <script src="../assets/js/core/script.js"></script>
+</body>
+</html>

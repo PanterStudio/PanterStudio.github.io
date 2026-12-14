@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#00b0ff">
+    <title>Política de Privacidad — Nuestra Tierra &amp; Panter Studio</title>
+    <meta name="description" content="Política de Privacidad oficial de Nuestra Tierra Job Simulator y Panter Studio Game Dev para Google Play y plataforma web.">
+    <link rel="icon" href="../recursos/PSGD.png" type="image/png">
+    <link rel="apple-touch-icon" href="../recursos/PSGD.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/modules.css">
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+    <style>
+        :root {
+            --nt-blue: #00b0ff;
+            --nt-green: #10b981;
+            --nt-purple: #a855f7;
+            --bg-dark: #0a0d14;
+        }
+        body {
+            background-color: var(--bg-dark) !important;
+            background-image:
+                radial-gradient(circle at 18% 10%, rgba(0, 176, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 82% 85%, rgba(168, 85, 247, 0.07) 0%, transparent 55%) !important;
+            background-attachment: fixed !important;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .legal-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .legal-hero {
+            background: linear-gradient(135deg, rgba(20, 26, 38, 0.88), rgba(13, 17, 25, 0.96));
+            border: 1px solid rgba(0, 176, 255, 0.25);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+        .legal-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #0070ba, #00b0ff, #10b981);
+        }
+        .legal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(0, 176, 255, 0.12);
+            border: 1px solid rgba(0, 176, 255, 0.45);
+            color: var(--nt-blue);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .legal-hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 0 0.75rem;
+            line-height: 1.15;
+        }
+        .legal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.75rem;
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+        }
+        .legal-meta span i {
+            color: var(--nt-blue);
+            margin-right: 6px;
+        }
+        .legal-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .legal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .legal-pill:hover {
+            border-color: var(--nt-blue);
+            background: rgba(0, 176, 255, 0.12);
+            color: #ffffff;
+        }
+        .legal-card {
+            background: rgba(15, 20, 30, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.25rem;
+            backdrop-filter: blur(14px);
+        }
+        .legal-card h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legal-card h2 i {
+            color: var(--nt-blue);
+            font-size: 1.05rem;
+        }
+        .legal-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin: 1.15rem 0 0.5rem;
+        }
+        .legal-card p, .legal-card li {
+            color: #b0bcce;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .legal-card ul {
+            margin: 0.5rem 0 0.75rem;
+            padding-left: 1.25rem;
+        }
+        .legal-card li {
+            margin-bottom: 0.45rem;
+        }
+        .legal-card a {
+            color: #38bdf8;
+            text-decoration: underline;
+        }
+        .legal-highlight {
+            background: rgba(16, 185, 129, 0.09);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            color: #d1fae5;
+        }
+        .perm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            font-size: 0.88rem;
+        }
+        .perm-table th, .perm-table td {
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .perm-table th {
+            color: #ffffff;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .perm-table td code {
+            background: rgba(0, 176, 255, 0.12);
+            color: #7dd3fc;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 640px) {
+            .legal-hero, .legal-card { padding: 1.35rem 1.2rem; }
+            .perm-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body data-site-root="../" data-theme="dark" class="dark-mode">
+    <div id="tsparticles"></div>
+
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="nav-logo">
+                <img src="../recursos/PSGD.png" alt="Panter Studio">
+                <span>Panter Studio</span>
+            </a>
+        </div>
+        <div class="nav-middle">
+            <a href="../index.html">Inicio</a>
+            <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="privacidad.html" class="active">Privacidad</a>
+            <a href="eliminacion-datos.html">Eliminar Cuenta</a>
+            <a href="terminos.html">Términos</a>
+            <a href="soporte.html">Soporte</a>
+        </div>
+        <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-mobile-menu">
+            <a href="../index.html">Inicio</a>
+            <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="privacidad.html" class="active">Privacidad</a>
+            <a href="eliminacion-datos.html">Eliminar Cuenta</a>
+            <a href="terminos.html">Términos</a>
+            <a href="soporte.html">Soporte</a>
+        </nav>
+    </nav>
+
+    <main class="legal-wrap">
+        <section class="legal-hero">
+            <div class="legal-badge">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                Documento Legal Oficial — Google Play &amp; Web
+            </div>
+            <h1>Política de Privacidad</h1>
+            <p style="color:#cbd5e1; margin:0; line-height:1.65;">
+                En <strong>Panter Studio Game Dev</strong> valoramos y protegemos la privacidad de nuestros jugadores. Esta Política de Privacidad explica cómo recopilamos, usamos, almacenamos y protegemos tu información cuando utilizas el videojuego móvil <strong>Nuestra Tierra Job Simulator</strong> (<code>com.panterstudio.nuestratierra</code>) y nuestro sitio web oficial <strong>panterstudio.lat</strong>.
+            </p>
+            <div class="legal-meta">
+                <span><i class="fa-regular fa-calendar-check"></i>Última actualización: 13 de diciembre de 2026</span>
+                <span><i class="fa-solid fa-gamepad"></i>Aplicación: Nuestra Tierra Job Simulator</span>
+                <span><i class="fa-solid fa-building"></i>Desarrollador: Panter Studio Game Dev</span>
+            </div>
+            <div class="legal-quick-links">
+                <a class="legal-pill" href="eliminacion-datos.html"><i class="fa-solid fa-user-slash"></i> Solicitar eliminación de cuenta y datos</a>
+                <a class="legal-pill" href="terminos.html"><i class="fa-solid fa-file-contract"></i> Términos y Condiciones</a>
+                <a class="legal-pill" href="soporte.html"><i class="fa-solid fa-headset"></i> Centro de Soporte</a>
+            </div>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-id-card"></i> 1. Responsable del Tratamiento</h2>
+            <p>
+                El responsable del tratamiento de los datos personales asociados a <strong>Nuestra Tierra Job Simulator</strong> y a los servicios de <strong>Panter Studio Game Dev</strong> es:
+            </p>
+            <ul>
+                <li><strong>Estudio / Desarrollador:</strong> Panter Studio Game Dev</li>
+                <li><strong>Sitio web oficial:</strong> <a href="https://panterstudio.lat">https://panterstudio.lat</a></li>
+                <li><strong>Correo de contacto y privacidad:</strong> <a href="mailto:soporte@panterstudio.lat">soporte@panterstudio.lat</a></li>
+                <li><strong>Canal de soporte:</strong> <a href="https://panterstudio.lat/pages/soporte.html">https://panterstudio.lat/pages/soporte.html</a></li>
+            </ul>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-database"></i> 2. Información que Recopilamos</h2>
+            <p>Dependiendo de cómo utilices <strong>Nuestra Tierra Job Simulator</strong>, podemos recopilar las siguientes categorías de datos:</p>
+
+            <h3>2.1. Datos de Cuenta y Autenticación</h3>
+            <p>Si eliges iniciar sesión o crear una cuenta mediante proveedores OAuth (Google o Discord) a través de <strong>Supabase Auth</strong>, recopilamos:</p>
+            <ul>
+                <li>Identificador único de usuario (UID).</li>
+                <li>Dirección de correo electrónico proporcionada por tu proveedor de inicio de sesión.</li>
+                <li>Nombre de usuario / nombre visible, avatar y metadatos básicos de perfil (incluido tu ID de Discord si vinculas Discord).</li>
+            </ul>
+
+            <h3>2.2. Progreso del Juego y Funciones Sociales</h3>
+            <ul>
+                <li>Progreso guardado en la nube: nivel, monedas virtuales del juego, vehículos, licencias, trabajos realizados y configuración del perfil.</li>
+                <li>Funciones sociales: lista de amigos, solicitudes de amistad enviadas/recibidas y ranking de conductores.</li>
+                <li>Mensajes enviados en el chat multijugador dentro del juego.</li>
+            </ul>
+
+            <h3>2.3. Datos de Red y Multijugador</h3>
+            <ul>
+                <li>Para habilitar partidas multijugador en tiempo real (mediante <strong>WebRTC</strong> y servidores de señalización/juego), se procesan temporalmente direcciones IP y datos técnicos de conexión necesarios para establecer la comunicación entre jugadores y servidores.</li>
+            </ul>
+
+            <h3>2.4. Datos Publicitarios y de Dispositivo (AdMob y Firebase)</h3>
+            <ul>
+                <li><strong>Google AdMob:</strong> Puede recopilar el ID de publicidad de Android (AAID), dirección IP aproximada, información del dispositivo (modelo, versión de Android, idioma) e interacciones con anuncios (impresiones y clics) para mostrar anuncios de banner, intersticiales o recompensados, limitar la frecuencia y prevenir fraudes.</li>
+                <li><strong>Firebase (Google):</strong> Puede recopilar identificadores de instancia de la aplicación y datos técnicos de diagnóstico o rendimiento para garantizar la estabilidad del juego.</li>
+            </ul>
+
+            <h3>2.5. Almacenamiento Local</h3>
+            <p>
+                El juego almacena en tu dispositivo archivos locales de sesión (como tokens de sesión cifrados/locales) y partidas locales para permitir el funcionamiento sin conexión o recordar tu sesión iniciada.
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-mobile-screen"></i> 3. Permisos de Android Utilizados</h2>
+            <p><strong>Nuestra Tierra Job Simulator</strong> solicita únicamente los permisos necesarios para sus funciones:</p>
+            <table class="perm-table">
+                <thead>
+                    <tr>
+                        <th>Permiso</th>
+                        <th>Finalidad en el juego</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>ACCESS_WIFI_STATE</code></td>
+                        <td>Conectar con los servidores multijugador, sincronizar tu perfil en la nube, autenticar cuentas y cargar anuncios.</td>
+                    </tr>
+                    <tr>
+                        <td><code>CHANGE_NETWORK_STATE</code> / <code>CHANGE_WIFI_STATE</code> / <code>CHANGE_WIFI_MULTICAST_STATE</code></td>
+                        <td>Gestionar la conectividad de red y descubrimiento en modos multijugador locales o en línea.</td>
+                    </tr>
+                    <tr>
+                        <td><code>VIBRATE</code></td>
+                        <td>Proporcionar retroalimentación háptica durante la conducción y eventos del juego.</td>
+                    </tr>
+                    <tr>
+                        <td><code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_AUDIO</code> / <code>READ_MEDIA_VISUAL_USER_SELECTED</code> / <code>MEDIA_CONTENT_CONTROL</code></td>
+                        <td>Permitir al jugador seleccionar de forma voluntaria imágenes o audio local (por ejemplo, personalización o radio) dentro del dispositivo. No accedemos ni subimos archivos sin tu acción explícita.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-gears"></i> 4. Cómo Usamos tu Información</h2>
+            <ul>
+                <li>Crear y autenticar tu cuenta de jugador y sincronizar tu progreso entre sesiones.</li>
+                <li>Operar las funciones multijugador, lista de amigos, chat y tablas de clasificación.</li>
+                <li>Mostrar anuncios (incluidos anuncios con recompensa dentro del juego) mediante Google AdMob.</li>
+                <li>Detectar errores técnicos, prevenir trampas o abusos y mejorar el rendimiento del juego.</li>
+                <li>Atender solicitudes de soporte técnico y peticiones de eliminación de datos.</li>
+            </ul>
+            <div class="legal-highlight">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <strong>No vendemos tus datos personales.</strong> Panter Studio Game Dev no comercializa ni alquila información personal de los jugadores a terceros.
+            </div>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-share-nodes"></i> 5. Servicios de Terceros</h2>
+            <p>Para operar el juego y el sitio web utilizamos proveedores tecnológicos de confianza que procesan datos bajo sus propias políticas de privacidad:</p>
+            <ul>
+                <li><strong>Google Play Services, Google AdMob y Firebase:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+                <li><strong>Supabase (Autenticación y Base de Datos):</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a></li>
+                <li><strong>Discord (Inicio de sesión OAuth opcional):</strong> <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">https://discord.com/privacy</a></li>
+            </ul>
+            <p>
+                Puedes gestionar o restablecer tu ID de publicidad y las preferencias de anuncios personalizados desde los ajustes de tu dispositivo Android en <em>Ajustes &gt; Google &gt; Anuncios</em>.
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-child-reaching"></i> 6. Privacidad de los Menores</h2>
+            <p>
+                <strong>Nuestra Tierra Job Simulator</strong> no está dirigido específicamente a menores de 13 años (o la edad mínima equivalente según la legislación de tu país). No recopilamos de forma consciente información personal identificable de menores sin el consentimiento de sus padres o tutores legales. Si eres padre, madre o tutor y crees que un menor nos ha proporcionado datos personales, contáctanos para eliminarlos de inmediato.
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-user-check"></i> 7. Retención, Seguridad y Eliminación de Datos</h2>
+            <p>
+                Conservamos los datos de tu cuenta mientras mantengas una cuenta activa o sea necesario para prestarte el servicio. Todas las comunicaciones con nuestros servidores y proveedores de autenticación se realizan mediante conexiones cifradas (HTTPS/TLS).
+            </p>
+            <p>
+                Tienes derecho a acceder, corregir o solicitar la <strong>eliminación total de tu cuenta y datos asociados</strong> en cualquier momento. Hemos habilitado una página dedicada con las instrucciones y el formulario oficial para este proceso:
+            </p>
+            <p>
+                <a href="eliminacion-datos.html"><strong>Ir a la página de Eliminación de Cuenta y Datos &rarr;</strong></a>
+            </p>
+        </section>
+
+        <section class="legal-card">
+            <h2><i class="fa-solid fa-envelope"></i> 8. Cambios en esta Política y Contacto</h2>
+            <p>
+                Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar mejoras en el juego o cambios normativos. Publicaremos siempre la versión vigente en esta misma URL indicando la fecha de última actualización.
+            </p>
+            <p>
+                Si tienes preguntas sobre esta Política de Privacidad o sobre el tratamiento de tus datos, escríbenos a <a href="mailto:soporte@panterstudio.lat">soporte@panterstudio.lat</a> o abre un ticket en nuestro <a href="soporte.html">Centro de Soporte</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
+        <div class="footer-links" style="margin-top:0.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="eliminacion-datos.html">Eliminación de Datos</a>
+            <a href="terminos.html">Términos de Uso</a>
+            <a href="soporte.html">Soporte</a>
+        </div>
+    </footer>
+    <script src="../assets/js/site-visibility.js"></script>
+    <script src="../assets/js/core/staff-sync.js"></script>
+    <script src="../assets/js/core/script.js"></script>
+</body>
+</html>
