@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="theme-color" content="#00b0ff">
-    <title>FORO — Panter Studio</title>
-    <meta name="description" content="Foro oficial de la comunidad de Panter Studio: crea temas, responde, comparte capturas y propón ideas sobre Nuestra Tierra Job Simulator.">
+    <title>FORO â€” Panter Studio</title>
+    <meta name="description" content="Foro oficial de la comunidad de Panter Studio: crea temas, responde, comparte capturas y propÃ³n ideas sobre Nuestra Tierra Job Simulator.">
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
     <link rel="apple-touch-icon" href="../recursos/PSGD.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <body data-site-root=".." data-theme="dark" class="dark-mode">
     <div id="tsparticles"></div>
 
-    <!-- AUTH MODAL (idéntico al de Soporte para compatibilidad con script.js) -->
+    <!-- AUTH MODAL (idÃ©ntico al de Soporte para compatibilidad con script.js) -->
     <div id="authModal" class="auth-modal" hidden>
         <div class="auth-modal-overlay" data-auth-close="true"></div>
         <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" style="max-width:440px; border-radius:24px; background:rgba(13, 18, 31, 0.95); border:1px solid rgba(0, 210, 255, 0.2); box-shadow:0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.15); padding:2rem;">
@@ -44,30 +44,30 @@
 
             <form id="authLoginForm" style="display:flex; flex-direction:column; gap:12px;">
                 <div>
-                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CORREO ELECTRÓNICO</label>
+                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CORREO ELECTRÃ“NICO</label>
                     <div style="position:relative;">
                         <input type="email" id="authLoginEmail" name="email" required placeholder="ejemplo@psgd.me" style="width:100%; padding:10px 12px 10px 38px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                         <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748b;"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div>
-                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÑA</label>
+                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÃ‘A</label>
                     <div style="position:relative;">
-                        <input type="password" id="authLoginPassword" name="password" required placeholder="••••••••" style="width:100%; padding:10px 12px 10px 38px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
+                        <input type="password" id="authLoginPassword" name="password" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" style="width:100%; padding:10px 12px 10px 38px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                         <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748b;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
                     <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
-                    Mantener la sesión iniciada en este dispositivo
+                    Mantener la sesiÃ³n iniciada en este dispositivo
                 </label>
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(0,102,255,0.3);">
-                    INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    INICIAR SESIÃ“N <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </form>
 
             <div style="margin-top:1.25rem; padding-top:10px; border-top:1px solid rgba(255, 255, 255, 0.08); text-align:center;">
-                <p style="font-size:0.72rem; color:#64748b; letter-spacing:0.5px; margin:0 0 8px;">CUENTAS DE PRUEBA — el rango web se asigna en Panel Admin → Personal:</p>
+                <p style="font-size:0.72rem; color:#64748b; letter-spacing:0.5px; margin:0 0 8px;">CUENTAS DE PRUEBA â€” el rango web se asigna en Panel Admin â†’ Personal:</p>
                 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
                     <button type="button" class="quick-account-btn" onclick="fillLoginCredentials('user@user.me', 'user123')" style="background:rgba(15, 23, 42, 0.6); border:1px solid rgba(255, 255, 255, 0.08); border-radius:8px; color:#94a3b8; font-size:0.75rem; padding:5px 10px; cursor:pointer;"><i class="fa-solid fa-user" aria-hidden="true"></i> Usuario</button>
                     <button type="button" class="quick-account-btn" onclick="fillLoginCredentials('soporte@psgd.me', 'soporte123')" style="background:rgba(15, 23, 42, 0.6); border:1px solid rgba(255, 255, 255, 0.08); border-radius:8px; color:#94a3b8; font-size:0.75rem; padding:5px 10px; cursor:pointer;"><i class="fa-solid fa-headset" aria-hidden="true"></i> Soporte</button>
@@ -98,18 +98,17 @@
                 <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Novedades</button>
                 <div class="nav-dropdown-menu">
                     <a href="actualizaciones.html">Actualizaciones</a>
-                    <a href="imagenes.html">Galería</a>
+                    <a href="imagenes.html">GalerÃ­a</a>
                     <a href="videos.html">Videos</a>
                 </div>
             </div>
-            <a href="donaciones.html">Apóyanos</a>
+            <a href="donaciones.html">ApÃ³yanos</a>
             <a href="personal.html">Personal</a>
             <a href="foro.html" class="active" id="navForoLink">Foro</a>
             <a href="soporte.html">Soporte</a>
-            <a href="admin/admin.html" id="adminNavLink" hidden>Panel Admin</a>
         </div>
         <div class="nav-right"></div>
-        <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
+        <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         <nav class="nav-mobile-menu">
@@ -119,11 +118,11 @@
             <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
             <div class="nav-mobile-sub">
                 <a href="actualizaciones.html">Actualizaciones</a>
-                <a href="imagenes.html">Galería</a>
+                <a href="imagenes.html">GalerÃ­a</a>
                 <a href="videos.html">Videos</a>
             </div>
             <hr>
-            <a href="donaciones.html">Apóyanos</a>
+            <a href="donaciones.html">ApÃ³yanos</a>
             <a href="personal.html">Personal</a>
             <a href="foro.html" class="active" id="navForoMobileLink">Foro</a>
             <a href="perfil.html">Mi Perfil</a>
@@ -139,7 +138,7 @@
                 <div>
                     <div class="foro-eyebrow"><i class="fa-solid fa-comments" aria-hidden="true"></i> Comunidad Oficial</div>
                     <h1>FORO</h1>
-                    <p>Crea temas, comparte capturas, propón ideas y conversa con la comunidad de Panter Studio y Nuestra Tierra Job Simulator.</p>
+                    <p>Crea temas, comparte capturas, propÃ³n ideas y conversa con la comunidad de Panter Studio y Nuestra Tierra Job Simulator.</p>
                 </div>
                 <div class="foro-hero-stats" id="foroHeroStats"></div>
             </div>
@@ -147,11 +146,11 @@
 
         <!-- BARRA STICKY -->
         <div class="foro-sticky">
-            <nav class="foro-breadcrumb" id="foroBreadcrumb" aria-label="Ruta de navegación"></nav>
+            <nav class="foro-breadcrumb" id="foroBreadcrumb" aria-label="Ruta de navegaciÃ³n"></nav>
             <div class="foro-sticky-actions" id="foroStickyActions"></div>
         </div>
 
-        <!-- ÍNDICE -->
+        <!-- ÃNDICE -->
         <section class="foro-view" id="foroIndexView">
             <div class="foro-index-toolbar" style="margin-bottom:1.1rem;">
                 <div class="foro-search">
@@ -197,7 +196,7 @@
         <footer class="foro-footer" id="foroFooter">
             <div class="foro-footer-col">
                 <h4>FORO</h4>
-                <a href="#indice">Índice de secciones</a>
+                <a href="#indice">Ãndice de secciones</a>
                 <a href="#crear">Crear un tema</a>
                 <a href="#seccion=anuncios">Anuncios y Novedades</a>
                 <a href="#seccion=nuestra-tierra">Nuestra Tierra Job Simulator</a>
@@ -207,16 +206,16 @@
                 <h4>COMUNIDAD</h4>
                 <a href="../pages/personal.html">Nuestro Personal</a>
                 <a href="../pages/actualizaciones.html">Actualizaciones</a>
-                <a href="../pages/imagenes.html">Galería de imágenes</a>
-                <a href="../pages/videos.html">Vídeos</a>
-                <a href="../pages/donaciones.html">Apóyanos</a>
+                <a href="../pages/imagenes.html">GalerÃ­a de imÃ¡genes</a>
+                <a href="../pages/videos.html">VÃ­deos</a>
+                <a href="../pages/donaciones.html">ApÃ³yanos</a>
             </div>
             <div class="foro-footer-col">
                 <h4>AYUDA</h4>
                 <a href="#seccion=soporte">Soporte y Ayuda</a>
                 <a href="../pages/soporte.html">Centro de Soporte</a>
                 <a href="#crear">Hacer una pregunta</a>
-                <p style="margin-top:.6rem;">© 2026 Panter Studio Game Dev. Foro de la comunidad. 🐾</p>
+                <p style="margin-top:.6rem;">Â© 2026 Panter Studio Game Dev. Foro de la comunidad. ðŸ¾</p>
             </div>
         </footer>
     </main>
@@ -231,7 +230,7 @@
             <form class="foro-form" id="foroTopicForm" onsubmit="return false;">
                 <div class="foro-row">
                     <div class="foro-field">
-                        <label for="foroTopicSection">Sección</label>
+                        <label for="foroTopicSection">SecciÃ³n</label>
                         <select class="foro-select" id="foroTopicSection"></select>
                     </div>
                     <div class="foro-field">
@@ -240,7 +239,7 @@
                             <option value="">Sin prefijo</option>
                             <option value="ANUNCIO">ANUNCIO</option>
                             <option value="OFICIAL">OFICIAL</option>
-                            <option value="GUÍA">GUÍA</option>
+                            <option value="GUÃA">GUÃA</option>
                             <option value="AYUDA">AYUDA</option>
                             <option value="DEBATE">DEBATE</option>
                             <option value="IDEA">IDEA</option>
@@ -248,8 +247,8 @@
                     </div>
                 </div>
                 <div class="foro-field">
-                    <label for="foroTopicTitle">Título del tema</label>
-                    <input type="text" class="foro-input" id="foroTopicTitle" maxlength="120" placeholder="Escribe un título claro y descriptivo">
+                    <label for="foroTopicTitle">TÃ­tulo del tema</label>
+                    <input type="text" class="foro-input" id="foroTopicTitle" maxlength="120" placeholder="Escribe un tÃ­tulo claro y descriptivo">
                 </div>
                 <div class="foro-field">
                     <label for="foroTopicTags">Etiquetas (opcional, separadas por comas)</label>
@@ -264,7 +263,7 @@
         </div>
     </div>
 
-    <!-- Modal de edición (temas y respuestas) -->
+    <!-- Modal de ediciÃ³n (temas y respuestas) -->
     <div class="foro-modal" id="foroEditModal" hidden role="dialog" aria-modal="true" aria-labelledby="foroEditModalTitle">
         <div class="foro-modal-card">
             <div class="foro-modal-head">
@@ -273,12 +272,12 @@
             </div>
             <form class="foro-form" id="foroEditForm" onsubmit="return false;">
                 <div class="foro-field" id="foroEditTitleField">
-                    <label for="foroEditTitle">Título del tema</label>
-                    <input type="text" class="foro-input" id="foroEditTitle" maxlength="120" placeholder="Escribe un título claro y descriptivo">
+                    <label for="foroEditTitle">TÃ­tulo del tema</label>
+                    <input type="text" class="foro-input" id="foroEditTitle" maxlength="120" placeholder="Escribe un tÃ­tulo claro y descriptivo">
                 </div>
                 <div class="foro-field">
                     <label for="foroEditBody">Contenido (BBCode permitido)</label>
-                    <textarea class="foro-input" id="foroEditBody" maxlength="12000" style="min-height:240px;resize:vertical;line-height:1.55;font-family:inherit;" placeholder="Escribe aquí el contenido..."></textarea>
+                    <textarea class="foro-input" id="foroEditBody" maxlength="12000" style="min-height:240px;resize:vertical;line-height:1.55;font-family:inherit;" placeholder="Escribe aquÃ­ el contenido..."></textarea>
                 </div>
                 <div class="foro-form-msg" id="foroEditMsg" role="status"></div>
                 <div style="display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap;">

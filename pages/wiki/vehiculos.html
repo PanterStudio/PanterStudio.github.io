@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehiculos - Guías - Panter Studio</title>
+    <title>Vehiculos - GuÃ­as - Panter Studio</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <link rel="icon" href="../../recursos/PSGD.png" type="image/png">
@@ -359,7 +359,7 @@
             font-weight: 600;
         }
 
-        /* ── Gestión de vehículos ── */
+        /* â”€â”€ GestiÃ³n de vehÃ­culos â”€â”€ */
         .veh-admin-bar {
             display: flex; align-items: center; justify-content: space-between;
             flex-wrap: wrap; gap: .7rem 1rem; margin: 0 0 1rem; padding: .7rem 1rem;
@@ -470,7 +470,6 @@
             <a href="../donaciones.html">Apoyanos</a>
             <a href="../personal.html">Personal</a>
             <a href="../soporte.html">Soporte</a>
-            <a href="../admin/admin.html" id="adminNavLink" hidden>Panel Admin</a>
         </div>
         <div class="nav-right"></div>
         <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">
@@ -501,7 +500,7 @@
             
             <div class="wiki-header">
                 <div class="wiki-header-tag"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Nuestra Tierra Job Simulator</div>
-                <h1>Guía del jugador</h1>
+                <h1>GuÃ­a del jugador</h1>
                 <p>Resuelve todas tus dudas sobre el simulador <strong>Nuestra Tierra Job Simulator</strong>. Aprende mecanicas, domina trabajos y maximiza tus ganancias.</p>
             </div>
 
@@ -510,7 +509,7 @@
                 <!-- LATERAL SIDEBAR -->
                 <aside class="wiki-sidebar">
                     <div class="wiki-search-box">
-                        <input type="text" id="wikiSearch" placeholder="Buscar en las guías...">
+                        <input type="text" id="wikiSearch" placeholder="Buscar en las guÃ­as...">
                     </div>
 
                     <div class="wiki-menu">
@@ -544,16 +543,16 @@
                         <h2><i class="fa-solid fa-car" aria-hidden="true"></i> Catalogo de Vehiculos</h2>
                         <p>Los vehiculos son tu principal herramienta para desplazarte por la ciudad y completar los encargos de los trabajos. Cada uno cuenta con atributos y caracteristicas unicas.</p>
                         
-                        <!-- GESTIÓN DE VEHÍCULOS (sólo rangos autorizados) -->
+                        <!-- GESTIÃ“N DE VEHÃCULOS (sÃ³lo rangos autorizados) -->
                         <div class="veh-admin-bar" id="vehAdminBar" hidden>
                             <span class="veh-admin-hint" id="vehAdminHint"></span>
-                            <button type="button" class="veh-add-btn" id="vehAddBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir vehículo</button>
+                            <button type="button" class="veh-add-btn" id="vehAddBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> AÃ±adir vehÃ­culo</button>
                         </div>
 
-                        <!-- FILTROS POR CATEGORÍA (creadas manualmente) -->
+                        <!-- FILTROS POR CATEGORÃA (creadas manualmente) -->
                         <div class="veh-filters" id="vehFilters"></div>
 
-                        <!-- VEHICLE GRID (dinámico) -->
+                        <!-- VEHICLE GRID (dinÃ¡mico) -->
                         <div class="vehicle-grid" id="vehicleGrid"></div>
                     </div>
                 </div>
@@ -586,35 +585,35 @@
     <script src="../../assets/js/core/staff-sync.js"></script>
     <script src="../../assets/js/core/script.js"></script>
 
-    <!-- MODAL: AÑADIR VEHÍCULO -->
+    <!-- MODAL: AÃ‘ADIR VEHÃCULO -->
     <div class="veh-modal" id="vehModal" role="dialog" aria-modal="true" aria-labelledby="vehModalTitle" aria-hidden="true">
         <div class="veh-modal-card">
             <div class="veh-modal-head">
-                <h2 id="vehModalTitle"><i class="fa-solid fa-car" aria-hidden="true"></i> Añadir vehículo</h2>
+                <h2 id="vehModalTitle"><i class="fa-solid fa-car" aria-hidden="true"></i> AÃ±adir vehÃ­culo</h2>
                 <button type="button" class="veh-modal-close" id="vehModalClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
-            <p class="veh-modal-sub">Pega un enlace de Imgur (<code>i.imgur.com/...</code>) o una URL directa de imagen, escribe el nombre y crea la categoría que quieras.</p>
+            <p class="veh-modal-sub">Pega un enlace de Imgur (<code>i.imgur.com/...</code>) o una URL directa de imagen, escribe el nombre y crea la categorÃ­a que quieras.</p>
             <form id="vehForm">
                 <label>Enlace de la imagen *
                     <input type="text" id="vehUrl" placeholder="https://i.imgur.com/abc123.png" required autocomplete="off">
                 </label>
-                <label>Nombre del vehículo *
+                <label>Nombre del vehÃ­culo *
                     <input type="text" id="vehName" maxlength="80" placeholder="Ej. Sprinter Van" required autocomplete="off">
                 </label>
-                <label>Categoría
+                <label>CategorÃ­a
                     <select id="vehCategory"></select>
                 </label>
                 <div class="veh-cat-new">
-                    <input type="text" id="vehNewCategory" maxlength="40" placeholder="Nueva categoría (ej. Camiones)" autocomplete="off">
+                    <input type="text" id="vehNewCategory" maxlength="40" placeholder="Nueva categorÃ­a (ej. Camiones)" autocomplete="off">
                     <button type="button" class="veh-btn" id="vehAddCategoryBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Crear</button>
                 </div>
-                <label>Descripción
-                    <textarea id="vehDesc" maxlength="400" rows="3" placeholder="Características del vehículo..."></textarea>
+                <label>DescripciÃ³n
+                    <textarea id="vehDesc" maxlength="400" rows="3" placeholder="CaracterÃ­sticas del vehÃ­culo..."></textarea>
                 </label>
                 <p class="veh-form-msg" id="vehFormMsg" role="status"></p>
                 <div class="veh-modal-actions">
                     <button type="button" class="veh-btn" id="vehCancelBtn">Cancelar</button>
-                    <button type="submit" class="veh-btn primary" id="vehSaveBtn"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Publicar vehículo</button>
+                    <button type="submit" class="veh-btn primary" id="vehSaveBtn"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Publicar vehÃ­culo</button>
                 </div>
             </form>
         </div>

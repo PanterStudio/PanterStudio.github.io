@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Videos de Nuestra Tierra Job Simulator — Descubre lo que creadores y la comunidad dicen sobre el juego.">
-    <title>Videos — Panter Studio</title>
+    <meta name="description" content="Videos de Nuestra Tierra Job Simulator â€” Descubre lo que creadores y la comunidad dicen sobre el juego.">
+    <title>Videos â€” Panter Studio</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
@@ -465,7 +465,7 @@
             }
         }
 
-        /* ── Gestión de vídeos ── */
+        /* â”€â”€ GestiÃ³n de vÃ­deos â”€â”€ */
         .vid-admin-bar {
             display: flex; align-items: center; justify-content: center;
             flex-wrap: wrap; gap: .8rem 1rem;
@@ -560,17 +560,16 @@
                 <button type="button" class="nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Novedades</button>
                 <div class="nav-dropdown-menu">
                     <a href="actualizaciones.html">Actualizaciones</a>
-                    <a href="imagenes.html">Galería</a>
+                    <a href="imagenes.html">GalerÃ­a</a>
                     <a href="videos.html" class="active">Videos</a>
                 </div>
             </div>
-            <a href="donaciones.html">Apóyanos</a>
+            <a href="donaciones.html">ApÃ³yanos</a>
             <a href="personal.html">Personal</a>
             <a href="soporte.html">Soporte</a>
-            <a href="admin/admin.html" id="adminNavLink" hidden>Panel Admin</a>
         </div>
         <div class="nav-right"></div>
-        <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
+        <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         <!-- Mobile menu -->
@@ -581,11 +580,11 @@
             <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
             <div class="nav-mobile-sub">
                 <a href="actualizaciones.html">Actualizaciones</a>
-                <a href="imagenes.html">Galería</a>
+                <a href="imagenes.html">GalerÃ­a</a>
                 <a href="videos.html" class="active">Videos</a>
             </div>
             <hr>
-            <a href="donaciones.html">Apóyanos</a>
+            <a href="donaciones.html">ApÃ³yanos</a>
             <a href="personal.html">Personal</a>
             <a href="perfil.html">Mi Perfil</a>
             <a href="soporte.html">Soporte</a>
@@ -613,43 +612,7 @@
         <div class="vid-header">
             <div class="vid-header-tag"><i class="fa-solid fa-play" aria-hidden="true"></i> Creadores de Contenido</div>
             <h1>Videos del Juego</h1>
-            <p>Mira lo que creadores y la comunidad están diciendo sobre <strong style="color: var(--text-primary);">Nuestra Tierra Job Simulator</strong>.</p>
-        </div>
-
-        <!-- GESTIÓN DE VÍDEOS (sólo rangos autorizados) -->
-        <div class="vid-admin-bar" id="vidAdminBar" hidden>
-            <span class="vid-admin-hint" id="vidAdminHint"></span>
-            <button type="button" class="vid-add-btn" id="vidAddBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir vídeo</button>
-        </div>
-
-        <!-- MODAL: AÑADIR VÍDEO DE YOUTUBE -->
-        <div class="vid-modal" id="vidModal" role="dialog" aria-modal="true" aria-labelledby="vidModalTitle" aria-hidden="true">
-            <div class="vid-modal-card">
-                <div class="vid-modal-head">
-                    <h2 id="vidModalTitle"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Añadir vídeo</h2>
-                    <button type="button" class="vid-modal-close" id="vidModalClose" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-                </div>
-                <p class="vid-modal-sub">Pega un enlace de YouTube (watch, youtu.be, shorts o embed). El vídeo aparecerá en la lista igual que los demás.</p>
-                <form id="vidForm">
-                    <label>Enlace de YouTube *
-                        <input type="text" id="vidUrl" placeholder="https://www.youtube.com/watch?v=..." required autocomplete="off">
-                    </label>
-                    <label>Título *
-                        <input type="text" id="vidTitle" maxlength="120" placeholder="Título del vídeo" required autocomplete="off">
-                    </label>
-                    <label>Canal
-                        <input type="text" id="vidChannel" maxlength="80" placeholder="Nombre del canal" autocomplete="off">
-                    </label>
-                    <label>Duración
-                        <input type="text" id="vidDuration" maxlength="20" placeholder="Ej. 8:06" autocomplete="off">
-                    </label>
-                    <p class="vid-form-msg" id="vidFormMsg" role="status" aria-live="polite"></p>
-                    <div class="vid-modal-actions">
-                        <button type="button" class="vid-btn" id="vidCancelBtn">Cancelar</button>
-                        <button type="submit" class="vid-btn primary" id="vidSaveBtn"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Publicar vídeo</button>
-                    </div>
-                </form>
-            </div>
+            <p>Mira lo que creadores y la comunidad estÃ¡n diciendo sobre <strong style="color: var(--text-primary);">Nuestra Tierra Job Simulator</strong>.</p>
         </div>
 
         <!-- LAYOUT: PLAYER LEFT / LIST RIGHT -->
@@ -658,7 +621,7 @@
             <!-- PLAYER SECTION -->
             <div>
                 <div class="featured-player-wrap" id="featuredPlayerWrap">
-                    <!-- Iframe se inyecta aquí -->
+                    <!-- Iframe se inyecta aquÃ­ -->
                     <div class="player-placeholder" id="playerPlaceholder" onclick="playFirst()">
                         <div class="player-placeholder-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
                         <p>Selecciona un video para reproducirlo</p>
@@ -667,7 +630,7 @@
 
                 <!-- NOW PLAYING BAR -->
                 <div class="now-playing-bar" id="nowPlayingBar">
-                    <span class="now-playing-empty">Elige un video de la lista →</span>
+                    <span class="now-playing-empty">Elige un video de la lista â†’</span>
                 </div>
             </div>
 
@@ -702,11 +665,11 @@
         <!-- EMPTY STATE (se muestra si no hay videos) -->
         <div id="vidEmptyState" style="display:none; text-align:center; padding: 4rem 2rem;">
             <div class="vid-empty-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></div>
-            <h3 style="color:var(--text-secondary); font-size:1.2rem; margin-bottom:0.5rem;">Próximamente</h3>
+            <h3 style="color:var(--text-secondary); font-size:1.2rem; margin-bottom:0.5rem;">PrÃ³ximamente</h3>
             <p style="color:var(--text-muted); max-width:420px; margin:0 auto 2rem;">
-                Todavía no hay videos publicados. En cuanto creadores y la comunidad suban contenido del juego, aparecerán aquí.
+                TodavÃ­a no hay videos publicados. En cuanto creadores y la comunidad suban contenido del juego, aparecerÃ¡n aquÃ­.
             </p>
-            <a href="meinteresa.html" class="btn"><i class="fa-solid fa-heart" style="color:#22c55e" aria-hidden="true"></i> Marcar Mi Interés</a>
+            <a href="meinteresa.html" class="btn"><i class="fa-solid fa-heart" style="color:#22c55e" aria-hidden="true"></i> Marcar Mi InterÃ©s</a>
         </div>
 
     </div>

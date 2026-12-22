@@ -116,25 +116,6 @@ wikiPages.forEach(page => {
   });
 });
 
-// Admin routes
-app.get('/admin', (req, res) => {
-  const adminHtml = path.join(__dirname, 'pages', 'admin', 'admin.html');
-  if (fs.existsSync(adminHtml)) {
-    res.sendFile(adminHtml);
-  } else {
-    res.redirect('/pages/admin/admin.html');
-  }
-});
-
-app.get('/admin/soporte', (req, res) => {
-  const soporteAdminHtml = path.join(__dirname, 'pages', 'admin', 'soporte-admin.html');
-  if (fs.existsSync(soporteAdminHtml)) {
-    res.sendFile(soporteAdminHtml);
-  } else {
-    res.redirect('/pages/admin/soporte-admin.html');
-  }
-});
-
 // Catch-all route fallback to index.html or 404
 app.use((req, res) => {
   const indexHtml = path.join(__dirname, 'index.html');
