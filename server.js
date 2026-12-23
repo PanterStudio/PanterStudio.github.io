@@ -136,17 +136,18 @@ app.get('/api/live-studio', async (_req, res) => {
       clearTimeout(t);
     }
   };
-  const [roomsRes, presRes] = await Promise.all([
-    fetchJson('http://127.0.0.1:8080/rooms'),
-    fetchJson('http://127.0.0.1:8080/presence/online'),
+  const [healthRes, onlineRes] = await Promise.all([
+    fetchJson('http://127.0.0.1:8080/health'),
+    fetchJson('http://127.0.0.1:8080/online'),
   ]);
-  const rooms = Array.isArray(roomsRes?.rooms) ? roomsRes.rooms : [];
-  const players = Array.isArray(presRes?.players) ? presRes.players : [];
+  const players = Array.isArray(onlineRes?.players) ? onlineRes.players : [];
+  const onlineCount = Number(onlineRes?.count ?? players.length ?? healthRes?.online_players ?? 0);
+  const roomsCount = Number(healthRes?.rooms ?? healthRes?.active_rooms ?? 0);
   const payload = {
     ok: true,
-    server_online: Boolean(roomsRes || presRes),
-    online_players: players.length,
-    active_rooms: rooms.length,
+    server_online: Boolean(healthRes || onlineRes),
+    online_players: onlineCount,
+    active_rooms: roomsCount,
     updated_at: new Date().toISOString(),
   };
   _liveStudioCache = { ts: now, data: payload };
