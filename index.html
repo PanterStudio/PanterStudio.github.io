@@ -881,48 +881,369 @@
     </nav>
 
     <!-- MAIN CONTAINER -->
-    <main class="main-container" style="max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem 5rem; position: relative; z-index: 2;">
-        
-        <!-- SECTION 1: HERO DYNAMIC GLASS 3D -->
-        <section class="index-hero-container">
-            <div>
-                <span class="hero-badge-tag">Proyecto Destacado · En Desarrollo</span>
-                <h1 class="hero-main-title">Nuestra Tierra Job Simulator</h1>
-                <p class="hero-main-desc">
-                    Explora mapas realistas inspirados en Latinoamérica. Conduce camionetas, buses y camiones de carga pesada con físicas auténticas en tu smartphone.
-                </p>
-                <div class="hero-actions-row">
-                    <a href="pages/nuestra-tierra.html" class="btn-hero-primary"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Conocer Juego <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="pages/betatester.html" class="btn-hero-secondary"><i class="fa-solid fa-flask" aria-hidden="true"></i> Ser Beta Tester</a>
-                </div>
-            </div>
+    <main class="main-container" style="max-width: 1240px; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; position: relative; z-index: 2;">
+        <style>
+            .cinematic-hero {
+                position: relative;
+                min-height: 500px;
+                border-radius: 28px;
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                margin-bottom: 2rem;
+                background: #090c12;
+            }
+            .cinematic-hero-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: brightness(0.62) saturate(1.15);
+                transform: scale(1.03);
+                transition: transform 8s ease;
+            }
+            .cinematic-hero:hover .cinematic-hero-bg {
+                transform: scale(1.07);
+            }
+            .cinematic-hero-scrim {
+                position: relative;
+                z-index: 2;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 2.5rem 2.75rem 2rem;
+                background: linear-gradient(90deg, rgba(7, 9, 14, 0.94) 0%, rgba(7, 9, 14, 0.78) 52%, rgba(7, 9, 14, 0.25) 100%),
+                            linear-gradient(180deg, rgba(7, 9, 14, 0.25) 0%, rgba(7, 9, 14, 0.95) 100%);
+            }
+            .cinematic-top-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .cinematic-live-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 7px 14px;
+                border-radius: 999px;
+                background: rgba(9, 13, 20, 0.78);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: #e2e8f0;
+            }
+            .cinematic-body {
+                max-width: 660px;
+                margin: 2.4rem 0 2rem;
+            }
+            .cinematic-title {
+                font-family: 'Space Grotesk', 'Inter', sans-serif;
+                font-size: clamp(2.5rem, 5.4vw, 4.1rem);
+                font-weight: 800;
+                line-height: 1.02;
+                letter-spacing: -0.035em;
+                margin: 0 0 1rem;
+                color: #ffffff;
+                text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+            }
+            .cinematic-title span {
+                background: linear-gradient(135deg, #e0ad47, #f8e3a8);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .cinematic-sub {
+                font-size: 1.06rem;
+                line-height: 1.65;
+                color: #cbd5e1;
+                margin: 0 0 1.75rem;
+            }
+            .cinematic-cta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .cinematic-telemetry-bar {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 12px;
+                padding-top: 1.35rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+            }
+            .ct-item {
+                background: rgba(10, 13, 20, 0.65);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                border-radius: 14px;
+                padding: 12px 14px;
+            }
+            .ct-val {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 1.45rem;
+                font-weight: 800;
+                color: #ffffff;
+            }
+            .ct-lbl {
+                font-size: 0.74rem;
+                color: #94a3b8;
+                font-weight: 600;
+                margin-top: 2px;
+            }
 
-            <div class="hero-media-wrapper">
-                <img decoding="async" fetchpriority="high" width="1015" height="455" src="recursos/imagenes/garage.jpg" alt="Nuestra Tierra Simulator Garage" class="hero-media-img">
-                <div class="hero-media-overlay-badge">
-                    <span style="font-size: 0.8rem; font-weight: 700; color: #ffffff;"><i class="fa-solid fa-truck" aria-hidden="true"></i> Simulación Móvil 3D</span>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 8px;">Lanzamiento Próximo</span>
+            /* INTERACTIVE GAMEPLAY SHOWCASE */
+            .showcase-shell {
+                display: grid;
+                grid-template-columns: 340px 1fr;
+                gap: 20px;
+                margin-bottom: 2.25rem;
+                background: linear-gradient(155deg, rgba(14, 18, 27, 0.92), rgba(8, 11, 17, 0.96));
+                border: 1px solid rgba(255, 255, 255, 0.10);
+                border-radius: 26px;
+                padding: 20px;
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            }
+            .showcase-tabs {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .showcase-tab-btn {
+                text-align: left;
+                padding: 16px 18px;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                background: rgba(255, 255, 255, 0.025);
+                color: #cbd5e1;
+                cursor: pointer;
+                transition: all 0.22s ease;
+            }
+            .showcase-tab-btn:hover {
+                background: rgba(255, 255, 255, 0.06);
+                border-color: rgba(224, 173, 71, 0.35);
+            }
+            .showcase-tab-btn.active {
+                background: linear-gradient(135deg, rgba(224, 173, 71, 0.18), rgba(224, 173, 71, 0.05));
+                border-color: rgba(224, 173, 71, 0.72);
+                color: #ffffff;
+                box-shadow: 0 10px 26px rgba(224, 173, 71, 0.14);
+            }
+            .showcase-tab-title {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 1rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                margin-bottom: 4px;
+            }
+            .showcase-tab-btn.active .showcase-tab-title i { color: #e0ad47; }
+            .showcase-tab-desc {
+                font-size: 0.82rem;
+                color: #94a3b8;
+                line-height: 1.45;
+            }
+            .showcase-stage {
+                position: relative;
+                border-radius: 20px;
+                overflow: hidden;
+                min-height: 360px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: #070a10;
+            }
+            .showcase-stage img {
+                width: 100%;
+                height: 100%;
+                min-height: 360px;
+                max-height: 440px;
+                object-fit: cover;
+                display: block;
+                transition: opacity 0.25s ease, transform 0.5s ease;
+            }
+            .showcase-caption {
+                position: absolute;
+                left: 0; right: 0; bottom: 0;
+                padding: 28px 24px 20px;
+                background: linear-gradient(180deg, transparent, rgba(6, 8, 13, 0.94));
+            }
+            .quick-hub-strip {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
+                margin-bottom: 2.25rem;
+            }
+            .quick-hub-link {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 16px 18px;
+                border-radius: 18px;
+                text-decoration: none;
+                background: linear-gradient(155deg, rgba(16, 21, 31, 0.88), rgba(10, 13, 19, 0.94));
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                color: #ffffff;
+                transition: transform 0.2s ease, border-color 0.2s ease;
+            }
+            .quick-hub-link:hover {
+                transform: translateY(-3px);
+                border-color: rgba(224, 173, 71, 0.5);
+            }
+            .quick-hub-ico {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                background: rgba(224, 173, 71, 0.14);
+                border: 1px solid rgba(224, 173, 71, 0.35);
+                color: #e0ad47;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                flex-shrink: 0;
+            }
+            @media (max-width: 960px) {
+                .showcase-shell { grid-template-columns: 1fr; }
+                .cinematic-telemetry-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .quick-hub-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            }
+            @media (max-width: 600px) {
+                .cinematic-hero-scrim { padding: 1.5rem 1.2rem; }
+                .quick-hub-strip { grid-template-columns: 1fr; }
+            }
+        </style>
+
+        <!-- 1. HERO CINEMÁTICO FULL-BLEED -->
+        <section class="cinematic-hero">
+            <img src="recursos/imagenes/hero_banner.jpg" alt="Nuestra Tierra Job Simulator" class="cinematic-hero-bg" decoding="async" fetchpriority="high">
+            <div class="cinematic-hero-scrim">
+                <div class="cinematic-top-row">
+                    <span class="hero-badge-tag" style="margin:0;">Panter Studio · Proyecto Insignia 2026</span>
+                    <div id="studioLiveBar" class="cinematic-live-chip">
+                        <span id="liveServerDot" class="studio-live-dot"></span>
+                        <span id="liveServerStatusText">Conectando con servidor...</span>
+                    </div>
+                </div>
+
+                <div class="cinematic-body">
+                    <h1 class="cinematic-title">Nuestra Tierra <span>Job Simulator</span></h1>
+                    <p class="cinematic-sub">
+                        Simulación de transporte, carga pesada y oficios reales inspirada en Latinoamérica. Conduce en multijugador en tiempo real desde tu dispositivo móvil.
+                    </p>
+                    <div class="cinematic-cta">
+                        <a href="pages/nuestra-tierra.html" class="btn-hero-primary"><i class="fa-solid fa-gamepad"></i> Explorar el Juego</a>
+                        <a href="pages/betatester.html" class="btn-hero-secondary"><i class="fa-solid fa-flask"></i> Pase Beta Tester (<strong id="indexBetaCountNum" style="color:#e0ad47;">29</strong>)</a>
+                        <a href="pages/actualizaciones.html" class="btn-hero-secondary"><i class="fa-solid fa-satellite-dish"></i> Novedades</a>
+                    </div>
+                </div>
+
+                <div class="cinematic-telemetry-bar">
+                    <div class="ct-item">
+                        <div class="ct-val" id="liveOnlineCount">—</div>
+                        <div class="ct-lbl">Jugadores dentro ahora</div>
+                    </div>
+                    <div class="ct-item">
+                        <div class="ct-val" id="liveRoomsCount">—</div>
+                        <div class="ct-lbl">Salas multijugador</div>
+                    </div>
+                    <div class="ct-item">
+                        <div class="ct-val" id="counterPlayers">10,000+</div>
+                        <div class="ct-lbl">Comunidad en espera</div>
+                    </div>
+                    <div class="ct-item">
+                        <div class="ct-val">4.9 ★</div>
+                        <div class="ct-lbl">Valoración Beta Testers</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- TELEMETRÍA EN VIVO DEL ESTUDIO (SSR/API VPS) -->
-        <section id="studioLiveBar" class="studio-live-hud" aria-label="Estado del servidor en vivo">
-            <div class="studio-live-left">
-                <span id="liveServerDot" class="studio-live-dot"></span>
+        <!-- 2. SHOWCASE INTERACTIVO DE JUGABILIDAD -->
+        <section class="showcase-shell" aria-label="Explorador del juego">
+            <div class="showcase-tabs" id="showcaseTabs">
+                <button type="button" class="showcase-tab-btn active" data-img="recursos/imagenes/garage.jpg" data-title="Taller, Flota y Carga Realista" data-desc="Camionetas, buses y camiones pesados con físicas de peso, suspensión y personalización en el garaje.">
+                    <div class="showcase-tab-title"><i class="fa-solid fa-truck-pickup"></i> Flota & Taller</div>
+                    <div class="showcase-tab-desc">Vehículos detallados con físicas auténticas de carga.</div>
+                </button>
+                <button type="button" class="showcase-tab-btn" data-img="recursos/imagenes/mapa1.jpg" data-title="Rutas y Mapas Latinoamericanos" data-desc="Recorre carreteras de montaña, pueblos y autopistas diseñadas para transportar mercancía y pasajeros.">
+                    <div class="showcase-tab-title"><i class="fa-solid fa-map-location-dot"></i> Mapa Latinoamérica</div>
+                    <div class="showcase-tab-desc">Rutas dinámicas, clima y tráfico vivo.</div>
+                </button>
+                <button type="button" class="showcase-tab-btn" data-img="recursos/imagenes/1.jpg" data-title="Multijugador Conectado en Vivo" data-desc="Crea o únete a salas con tus amigos, organiza convoyes y compite en el ranking global de conductores.">
+                    <div class="showcase-tab-title"><i class="fa-solid fa-users-gear"></i> Multijugador Online</div>
+                    <div class="showcase-tab-desc">Salas en tiempo real sincronizadas con la web.</div>
+                </button>
+                <button type="button" class="showcase-tab-btn" data-img="recursos/imagenes/fondo.jpg" data-title="Nuevos Oficios & Economía" data-desc="Próximamente el nuevo trabajo de Mensajero, licencias C1/C2/C3, recompensas y progreso guardado en la nube.">
+                    <div class="showcase-tab-title"><i class="fa-solid fa-box-open"></i> Oficios & Progreso</div>
+                    <div class="showcase-tab-desc">Economía, licencias y nuevos trabajos en camino.</div>
+                </button>
+            </div>
+            <div class="showcase-stage">
+                <img id="showcaseStageImg" src="recursos/imagenes/garage.jpg" alt="Vista previa Nuestra Tierra">
+                <div class="showcase-caption">
+                    <div id="showcaseStageTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:4px;">Taller, Flota y Carga Realista</div>
+                    <div id="showcaseStageDesc" style="font-size:0.9rem;color:#cbd5e1;max-width:620px;">Camionetas, buses y camiones pesados con físicas de peso, suspensión y personalización en el garaje.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ACCESOS RÁPIDOS DEL ECOSISTEMA -->
+        <section class="quick-hub-strip">
+            <a href="pages/imagenes.html" class="quick-hub-link">
+                <div class="quick-hub-ico"><i class="fa-solid fa-camera"></i></div>
+                <div><div style="font-weight:800;font-size:0.95rem;">Galería HD</div><div style="font-size:0.78rem;color:#94a3b8;">Capturas y renders</div></div>
+            </a>
+            <a href="pages/foro.html" class="quick-hub-link">
+                <div class="quick-hub-ico"><i class="fa-solid fa-comments"></i></div>
+                <div><div style="font-weight:800;font-size:0.95rem;">Foro Oficial</div><div style="font-size:0.78rem;color:#94a3b8;">Ideas y comunidad</div></div>
+            </a>
+            <a href="pages/donaciones.html" class="quick-hub-link">
+                <div class="quick-hub-ico"><i class="fa-solid fa-gem"></i></div>
+                <div><div style="font-weight:800;font-size:0.95rem;">Membresías</div><div style="font-size:0.78rem;color:#94a3b8;">Apoya el proyecto</div></div>
+            </a>
+            <a href="pages/soporte.html" class="quick-hub-link">
+                <div class="quick-hub-ico"><i class="fa-solid fa-headset"></i></div>
+                <div><div style="font-weight:800;font-size:0.95rem;">Centro de Soporte</div><div style="font-size:0.78rem;color:#94a3b8;">Tickets en vivo</div></div>
+            </a>
+        </section>
+
+        <!-- 4. ANUNCIOS PUBLICADOS DESDE EL PANEL ADMIN -->
+        <div id="publicAnnouncements" aria-live="polite" style="margin-bottom:2rem;"></div>
+
+        <!-- 5. TOP CONDUCTORES EN VIVO (CONEXIÓN SUPABASE) -->
+        <section id="live-drivers-section" class="bento-card" style="margin-bottom: 2rem; padding: 2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
                 <div>
-                    <div style="font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#e0ad47;">Telemetría del Servidor · En Vivo</div>
-                    <div id="liveServerStatusText" style="font-size:0.86rem;color:#cbd5e1;">Conectando con Nuestra Tierra 2.0...</div>
+                    <div style="font-size:0.72rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px;">● Ranking Sincronizado con el Juego</div>
+                    <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:900; color:#fff; margin:0;">🏆 Top 5 Conductores</h2>
                 </div>
+                <a href="pages/perfil.html" class="feature-box-link">Ver Mi Progreso <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="studio-live-pills">
-                <span class="studio-live-pill"><i class="fa-solid fa-users" style="color:#10b981;"></i> Jugadores activos: <strong id="liveOnlineCount">—</strong></span>
-                <span class="studio-live-pill"><i class="fa-solid fa-road" style="color:#38bdf8;"></i> Salas abiertas: <strong id="liveRoomsCount">—</strong></span>
-                <a href="pages/actualizaciones.html" class="studio-live-pill" style="text-decoration:none;border-color:rgba(224,173,71,0.45);color:#e0ad47;"><i class="fa-solid fa-bolt"></i> Ver Novedades</a>
+            <div id="liveTopDriversGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+                <div style="color:var(--text-secondary); font-size:0.9rem;">Cargando conductores desde Supabase...</div>
             </div>
         </section>
+
+        <!-- 6. EQUIPO DE TRABAJO -->
+        <section id="equipo-seccion" class="bento-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:2rem 2.25rem;">
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 800; color: #e0ad47; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.4rem;">PANTER STUDIO TEAM</div>
+                <h2 style="font-family:'Space Grotesk',sans-serif; font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 900; color: #ffffff; margin: 0 0 0.5rem 0;">Conoce al Equipo detrás de Nuestra Tierra</h2>
+                <p style="font-size: 0.94rem; color: var(--text-secondary); max-width: 620px; margin: 0; line-height: 1.55;">
+                    Desarrolladores, modeladores 3D y moderadores construyendo el simulador móvil latinoamericano.
+                </p>
+            </div>
+            <a href="pages/personal.html" class="btn-hero-secondary" style="border-color: rgba(224,173,71,0.5); color: #e0ad47 !important;"><i class="fa-solid fa-users"></i> Ver Personal</a>
+        </section>
+
         <script>
             (function () {
+                // Telemetría en vivo
                 function refreshLiveStudio() {
                     fetch('/api/live-studio', { cache: 'no-store' })
                         .then(function (r) { return r.ok ? r.json() : null; })
@@ -936,7 +1257,7 @@
                                 dot.style.background = d.server_online ? '#10b981' : '#ef4444';
                                 dot.style.boxShadow = d.server_online ? '0 0 12px #10b981' : '0 0 12px #ef4444';
                             }
-                            if (st) st.textContent = d.server_online ? 'Servidor Online · Señalización Activa' : 'Servidor en Mantenimiento';
+                            if (st) st.textContent = d.server_online ? 'Servidor Online · En Vivo' : 'Servidor en Mantenimiento';
                             if (onl) onl.textContent = String(d.online_players ?? 0);
                             if (rms) rms.textContent = String(d.active_rooms ?? 0);
                         })
@@ -944,124 +1265,23 @@
                 }
                 refreshLiveStudio();
                 setInterval(refreshLiveStudio, 15000);
+
+                // Showcase interactivo
+                var btns = document.querySelectorAll('#showcaseTabs .showcase-tab-btn');
+                var stageImg = document.getElementById('showcaseStageImg');
+                var stageTitle = document.getElementById('showcaseStageTitle');
+                var stageDesc = document.getElementById('showcaseStageDesc');
+                btns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        btns.forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        if (stageImg) stageImg.src = btn.getAttribute('data-img') || '';
+                        if (stageTitle) stageTitle.textContent = btn.getAttribute('data-title') || '';
+                        if (stageDesc) stageDesc.textContent = btn.getAttribute('data-desc') || '';
+                    });
+                });
             })();
         </script>
-
-        <!-- SECTION 2: METRICS COUNTER STRIP -->
-        <section class="stats-counter-strip">
-            <div class="stat-card">
-                <div class="stat-card-number" id="counterPlayers">10,000+</div>
-                <div class="stat-card-label">Esperando el Lanzamiento Oficial</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-card-number">100%</div>
-                <div class="stat-card-label">Físicas de Carga Realista</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-card-number">4.9<i class="fa-solid fa-star" aria-hidden="true"></i></div>
-                <div class="stat-card-label">Valoración de Beta Testers</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-card-number">2026</div>
-                <div class="stat-card-label">Lanzamiento Mobile Oficial</div>
-            </div>
-        </section>
-
-        <!-- SECTION 3 + 4: BENTO SHOWCASE MODERNO -->
-        <section class="bento-showcase-grid">
-            <div class="bento-card bento-span-7" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(145deg, rgba(14,24,38,0.92), rgba(9,13,20,0.96));border-color:rgba(56,189,248,0.22);">
-                <div>
-                    <span class="novedades-live-tag"><span class="novedades-live-tag-dot"></span> Canal Oficial · Transmisión en Vivo</span>
-                    <h2 class="novedades-live-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.55rem;margin-top:10px;">Novedades y Actualizaciones del Servidor</h2>
-                    <p class="novedades-live-desc" style="margin-bottom:0;">Recibe parches de desarrollo, avances semanales del mapa de Colombia y anuncios directamente conectados con Discord.</p>
-                </div>
-                <div>
-                    <a href="pages/actualizaciones.html" class="btn-novedades-action"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Ver Novedades en Vivo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-            </div>
-
-            <div class="bento-card bento-span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(145deg, rgba(32,22,12,0.88), rgba(12,13,18,0.95));border-color:rgba(224,173,71,0.28);">
-                <div>
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                        <span class="beta-banner-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> Convocatoria Abierta</span>
-                        <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 10px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
-                            <span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
-                            <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers</span>
-                        </span>
-                    </div>
-                    <h2 class="beta-banner-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;">Conviértete en Beta Tester Oficial</h2>
-                    <p class="beta-banner-desc" style="margin-bottom:0;">Accede a versiones privadas de prueba y prueba nuevos vehículos antes que nadie.</p>
-                </div>
-                <div>
-                    <a href="pages/betatester.html" class="btn-beta-action" style="width:100%;justify-content:center;box-sizing:border-box;"><i class="fa-solid fa-fire" aria-hidden="true"></i> Solicitar Pase Tester <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-            </div>
-
-            <!-- ANUNCIOS PUBLICADOS DESDE EL PANEL ADMIN -->
-            <div id="publicAnnouncements" aria-live="polite" style="grid-column:span 12;"></div>
-
-            <div class="bento-card bento-span-3">
-                <div class="feature-box-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">Galería & Multimedia</h3>
-                <p class="feature-box-desc">Explora capturas en alta definición, renders de vehículos y avances visuales.</p>
-                <a href="pages/imagenes.html" class="feature-box-link">Ver Galería <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="bento-card bento-span-3">
-                <div class="feature-box-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">Foro de la Comunidad</h3>
-                <p class="feature-box-desc">Crea temas, comparte capturas, propón ideas y conversa con otros jugadores.</p>
-                <a href="pages/foro.html" class="feature-box-link">Explorar Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="bento-card bento-span-3">
-                <div class="feature-box-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">Membresías & Donaciones</h3>
-                <p class="feature-box-desc">Apoya el desarrollo indie y obtén rangos y beneficios exclusivos.</p>
-                <a href="pages/donaciones.html" class="feature-box-link">Apoyar Proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="bento-card bento-span-3">
-                <div class="feature-box-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">Soporte & Comunidad</h3>
-                <p class="feature-box-desc">¿Tienes dudas o sugerencias? Abre un ticket técnico o entra al Discord oficial.</p>
-                <a href="pages/soporte.html" class="feature-box-link">Abrir Soporte <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-        </section>
-
-        <!-- SECTION 5: TOP CONDUCTORES EN VIVO (CONEXIÓN SUPABASE) -->
-        <section id="live-drivers-section" class="bento-card" style="margin-bottom: 2.5rem; padding: 2rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
-                <div>
-                    <div style="font-size:0.72rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px;">● Conectado en Vivo con Nuestra Tierra</div>
-                    <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:900; color:#fff; margin:0;">🏆 Top 5 Conductores del Juego</h2>
-                </div>
-                <a href="pages/perfil.html" class="feature-box-link">Ver Mi Progreso <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div id="liveTopDriversGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
-                <div style="color:var(--text-secondary); font-size:0.9rem;">Cargando conductores desde Supabase...</div>
-            </div>
-        </section>
-
-        <!-- SECTION 6: EQUIPO DE TRABAJO -->
-        <section id="equipo-seccion" class="bento-card" style="text-align: center; padding: 2.75rem 1.75rem;">
-            <div style="font-size: 0.72rem; font-weight: 800; color: #e0ad47; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.6rem;">NUESTRO EQUIPO</div>
-            <h2 style="font-family:'Space Grotesk',sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: #ffffff; margin: 0 0 1rem 0;">Conoce al Equipo de Panter Studio</h2>
-            <p style="font-size: 0.98rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
-                Desarrolladores, modeladores 3D y moderadores dedicados a crear la mejor experiencia de simulación.
-            </p>
-            <a href="pages/personal.html" class="btn-hero-secondary" style="border-color: rgba(224,173,71,0.45); color: #e0ad47 !important;"><i class="fa-solid fa-users" aria-hidden="true"></i> Conocer al Personal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </section>
-        <script>
-            document.querySelectorAll('.bento-card').forEach(function (card) {
-                card.addEventListener('pointermove', function (e) {
-                    var rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-                });
-            });
-        </script>
-
     </main>
 
     <!-- HIDDEN JS DATA BRIDGES TO PREVENT SCRIPT ERRORS -->
