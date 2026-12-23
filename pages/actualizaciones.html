@@ -402,50 +402,28 @@
         <!-- Anuncios publicados desde el Panel Admin -->
         <div id="publicAnnouncements" aria-live="polite"></div>
 
-        <div style="max-width:900px; margin:0 auto 1rem;">
-            <!-- Contenedor dinámico de actualizaciones y noticias generales -->
+        <div style="max-width:980px; margin:0 auto 2.5rem;">
+            <!-- Barra de filtros y buscador del sistema unificado -->
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+                <div id="updatesFilterBar" style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="upd-btn upd-btn-primary" data-cat="todas" style="padding:8px 16px;font-size:0.8rem;">Todas</button>
+                    <button type="button" class="upd-btn upd-btn-ghost" data-cat="Actualización" style="padding:8px 16px;font-size:0.8rem;">Actualizaciones</button>
+                    <button type="button" class="upd-btn upd-btn-ghost" data-cat="Editor 3D" style="padding:8px 16px;font-size:0.8rem;">Editor 3D</button>
+                    <button type="button" class="upd-btn upd-btn-ghost" data-cat="Vehículos" style="padding:8px 16px;font-size:0.8rem;">Vehículos</button>
+                    <button type="button" class="upd-btn upd-btn-ghost" data-cat="Correcciones" style="padding:8px 16px;font-size:0.8rem;">Correcciones</button>
+                </div>
+                <input id="updatesSearchInput" type="search" placeholder="Buscar parche o novedad..." style="min-width:230px;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,210,255,0.28);background:rgba(6,11,20,0.85);color:#fff;font-size:0.85rem;outline:none;">
+            </div>
+
+            <!-- Contenedor dinámico de actualizaciones unificadas -->
             <div id="actualizacionesList"></div>
         </div>
 
-        <div style="max-width:900px; margin:0 auto 0.5rem;">
-
-            <!-- â•â• WIDGET DISCORD â•â• -->
-            <div class="upd-section-label">
-                <span><i class="fa-brands fa-discord" aria-hidden="true"></i></span> Canal de Discord en vivo
-            </div>
-
-            <div class="discord-frame">
-                <div class="discord-top-bar">
-                    <div class="discord-top-bar-left">
-                        <div class="discord-mac-dots">
-                            <span class="mac-dot red"></span>
-                            <span class="mac-dot yellow"></span>
-                            <span class="mac-dot green"></span>
-                        </div>
-                        <div class="discord-icon"><i class="fa-brands fa-discord" aria-hidden="true"></i></div>
-                        <div class="discord-channel-name">
-                            <span>#</span>actualizaciones <span style="font-size:0.75rem; color:var(--text-muted); font-weight:500; margin-left:6px;">· Panter Studio Official</span>
-                        </div>
-                    </div>
-                    <span class="discord-top-badge"><span style="width:8px; height:8px; border-radius:50%; background:#2dc770; animation: blink-dot 1.6s ease-in-out infinite;"></span> Transmisión en Vivo</span>
-                </div>
-                <div class="discord-widget-area">
-                    <iframe
-                        src="https://e.widgetbot.io/channels/1391998991108935772/1475957590902181919"
-                        title="Discord WidgetBot Panter Studio"
-                        width="100%"
-                        height="100%"
-                        style="border:none; width:100%; height:100%; min-height:450px;"
-                        allow="clipboard-write; encrypted-media; picture-in-picture"
-                    ></iframe>
-                </div>
-            </div>
-
-            <!-- â•â• CTA â•â• -->
+        <div style="max-width:980px; margin:0 auto 0.5rem;">
             <div class="upd-cta-row">
                 <a href="https://discord.gg/MukZeJmgky" target="_blank" rel="noopener" class="upd-btn upd-btn-primary">
                     <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                    Unirse al Discord
+                    Comunidad en Discord
                 </a>
                 <a href="videos.html" class="upd-btn upd-btn-ghost">
                     <i class="fa-solid fa-film" aria-hidden="true"></i> Ver Videos
@@ -459,9 +437,8 @@
     </div>
 
     <footer>
-        <p>&copy; 2025 Panter Studio Game Dev.</p>
+        <p>&copy; 2026 Panter Studio Game Dev.</p>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@widgetbot/html-embed"></script>
     <script src="../assets/js/core/staff-sync.js"></script>
     <script src="../assets/js/core/script.js"></script>
     <script src="../assets/js/core/announcements-public.js"></script>
