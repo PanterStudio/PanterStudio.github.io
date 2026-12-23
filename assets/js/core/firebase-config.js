@@ -1266,5 +1266,179 @@
         setTimeout(fireReady, 0);
     }
 
+    // =========================================================================
+    // SISTEMA DE NOTIFICACIONES GLOBALES (Automotive Glassmorphism)
+    // =========================================================================
+    (function initGlobalNotifications() {
+        var DISMISSED_KEY = 'nt_dismissed_notifications_v1';
+
+        function getDismissed() {
+            try {
+                return JSON.parse(localStorage.getItem(DISMISSED_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function markDismissed(id) {
+            try {
+                var list = getDismissed();
+                if (list.indexOf(id) === -1) list.push(id);
+                if (list.length > 50) list = list.slice(-50);
+                localStorage.setItem(DISMISSED_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function playChime() {
+            try {
+                var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                var ctx = new AudioCtx();
+                var notes = [523.25, 659.25, 783.99];
+                notes.forEach(function (freq, idx) {
+                    var osc = ctx.createOscillator();
+                    var gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.11 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.38);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.11);
+                    osc.stop(ctx.currentTime + idx * 0.11 + 0.42);
+                });
+            } catch (e) {}
+        }
+
+        function escHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function showNotificationModal(notif) {
+            if (document.getElementById('nt-global-notif-overlay')) return;
+
+            var overlay = document.createElement('div');
+            overlay.id = 'nt-global-notif-overlay';
+            overlay.style.cssText = [
+                'position:fixed', 'inset:0', 'z-index:999999',
+                'display:flex', 'align-items:center', 'justify-content:center', 'padding:20px',
+                'background:rgba(8,10,12,0.82)', 'backdrop-filter:blur(12px)',
+                '-webkit-backdrop-filter:blur(12px)', 'opacity:0',
+                'transition:opacity 0.28s ease'
+            ].join(';');
+
+            var card = document.createElement('div');
+            card.style.cssText = [
+                'width:100%', 'max-width:680px', 'max-height:90vh', 'overflow-y:auto',
+                'background:rgba(15,18,21,0.95)',
+                'border:1px solid rgba(199,207,217,0.24)',
+                'border-radius:16px',
+                'box-shadow:0 24px 64px rgba(0,0,0,0.75), 0 0 36px rgba(224,173,71,0.14)',
+                'color:#e8edf2', 'font-family:inherit',
+                'transform:scale(0.92)', 'transition:transform 0.3s cubic-bezier(0.22,1,0.36,1)'
+            ].join(';');
+
+            var badgeText = escHtml(notif.badge || 'COMUNICADO OFICIAL');
+            var titleText = escHtml(notif.title || 'Anuncio de Panter Studio');
+            var msgText = escHtml(notif.message || '').replace(/\n/g, '<br>');
+            var imgHtml = '';
+            if (notif.image_url && /^https?:\/\//i.test(notif.image_url)) {
+                imgHtml = '<div style="width:100%;max-height:320px;overflow:hidden;border-bottom:1px solid rgba(199,207,217,0.18);background:#090b0d;">' +
+                    '<img src="' + escHtml(notif.image_url) + '" alt="Evento" style="width:100%;max-height:320px;object-fit:cover;display:block;">' +
+                    '</div>';
+            }
+
+            card.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid rgba(199,207,217,0.16);background:rgba(23,26,31,0.85);border-radius:16px 16px 0 0;">' +
+                    '<span style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(224,173,71,0.16);border:1px solid rgba(224,173,71,0.55);color:#e0ad47;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">' +
+                        '<span style="width:8px;height:8px;border-radius:50%;background:#e0ad47;display:inline-block;"></span>' +
+                        badgeText +
+                    '</span>' +
+                    '<button id="nt-notif-x" aria-label="Cerrar notificación" style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(199,71,66,0.5);background:rgba(199,71,66,0.16);color:#ff8a85;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
+                '</div>' +
+                imgHtml +
+                '<div style="padding:26px 26px 24px;">' +
+                    '<h2 style="margin:0 0 12px;font-size:26px;line-height:1.25;font-weight:800;color:#ffffff;letter-spacing:0.01em;">' + titleText + '</h2>' +
+                    '<p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#c7cfd9;">' + msgText + '</p>' +
+                    '<div style="display:flex;justify-content:flex-end;gap:12px;">' +
+                        '<button id="nt-notif-close" style="padding:12px 26px;border-radius:10px;border:1px solid rgba(224,173,71,0.85);background:rgba(224,173,71,0.92);color:#0f1215;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:0.03em;">Entendido / Cerrar</button>' +
+                    '</div>' +
+                '</div>';
+
+            overlay.appendChild(card);
+            document.body.appendChild(overlay);
+
+            requestAnimationFrame(function () {
+                overlay.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+            });
+
+            if (notif.play_sound) {
+                playChime();
+                var soundOnClick = function () {
+                    playChime();
+                    document.removeEventListener('pointerdown', soundOnClick);
+                };
+                document.addEventListener('pointerdown', soundOnClick, { once: true });
+            }
+
+            function closeModal() {
+                markDismissed(notif.id);
+                overlay.style.opacity = '0';
+                card.style.transform = 'scale(0.92)';
+                setTimeout(function () {
+                    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+                }, 260);
+            }
+
+            document.getElementById('nt-notif-x').addEventListener('click', closeModal);
+            document.getElementById('nt-notif-close').addEventListener('click', closeModal);
+            overlay.addEventListener('click', function (ev) {
+                if (ev.target === overlay) closeModal();
+            });
+        }
+
+        function checkNotifications() {
+            if (!document.body) return;
+            var url = SUPABASE_URL + '/rest/v1/web_colecciones?coleccion=eq.notificaciones_globales&select=doc_id,datos,actualizado_en&order=actualizado_en.desc';
+            fetch(url, {
+                headers: {
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': 'Bearer ' + SUPABASE_KEY
+                }
+            }).then(function (r) {
+                return r.ok ? r.json() : [];
+            }).then(function (rows) {
+                if (!Array.isArray(rows) || !rows.length) return;
+                var dismissed = getDismissed();
+                for (var i = 0; i < rows.length; i++) {
+                    var row = rows[i];
+                    var d = row.datos || {};
+                    var id = d.id || row.doc_id;
+                    if (d.active === true && d.show_on_web !== false && dismissed.indexOf(id) === -1) {
+                        showNotificationModal({
+                            id: id,
+                            title: d.title,
+                            message: d.message,
+                            image_url: d.image_url,
+                            badge: d.badge,
+                            play_sound: d.play_sound !== false
+                        });
+                        break;
+                    }
+                }
+            }).catch(function () {});
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { setTimeout(checkNotifications, 650); }, { once: true });
+        } else {
+            setTimeout(checkNotifications, 650);
+        }
+    })();
+
     console.log('[Supabase] Capa de datos lista (REST, sin dependencias):', SUPABASE_URL);
 })();
