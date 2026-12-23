@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   
-  <!-- Viewport Optimizado para MÃ³viles -->
+  <!-- Viewport Optimizado para Móviles -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   
   <!-- SEO -->
@@ -222,7 +222,7 @@
     font-family: inherit;
     outline: none;
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    min-height: 44px; /* Touch target mÃ­nimo */
+    min-height: 44px; /* Touch target mínimo */
   }
   
   .p-inp:focus {
@@ -1038,7 +1038,7 @@
     color: var(--text-muted);
     font-weight: 800;
     transition: all var(--transition-fast);
-    min-width: 32px; /* Evita colapso en mÃ³vil */
+    min-width: 32px; /* Evita colapso en móvil */
   }
   
   .streak-day.completed {
@@ -1398,7 +1398,7 @@
     transition: all var(--transition-fast);
     font-family: inherit;
     white-space: nowrap;
-    min-height: 44px; /* Touch target mÃ­nimo */
+    min-height: 44px; /* Touch target mínimo */
     min-width: 44px;
   }
   
@@ -1777,7 +1777,7 @@
     }
   }
   
-  /* Desktop: mÃ¡x width */
+  /* Desktop: máx width */
   @media (min-width: 1024px) {
     .pg {
       grid-template-columns: 240px 1fr 240px;
@@ -1786,7 +1786,7 @@
     .auth-card { max-width: 420px; }
   }
   
-  /* Mobile: ajustes especÃ­ficos */
+  /* Mobile: ajustes específicos */
   @media (max-width: 480px) {
     :root { font-size: 13px; }
     
@@ -1861,7 +1861,7 @@
     .pm-b { padding: var(--space-md); }
     .pm-f { padding: var(--space-md); }
     
-    /* Botones flotantes para acciones principales en mÃ³vil */
+    /* Botones flotantes para acciones principales en móvil */
     .mobile-fab {
       position: fixed;
       bottom: var(--space-lg);
@@ -1968,8 +1968,8 @@
   <!-- Background Particles -->
   <div id="tsparticles" aria-hidden="true"></div>
   
-  <!-- NavegaciÃ³n -->
-  <nav role="navigation" aria-label="MenÃº principal">
+  <!-- Navegación -->
+  <nav role="navigation" aria-label="Menú principal">
     <div class="nav-left">
       <a href="../index.html" class="nav-logo">
         <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio">
@@ -1983,16 +1983,16 @@
         <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Novedades</button>
         <div class="nav-dropdown-menu">
           <a href="actualizaciones.html">Actualizaciones</a>
-          <a href="imagenes.html">GalerÃ­a</a>
+          <a href="imagenes.html">Galería</a>
           <a href="videos.html">Videos</a>
         </div>
       </div>
-      <a href="donaciones.html">ApÃ³yanos</a>
+      <a href="donaciones.html">Apóyanos</a>
       <a href="personal.html">Personal</a>
       <a href="soporte.html">Soporte</a>
     </div>
     <div class="nav-right"></div>
-    <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
+    <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
         <span></span><span></span><span></span>
     </button>
     <!-- Mobile menu -->
@@ -2003,24 +2003,24 @@
         <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
         <div class="nav-mobile-sub">
             <a href="actualizaciones.html">Actualizaciones</a>
-            <a href="imagenes.html">GalerÃ­a</a>
+            <a href="imagenes.html">Galería</a>
             <a href="videos.html">Videos</a>
         </div>
         <hr>
-        <a href="donaciones.html">ApÃ³yanos</a>
+        <a href="donaciones.html">Apóyanos</a>
         <a href="personal.html">Personal</a>
         <a href="perfil.html" class="active">Mi Perfil</a>
         <a href="soporte.html">Soporte</a>
     </nav>
   </nav>
 
-  <!-- AUTH GATE (Login con Discord & Correo - DiseÃ±o SoporteSaaS) -->
+  <!-- AUTH GATE (Login con Discord & Correo - Diseño SoporteSaaS) -->
   <main id="profileAuthSection" class="auth-gate" role="main">
     <div class="auth-card" role="dialog" aria-labelledby="authTitle" style="max-width:440px; border-radius:24px; background:rgba(13, 18, 31, 0.95); border:1px solid rgba(0, 210, 255, 0.2); box-shadow:0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.15); padding:2rem;">
       <div style="text-align:center; margin-bottom:1.25rem;">
           <img decoding="async" src="../recursos/PSGD.png" alt="Panter Studio" class="auth-logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;">
           <h1 id="authTitle" style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">SOPORTE PS GAME DEV</h1>
-          <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y GestiÃ³n de Servicios</p>
+          <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y Gestión de Servicios</p>
       </div>
 
       <div id="authMessage" class="auth-msg" role="status" aria-live="polite" style="margin-bottom:1rem; text-align:center;"></div>
@@ -2055,7 +2055,7 @@
 
           <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
               <input type="checkbox" id="perfilRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
-              Mantener la sesiÃ³n iniciada en este dispositivo
+              Mantener la sesión iniciada en este dispositivo
           </label>
 
           <button type="submit" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(0,102,255,0.3);">
@@ -2087,7 +2087,7 @@
   <section id="profileDashboard" class="ps" role="region" aria-label="Panel de usuario">
     
     <!-- HERO: Perfil Principal con Banner -->
-    <div class="ph" role="group" aria-label="InformaciÃ³n del perfil">
+    <div class="ph" role="group" aria-label="Información del perfil">
       <div class="ph-main-row">
         <div class="ph-avatar-wrap">
           <div class="ph-avatar" id="profileAvatarLetter" aria-hidden="true"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
@@ -2108,7 +2108,7 @@
             <span class="ph-divider">â€¢</span>
             <span id="profilePresence" style="display:none;align-items:center;gap:5px;font-size:0.76rem;font-weight:800;color:#4ade80;" title="Estado en tiempo real (UTC+0)">
               <i class="fa-solid fa-circle" aria-hidden="true" style="font-size:0.55rem;"></i>
-              <span id="profilePresenceText">En lÃ­nea</span>
+              <span id="profilePresenceText">En línea</span>
             </span>
           </div>
           <div class="ph-level-bar-wrap">
@@ -2129,9 +2129,9 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             <span>Editar Perfil</span>
           </button>
-          <button class="btn-logout-premium" id="logoutBtn" title="Cerrar SesiÃ³n">
+          <button class="btn-logout-premium" id="logoutBtn" title="Cerrar Sesión">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>Cerrar SesiÃ³n</span>
+            <span>Cerrar Sesión</span>
           </button>
         </div>
       </div>
@@ -2140,7 +2140,7 @@
     <div class="profile-nav-container">
       <div class="profile-nav-tabs" role="tablist">
         <button class="profile-tab-btn active" data-target="tab-info" role="tab" aria-selected="true">
-          <span><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> InformaciÃ³n de Cuenta</span>
+          <span><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Información de Cuenta</span>
         </button>
         <button class="profile-tab-btn" data-target="tab-tickets" role="tab" aria-selected="false">
           <span><i class="fa-solid fa-ticket" aria-hidden="true"></i> Mis Tickets</span>
@@ -2186,7 +2186,7 @@
                 <td id="profileVerificationStatusSide">â€”</td>
               </tr>
               <tr>
-                <td>MÃ©todo de Acceso</td>
+                <td>Método de Acceso</td>
                 <td id="profileProviderSide" style="color:#4ade80;">Discord OAuth 2.0</td>
               </tr>
               <tr>
@@ -2202,7 +2202,7 @@
                 <td id="profileJoinDate">â€”</td>
               </tr>
               <tr>
-                <td>PaÃ­s</td>
+                <td>País</td>
                 <td id="profileCountry">â€”</td>
               </tr>
               <tr>
@@ -2212,9 +2212,9 @@
             </table>
 
             <div style="margin-top: 16px;">
-              <span style="font-size: 0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:6px;">BiografÃ­a:</span>
+              <span style="font-size: 0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:6px;">Biografía:</span>
               <p id="profileBio" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; margin: 0; min-height: 48px;">
-                Sin descripciÃ³n aÃºn.
+                Sin descripción aún.
               </p>
             </div>
 
@@ -2225,11 +2225,11 @@
 
             <button type="button" class="pb prim pb-full btn-edit-profile-trigger" id="editProfileBtnCard" style="margin-top: 18px; display:flex; align-items:center; justify-content:center; gap:8px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              <span>Editar InformaciÃ³n de Cuenta</span>
+              <span>Editar Información de Cuenta</span>
             </button>
           </article>
 
-          <!-- Tarjeta: MembresÃ­a & Apoyo -->
+          <!-- Tarjeta: Membresía & Apoyo -->
           <article class="pc" aria-labelledby="sponsorTitle">
             <div class="pc-h">
               <h3 id="sponsorTitle"><i class="fa-solid fa-crown" aria-hidden="true"></i> Rango Patrocinador</h3>
@@ -2238,7 +2238,7 @@
               <div class="sp-ico" id="sponsorBadge" aria-hidden="true" style="font-size:2rem;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
               <div>
                 <p class="sp-name" id="sponsorLevelName" style="font-weight:800;color:var(--text-primary);margin:0;">Visitante</p>
-                <p class="sp-desc" id="sponsorLevelDesc" style="font-size:0.75rem;color:var(--text-muted);margin:0;">Haz una donaciÃ³n para subir de nivel.</p>
+                <p class="sp-desc" id="sponsorLevelDesc" style="font-size:0.75rem;color:var(--text-muted);margin:0;">Haz una donación para subir de nivel.</p>
               </div>
             </div>
             <div class="sp-sum" id="profileSponsorSummary" style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:12px;">Sin aportes registrados.</div>
@@ -2311,7 +2311,7 @@
                 <td id="gameVehicles">â€”</td>
               </tr>
               <tr>
-                <td>Ãšltima SincronizaciÃ³n</td>
+                <td>Ãšltima Sincronización</td>
                 <td id="gameLastSync">â€”</td>
               </tr>
             </table>
@@ -2347,11 +2347,11 @@
               <span style="color:#00b0ff; font-weight:700;">INVITACIONES</span>
             </div>
             <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:var(--space-sm);line-height:1.4;">
-              Comparte tu cÃ³digo con amigos. Tu cÃ³digo es aleatorio y personal: cada amigo que se registre con Ã©l suma invitaciones y monedas para ambos.
+              Comparte tu código con amigos. Tu código es aleatorio y personal: cada amigo que se registre con él suma invitaciones y monedas para ambos.
             </p>
             <div class="ref-box">
-              <code id="referralCode" aria-label="Tu cÃ³digo de referido">â€”â€”</code>
-              <button class="pb sm" id="copyReferralBtn" aria-label="Copiar enlace de invitaciÃ³n">Copiar enlace</button>
+              <code id="referralCode" aria-label="Tu código de referido">â€”â€”</code>
+              <button class="pb sm" id="copyReferralBtn" aria-label="Copiar enlace de invitación">Copiar enlace</button>
             </div>
             <div class="ref-stats">
               <span class="ref-stat" style="font-size:0.95rem;">Invitaciones Acumuladas: <strong id="referralCount" style="color:#38bdf8;font-size:1.15rem;">0</strong></span>
@@ -2368,16 +2368,16 @@
               </div>
             </div>
             <div class="ref-kind-note" id="referralKindNote" hidden>
-              <i class="fa-solid fa-star" aria-hidden="true"></i> CÃ³digo de Creador de Contenido: tus invitaciones otorgan una recompensa mayor.
+              <i class="fa-solid fa-star" aria-hidden="true"></i> Código de Creador de Contenido: tus invitaciones otorgan una recompensa mayor.
             </div>
 
             <!-- Caja manual de referido -->
             <div id="manualReferralBox" style="margin-top: var(--space-md); border-top: 1px solid rgba(255,255,255,0.08); padding-top: var(--space-md); display: none;">
               <p style="font-size: .8rem; color: var(--text-muted); margin-bottom: var(--space-xs)">
-                Â¿Fuiste invitado por un amigo? Registra su cÃ³digo aquÃ­:
+                ¿Fuiste invitado por un amigo? Registra su código aquí:
               </p>
               <div style="display: flex; gap: var(--space-xs);">
-                <input type="text" id="manualReferralInput" class="p-inp" maxlength="16" placeholder="CÃ³digo (ej. PANTER)" style="text-transform: uppercase; font-size: 0.85rem;" autocomplete="off">
+                <input type="text" id="manualReferralInput" class="p-inp" maxlength="16" placeholder="Código (ej. PANTER)" style="text-transform: uppercase; font-size: 0.85rem;" autocomplete="off">
                 <button class="pb prim sm" id="manualReferralBtn">Registrar</button>
               </div>
               <div id="manualReferralMessage" style="font-size: 0.75rem; margin-top: 4px;" role="status" aria-live="polite"></div>
@@ -2406,7 +2406,7 @@
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #94a3b8; background: rgba(15, 23, 42, 0.4); border-radius: 16px; border: 1px dashed rgba(255,255,255,0.1);">
           <div style="font-size: 2.5rem; margin-bottom: 10px;"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
           <p style="font-weight: 700; font-size: 1.1rem; color: #f1f5f9; margin-bottom: 6px;">No tienes tickets de soporte creados</p>
-          <p style="font-size: 0.85rem; margin-bottom: 16px;">Â¿Necesitas ayuda con algÃºn juego o problema tÃ©cnico? Presiona "Crear Nuevo Ticket".</p>
+          <p style="font-size: 0.85rem; margin-bottom: 16px;">¿Necesitas ayuda con algún juego o problema técnico? Presiona "Crear Nuevo Ticket".</p>
         </div>
       </div>
     </div>
@@ -2449,7 +2449,7 @@
               <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span id="editEmailReadonly">â€”</span>
             </div>
             <p style="font-size: 0.72rem; color: #94a3b8; margin: 4px 0 0 0; line-height: 1.3;">
-              <i class="fa-solid fa-lock" aria-hidden="true"></i> El correo es fijo: se usa para sincronizar rangos y Beta Testers. El nombre y el avatar de abajo son sÃ³lo de visualizaciÃ³n.
+              <i class="fa-solid fa-lock" aria-hidden="true"></i> El correo es fijo: se usa para sincronizar rangos y Beta Testers. El nombre y el avatar de abajo son sólo de visualización.
             </p>
           </div>
         </div>
@@ -2466,10 +2466,10 @@
           </div>
         </div>
         
-        <!-- PaÃ­s y Proyecto -->
+        <!-- País y Proyecto -->
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="pm-grp">
-            <label for="editCountry" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">PaÃ­s</label>
+            <label for="editCountry" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">País</label>
             <input type="text" id="editCountry" class="p-inp" placeholder="Colombia..." style="width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit;">
           </div>
           <div class="pm-grp">
@@ -2480,8 +2480,8 @@
         
         <!-- Bio -->
         <div class="pm-grp">
-          <label for="editBio" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">Sobre mÃ­ (BiografÃ­a)</label>
-          <textarea id="editBio" class="p-inp" rows="3" placeholder="CuÃ©ntanos algo sobre ti..." style="width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit; resize: vertical;"></textarea>
+          <label for="editBio" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">Sobre mí (Biografía)</label>
+          <textarea id="editBio" class="p-inp" rows="3" placeholder="Cuéntanos algo sobre ti..." style="width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit; resize: vertical;"></textarea>
         </div>
       </div>
       
@@ -2503,22 +2503,22 @@
     
     <form id="createTicketForm" style="padding: 24px;">
       <div style="margin-bottom: 16px;">
-        <label for="ticketCategorySelect" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">CategorÃ­a del Ticket</label>
+        <label for="ticketCategorySelect" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">Categoría del Ticket</label>
         <select id="ticketCategorySelect" style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit; font-size: 0.9rem;">
           <option value="1">SOPORTE TÃ‰CNICO / Problemas con mi cuenta</option>
-          <option value="2">Problemas con vehÃ­culos / No logro localizar mi vehÃ­culo</option>
+          <option value="2">Problemas con vehículos / No logro localizar mi vehículo</option>
           <option value="3">Reporte de bug</option>
           <option value="4">Otros Problemas / Solicitar ayuda</option>
         </select>
       </div>
 
       <div style="margin-bottom: 16px;">
-        <label for="ticketTitleInput" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">TÃ­tulo del Ticket</label>
+        <label for="ticketTitleInput" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">Título del Ticket</label>
         <input type="text" id="ticketTitleInput" placeholder="Ej: No puedo ingresar al servidor..." required style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit; font-size: 0.9rem;">
       </div>
 
       <div style="margin-bottom: 20px;">
-        <label for="ticketDescInput" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">DescripciÃ³n del Problema</label>
+        <label for="ticketDescInput" style="display: block; font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">Descripción del Problema</label>
         <textarea id="ticketDescInput" rows="4" placeholder="Explica detalladamente lo que sucede..." required style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; font-family: inherit; font-size: 0.9rem; resize: vertical;"></textarea>
       </div>
 
@@ -2542,7 +2542,7 @@
     localStorage.setItem('theme', 'dark');
     localStorage.setItem('darkMode', 'true');
     
-    // Tabs de autenticaciÃ³n
+    // Tabs de autenticación
     const authTabs = document.querySelectorAll('.auth-tab');
     const authForms = document.querySelectorAll('.auth-form');
     
@@ -2568,7 +2568,7 @@
       });
     });
     
-    // NavegaciÃ³n de pestaÃ±as del Perfil
+    // Navegación de pestañas del Perfil
     const profileTabBtns = document.querySelectorAll('.profile-tab-btn');
     const profileTabContents = document.querySelectorAll('.profile-tab-content');
     profileTabBtns.forEach(btn => {
@@ -2608,10 +2608,10 @@
       });
     });
     
-    // El botÃ³n Â«Copiar enlaceÂ» lo gestiona perfil.js (copia el enlace
-    // completo con ?ref=CODIGO, no sÃ³lo el cÃ³digo).
+    // El botón «Copiar enlace» lo gestiona perfil.js (copia el enlace
+    // completo con ?ref=CODIGO, no sólo el código).
     
-    // Touch feedback para botones en mÃ³vil
+    // Touch feedback para botones en móvil
     if ('ontouchstart' in window) {
       document.querySelectorAll('.pb, .auth-tab, .streak-day').forEach(el => {
         el.addEventListener('touchstart', function() {

@@ -474,8 +474,8 @@
     }
 
     /* Mensaje de staff visto por el USUARIO: neutro, sin nombre ni rango.
-       El Ãºnico identificador visual es el COLOR del rango que atiende,
-       aplicado en lÃ­nea al icono, al nombre y al borde de la burbuja. */
+       El único identificador visual es el COLOR del rango que atiende,
+       aplicado en línea al icono, al nombre y al borde de la burbuja. */
     .comentario-item.staff-anonimo .comentario-avatar {
         background: rgba(255,255,255,0.03);
         border-color: rgba(255,255,255,0.1);
@@ -516,7 +516,7 @@
     .comentario-item.sistema .comentario-avatar { background: rgba(0,176,255,.12); border-color: rgba(0,176,255,.35); color: #38bdf8; }
     .comentario-item.sistema .comentario-bubble { background: rgba(0,176,255,.05); border-color: rgba(0,176,255,.18); }
 
-    /* â”€â”€ BitÃ¡cora de sistema (estilo lÃ­nea centrada con fecha) â”€â”€ */
+    /* â”€â”€ Bitácora de sistema (estilo línea centrada con fecha) â”€â”€ */
     .comentario-item.sistema {
         justify-content: center;
         position: relative;
@@ -549,9 +549,9 @@
         text-transform: none; letter-spacing: 0; font-size: .7rem;
     }
 
-    /* Estilo uniforme: quien envÃ­a y quien recibe ven el mensaje con la misma
-       posiciÃ³n y forma (avatar a la izquierda, burbuja compacta a su lado).
-       SÃ³lo geometrÃ­a: los colores/bordes por rango siguen viniendo del JS. */
+    /* Estilo uniforme: quien envía y quien recibe ven el mensaje con la misma
+       posición y forma (avatar a la izquierda, burbuja compacta a su lado).
+       Sólo geometría: los colores/bordes por rango siguen viniendo del JS. */
     .comentario-item.sp-msg--other {
         justify-content: flex-start;
     }
@@ -561,7 +561,7 @@
         border-radius: 12px 12px 12px 2px;
     }
 
-    /* â”€â”€ Insignia de ticket elevado a otra Ã¡rea â”€â”€ */
+    /* â”€â”€ Insignia de ticket elevado a otra área â”€â”€ */
     .sp-escalado-badge {
         display: inline-flex; align-items: center; gap: 5px;
         padding: 2px 9px; border-radius: 7px;
@@ -630,7 +630,7 @@
     #spToast.error { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #f87171; }
     #spToast.info { background: rgba(0,176,255,0.15); border: 1px solid rgba(0,176,255,0.4); color: #38bdf8; }
 
-    /* â”€â”€ BBCode con formato enriquecido (colores, listas, cÃ³digoâ€¦)
+    /* â”€â”€ BBCode con formato enriquecido (colores, listas, códigoâ€¦)
        Se aplica a descripciones y comentarios cuando se pega contenido
        con formato: se conserva tal cual, pero escapado de forma segura. */
     .sp-chat-bb ul, .sp-chat-bb ol { margin: .4rem 0 .4rem 1.2rem; padding-left: .6rem; }
@@ -654,7 +654,7 @@
     @media (max-width: 600px) {
         .soporte-hero { padding: 1.2rem 1rem; }
         .soporte-hero-stats { margin-left: 0; width: 100%; justify-content: space-around; }
-        /* 3 columnas forzaban un ancho mÃ­nimo de ~330px y desbordaban a 320. */
+        /* 3 columnas forzaban un ancho mínimo de ~330px y desbordaban a 320. */
         .sp-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .sp-cat-item { min-width: 0; }
         .soporte-tabs { gap: 2px; }
@@ -663,7 +663,7 @@
 
     /* ============================================================
        REDISEÃ‘O ESTILO GTAHUB SUPPORT â€” panel central oscuro,
-       acciones rÃ¡pidas y FAQs en acordeÃ³n. No altera IDs ni lÃ³gica.
+       acciones rápidas y FAQs en acordeón. No altera IDs ni lógica.
        ============================================================ */
     :root { --sp-accent: #00b0ff; --sp-accent-2: #0066ff; }
 
@@ -848,7 +848,7 @@
         .soporte-shell .sp-stat strong { font-size: 1.15rem; }
     }
     /* Ajustes adaptativos: tabs deslizables, modales sin doble inset y
-       contenido sin recortes en pantallas pequeÃ±as. */
+       contenido sin recortes en pantallas pequeñas. */
     @media (max-width: 640px) {
         .soporte-shell { overflow: visible; }
         /* Evita que el contenido se desborde cuando el ancho disponible
@@ -860,8 +860,8 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
-            /* Centrar una fila mÃ¡s ancha que el contenedor deja la primera
-               pestaÃ±a fuera del Ã¡rea visible (left negativo). */
+            /* Centrar una fila más ancha que el contenedor deja la primera
+               pestaña fuera del área visible (left negativo). */
             justify-content: flex-start;
         }
         .soporte-shell .soporte-tabs::-webkit-scrollbar { display: none; }
@@ -902,7 +902,7 @@
 <body data-site-root=".." data-theme="dark" class="dark-mode">
     <div id="tsparticles"></div>
 
-    <!-- AUTH MODAL (DiseÃ±o idÃ©ntico a SoporteSaaS) -->
+    <!-- AUTH MODAL (Diseño idéntico a SoporteSaaS) -->
     <div id="authModal" class="auth-modal" hidden>
         <div class="auth-modal-overlay" data-auth-close="true"></div>
         <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" style="max-width:440px; border-radius:24px; background:rgba(13, 18, 31, 0.95); border:1px solid rgba(0, 210, 255, 0.2); box-shadow:0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 210, 255, 0.15); padding:2rem;">
@@ -912,7 +912,7 @@
             <div style="text-align:center; margin-bottom:1.25rem;">
                 <img decoding="async" src="../recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
                 <h3 style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">SOPORTE PS GAME DEV</h3>
-                <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y GestiÃ³n de Servicios</p>
+                <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y Gestión de Servicios</p>
             </div>
 
             <!-- Error / Status Notification -->
@@ -950,7 +950,7 @@
                 </div>
                 <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
                     <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
-                    Mantener la sesiÃ³n iniciada en este dispositivo
+                    Mantener la sesión iniciada en este dispositivo
                 </label>
 
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px; box-shadow:0 4px 16px rgba(0,102,255,0.3);">
@@ -999,16 +999,16 @@
                 <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Novedades</button>
                 <div class="nav-dropdown-menu">
                     <a href="actualizaciones.html">Actualizaciones</a>
-                    <a href="imagenes.html">GalerÃ­a</a>
+                    <a href="imagenes.html">Galería</a>
                     <a href="videos.html">Videos</a>
                 </div>
             </div>
-            <a href="donaciones.html">ApÃ³yanos</a>
+            <a href="donaciones.html">Apóyanos</a>
             <a href="personal.html">Personal</a>
             <a href="soporte.html" class="active">Soporte</a>
         </div>
         <div class="nav-right"></div>
-        <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
+        <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         <nav class="nav-mobile-menu">
@@ -1018,11 +1018,11 @@
             <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
             <div class="nav-mobile-sub">
                 <a href="actualizaciones.html">Actualizaciones</a>
-                <a href="imagenes.html">GalerÃ­a</a>
+                <a href="imagenes.html">Galería</a>
                 <a href="videos.html">Videos</a>
             </div>
             <hr>
-            <a href="donaciones.html">ApÃ³yanos</a>
+            <a href="donaciones.html">Apóyanos</a>
             <a href="personal.html">Personal</a>
             <a href="perfil.html">Mi Perfil</a>
             <a href="soporte.html" class="active">Soporte</a>
@@ -1037,10 +1037,10 @@
             <div class="soporte-hero-text">
                 <span class="sp-hero-kicker">SOPORTE PANTER STUDIO</span>
                 <h1>Centro de Soporte</h1>
-                <p>Â¿Tienes un problema, bug o sugerencia? Crea un ticket y el equipo de Panter Studio te responderÃ¡ lo antes posible.</p>
+                <p>¿Tienes un problema, bug o sugerencia? Crea un ticket y el equipo de Panter Studio te responderá lo antes posible.</p>
             </div>
             <div class="soporte-hero-stats">
-                <span class="sp-lang-badge" title="EspaÃ±ol"><i class="fa-solid fa-globe" aria-hidden="true"></i> ES</span>
+                <span class="sp-lang-badge" title="Español"><i class="fa-solid fa-globe" aria-hidden="true"></i> ES</span>
                 <div class="sp-stat">
                     <strong id="statTicketsAbiertos">â€”</strong>
                     <span>Abiertos</span>
@@ -1086,22 +1086,22 @@
                         <!-- Auth gate -->
                         <div id="nuevoAuthGate" class="sp-auth-gate" style="display:none;">
                             <div style="font-size:3rem;"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>
-                            <h3>Inicia SesiÃ³n para Continuar</h3>
+                            <h3>Inicia Sesión para Continuar</h3>
                             <p>Necesitas una cuenta para crear y dar seguimiento a tus tickets de soporte.</p>
                             <button class="sp-btn sp-btn-primary" style="max-width:260px; margin:0 auto;" onclick="document.getElementById('authModal').hidden=false; document.body.style.overflow='hidden';">
-                                Iniciar SesiÃ³n con Discord
+                                Iniciar Sesión con Discord
                             </button>
                         </div>
 
                         <!-- Form -->
                         <form class="sp-form" id="nuevoTicketForm">
                             <div>
-                                <label class="sp-label">TÃ­tulo del Problema *</label>
+                                <label class="sp-label">Título del Problema *</label>
                                 <input type="text" id="ticketTitulo" class="sp-input" placeholder="Describe brevemente el problema..." maxlength="120" required>
                             </div>
 
                             <div>
-                                <label class="sp-label">CategorÃ­a *</label>
+                                <label class="sp-label">Categoría *</label>
                                 <div class="sp-cat-grid" id="categoriasGrid"></div>
                                 <input type="hidden" id="ticketCategoria">
                             </div>
@@ -1113,8 +1113,8 @@
                             </div>
 
                             <div>
-                                <label class="sp-label">DescripciÃ³n Detallada *</label>
-                                <textarea id="ticketDescripcion" class="sp-input" data-rich-paste placeholder="Explica el problema con el mayor detalle posible. Â¿QuÃ© hiciste? Â¿QuÃ© esperabas? Â¿QuÃ© ocurriÃ³? Puedes pegar texto con formato y se conservarÃ¡n los colores." maxlength="2000" required></textarea>
+                                <label class="sp-label">Descripción Detallada *</label>
+                                <textarea id="ticketDescripcion" class="sp-input" data-rich-paste placeholder="Explica el problema con el mayor detalle posible. ¿Qué hiciste? ¿Qué esperabas? ¿Qué ocurrió? Puedes pegar texto con formato y se conservarán los colores." maxlength="2000" required></textarea>
                                 <div style="text-align:right; font-size:0.7rem; color:var(--text-muted); margin-top:4px;">
                                     <span id="descCount">0</span>/2000
                                 </div>
@@ -1139,10 +1139,10 @@
 
                         <div id="misTicketsAuthGate" class="sp-auth-gate" style="display:none;">
                             <div style="font-size:3rem;"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>
-                            <h3>Inicia SesiÃ³n para Ver Tus Tickets</h3>
+                            <h3>Inicia Sesión para Ver Tus Tickets</h3>
                             <p>Accede con tu cuenta para ver el historial y estado de tus solicitudes.</p>
                             <button class="sp-btn sp-btn-primary" style="max-width:260px; margin:0 auto;" onclick="document.getElementById('authModal').hidden=false; document.body.style.overflow='hidden';">
-                                Iniciar SesiÃ³n con Discord
+                                Iniciar Sesión con Discord
                             </button>
                         </div>
 
@@ -1161,7 +1161,7 @@
                         <div class="sp-card-header">
                             <h2 class="sp-card-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Consultar Estado de Ticket</h2>
                         </div>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem;">Ingresa el cÃ³digo de tu ticket (ej: #NZ4ZNLC70PAE) para ver su estado actual sin necesidad de iniciar sesiÃ³n.</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem;">Ingresa el código de tu ticket (ej: #NZ4ZNLC70PAE) para ver su estado actual sin necesidad de iniciar sesión.</p>
                         <div class="sp-search-row">
                             <input type="text" id="buscarCodigo" class="sp-input" placeholder="#NZ4ZNLC70PAE" maxlength="16" style="text-transform:uppercase; font-family:monospace; font-weight:700; letter-spacing:1px;">
                             <button class="sp-btn sp-btn-outline" id="buscarBtn" style="white-space:nowrap; padding:12px 18px;">Buscar</button>
@@ -1177,29 +1177,29 @@
                             <h2 class="sp-card-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Rastreador de errores del juego</h2>
                         </div>
                         <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem; line-height:1.55;">
-                            Â¿Encontraste un fallo en <strong style="color:#fff;">Nuestra Tierra Job Simulator</strong>? CuÃ©ntanos quÃ© pasÃ³ y adjunta una captura o un vÃ­deo. Cuanto mÃ¡s claros sean los pasos, mÃ¡s rÃ¡pido lo resolveremos.
+                            ¿Encontraste un fallo en <strong style="color:#fff;">Nuestra Tierra Job Simulator</strong>? Cuéntanos qué pasó y adjunta una captura o un vídeo. Cuanto más claros sean los pasos, más rápido lo resolveremos.
                         </p>
 
                         <div id="reporteAuthGate" class="sp-auth-gate" style="display:none;">
                             <div style="font-size:2.4rem;"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>
-                            <h3>Inicia SesiÃ³n para Reportar</h3>
+                            <h3>Inicia Sesión para Reportar</h3>
                             <p>Necesitas tu cuenta de Discord para enviar y consultar tus informes.</p>
                             <button class="sp-btn sp-btn-primary" style="max-width:260px; margin:0 auto;" onclick="document.getElementById('authModal').hidden=false; document.body.style.overflow='hidden';">
-                                Iniciar SesiÃ³n con Discord
+                                Iniciar Sesión con Discord
                             </button>
                         </div>
 
                         <form class="sp-form" id="reporteErrorForm">
                             <div>
-                                <label class="sp-label" for="reporteQue">Â¿QuÃ© ocurriÃ³? *</label>
+                                <label class="sp-label" for="reporteQue">¿Qué ocurrió? *</label>
                                 <input type="text" id="reporteQue" class="sp-input" maxlength="140" required
-                                       placeholder="Breve: dÃ³nde y quÃ© falla (ej. Â«El camiÃ³n se queda sin frenos al cargar en la ruta de montaÃ±aÂ»)">
+                                       placeholder="Breve: dónde y qué falla (ej. «El camión se queda sin frenos al cargar en la ruta de montaña»)">
                             </div>
                             <div>
                                 <label class="sp-label" for="reporteDetalles">Detalles *</label>
                                 <textarea id="reporteDetalles" class="sp-input" rows="5" maxlength="2000" required
                                           data-rich-paste
-                                          placeholder="Servidor / lugar, quÃ© hacÃ­as justo antes del error y quÃ© esperabas que ocurriera. Puedes pegar texto con formato: se conservarÃ¡n los colores."></textarea>
+                                          placeholder="Servidor / lugar, qué hacías justo antes del error y qué esperabas que ocurriera. Puedes pegar texto con formato: se conservarán los colores."></textarea>
                             </div>
                             <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
                                 <div>
@@ -1207,7 +1207,7 @@
                                     <input type="url" id="reporteFoto" class="sp-input" placeholder="https://i.imgur.com/....jpg">
                                 </div>
                                 <div>
-                                    <label class="sp-label" for="reporteVideo"><i class="fa-solid fa-video" aria-hidden="true"></i> Agregar vÃ­deo (URL)</label>
+                                    <label class="sp-label" for="reporteVideo"><i class="fa-solid fa-video" aria-hidden="true"></i> Agregar vídeo (URL)</label>
                                     <input type="url" id="reporteVideo" class="sp-input" placeholder="https://...">
                                 </div>
                             </div>
@@ -1224,7 +1224,7 @@
                             <span class="ps-support-stat" id="misInformesCount">0 informes</span>
                         </div>
                         <div id="misInformesList">
-                            <div class="sp-empty" style="padding:1rem;"><p>AÃºn no has informado de ningÃºn error.</p></div>
+                            <div class="sp-empty" style="padding:1rem;"><p>Aún no has informado de ningún error.</p></div>
                         </div>
                     </div>
                 </div>
@@ -1237,7 +1237,7 @@
                             <span class="ps-support-stat" id="staffPanelSummary"><i class="fa-solid fa-circle-info"></i> â€”</span>
                         </div>
                         <div class="ps-staff-toolbar">
-                            <input type="search" id="staffTicketSearch" placeholder="Buscar por tÃ­tulo, cÃ³digo o usuarioâ€¦" autocomplete="off">
+                            <input type="search" id="staffTicketSearch" placeholder="Buscar por título, código o usuarioâ€¦" autocomplete="off">
                             <select id="staffTicketStatus" aria-label="Filtrar por estado">
                                 <option value="">Todos los estados</option>
                                 <option value="Abierto">Abierto</option>
@@ -1245,8 +1245,8 @@
                                 <option value="Resuelto">Resuelto</option>
                                 <option value="Cerrado">Cerrado</option>
                             </select>
-                            <select id="staffTicketEscalado" aria-label="Filtrar por Ã¡rea asignada">
-                                <option value="">Todas las Ã¡reas</option>
+                            <select id="staffTicketEscalado" aria-label="Filtrar por área asignada">
+                                <option value="">Todas las áreas</option>
                                 <option value="sin-elevar">Sin elevar (Soporte)</option>
                                 <option value="soporte">Elevado a Soporte</option>
                                 <option value="moderador">Elevado a Moderador</option>
@@ -1280,9 +1280,9 @@
             <!-- SIDEBAR -->
             <div style="display:flex; flex-direction:column; gap:1rem;">
 
-                <!-- Accesos rÃ¡pidos (estilo GTAHUB Support) -->
+                <!-- Accesos rápidos (estilo GTAHUB Support) -->
                 <div class="sp-card sp-extras-card">
-                    <h3 class="sp-side-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Accesos rÃ¡pidos</h3>
+                    <h3 class="sp-side-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Accesos rápidos</h3>
                     <div class="sp-extras-row">
                         <button type="button" class="sp-extra-btn" data-tab-target="nuevo">
                             <i class="fa-solid fa-headset" aria-hidden="true"></i>
@@ -1301,20 +1301,20 @@
 
                 <!-- Info Card -->
                 <div class="sp-card">
-                    <h3 style="font-size:0.9rem; font-weight:800; color:#fff; margin:0 0 1rem;"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Â¿CÃ³mo funciona?</h3>
+                    <h3 style="font-size:0.9rem; font-weight:800; color:#fff; margin:0 0 1rem;"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ¿Cómo funciona?</h3>
                     <div>
                         <div class="sp-info-item">
                             <span class="sp-info-icon"><i class="fa-solid fa-1" aria-hidden="true"></i></span>
                             <div>
                                 <p class="sp-info-title">Crea tu ticket</p>
-                                <p class="sp-info-desc">Describe tu problema y el equipo lo revisarÃ¡.</p>
+                                <p class="sp-info-desc">Describe tu problema y el equipo lo revisará.</p>
                             </div>
                         </div>
                         <div class="sp-info-item">
                             <span class="sp-info-icon"><i class="fa-solid fa-2" aria-hidden="true"></i></span>
                             <div>
                                 <p class="sp-info-title">Recibe respuesta</p>
-                                <p class="sp-info-desc">El staff de Soporte responderÃ¡ en el ticket.</p>
+                                <p class="sp-info-desc">El staff de Soporte responderá en el ticket.</p>
                             </div>
                         </div>
                         <div class="sp-info-item">
@@ -1337,37 +1337,37 @@
                 <!-- Discord Card -->
                 <div class="sp-card" style="background:rgba(88,101,242,0.08); border-color:rgba(88,101,242,0.2);">
                     <h3 style="font-size:0.9rem; font-weight:800; color:#fff; margin:0 0 0.5rem;"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Soporte Inmediato</h3>
-                    <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 1rem; line-height:1.5;">Para problemas urgentes Ãºnete a nuestro servidor de Discord.</p>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 1rem; line-height:1.5;">Para problemas urgentes únete a nuestro servidor de Discord.</p>
                     <a href="https://discord.gg/MukZeJmgky" target="_blank" rel="noopener" class="sp-btn" style="background:#5865F2; color:#fff; width:100%; border:none; text-decoration:none;">
                         <i class="fa-brands fa-discord" aria-hidden="true"></i> Unirse al Discord
                     </a>
                 </div>
 
-                <!-- Reportar un error (acceso rÃ¡pido, estilo rastreador) -->
+                <!-- Reportar un error (acceso rápido, estilo rastreador) -->
                 <div class="sp-card" style="background:rgba(248,113,113,.06); border-color:rgba(248,113,113,.22);">
-                    <h3 style="font-size:0.9rem; font-weight:800; color:#fff; margin:0 0 0.5rem;"><i class="fa-solid fa-bug" aria-hidden="true"></i> Â¿Encontraste un error?</h3>
-                    <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 1rem; line-height:1.5;">CuÃ©ntanoslo y lo arreglaremos. Abre el reporte rÃ¡pido o usa el rastreador completo.</p>
+                    <h3 style="font-size:0.9rem; font-weight:800; color:#fff; margin:0 0 0.5rem;"><i class="fa-solid fa-bug" aria-hidden="true"></i> ¿Encontraste un error?</h3>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 1rem; line-height:1.5;">Cuéntanoslo y lo arreglaremos. Abre el reporte rápido o usa el rastreador completo.</p>
                     <button type="button" class="sp-btn sp-btn-outline" id="abrirReporteModalBtn" style="width:100%;">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Informar de un error
                     </button>
                 </div>
 
-                <!-- CategorÃ­as quick reference -->
+                <!-- Categorías quick reference -->
                 <div class="sp-card">
-                    <h3 style="font-size:0.85rem; font-weight:800; color:#fff; margin:0 0 0.8rem;"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> CategorÃ­as</h3>
+                    <h3 style="font-size:0.85rem; font-weight:800; color:#fff; margin:0 0 0.8rem;"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Categorías</h3>
                     <div style="display:flex; flex-direction:column; gap:6px;" id="catLegend"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FAQ MODAL (acordeÃ³n estilo GTAHUB Support) -->
+    <!-- FAQ MODAL (acordeón estilo GTAHUB Support) -->
     <div id="spFaqModal" class="sp-faq-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="spFaqTitle">
         <div class="sp-faq-dialog">
             <div class="sp-faq-header">
                 <div>
                     <h2 id="spFaqTitle">Preguntas frecuentes</h2>
-                    <p>Respuestas rÃ¡pidas sobre el sistema de tickets de Panter Studio.</p>
+                    <p>Respuestas rápidas sobre el sistema de tickets de Panter Studio.</p>
                 </div>
                 <button type="button" class="sp-faq-close" id="spFaqCloseBtn" aria-label="Cerrar FAQs">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -1375,24 +1375,24 @@
             </div>
             <div class="sp-faq-list">
                 <details>
-                    <summary>Â¿CÃ³mo creo un ticket?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                    <div>Inicia sesiÃ³n con Discord, abre <strong>Nuevo Ticket</strong>, escribe un tÃ­tulo, elige la categorÃ­a y describe el problema con al menos 20 caracteres.</div>
+                    <summary>¿Cómo creo un ticket?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div>Inicia sesión con Discord, abre <strong>Nuevo Ticket</strong>, escribe un título, elige la categoría y describe el problema con al menos 20 caracteres.</div>
                 </details>
                 <details>
-                    <summary>Â¿CuÃ¡nto tarda la respuesta?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                    <div>Normalmente respondemos dentro de las <strong>24 horas</strong>. Los tickets urgentes se priorizan segÃºn la prioridad seleccionada.</div>
+                    <summary>¿Cuánto tarda la respuesta?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div>Normalmente respondemos dentro de las <strong>24 horas</strong>. Los tickets urgentes se priorizan según la prioridad seleccionada.</div>
                 </details>
                 <details>
-                    <summary>Â¿Puedo consultar mi ticket sin iniciar sesiÃ³n?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                    <div>SÃ­. Usa <strong>Consultar Estado</strong> con el cÃ³digo del ticket, por ejemplo <code>#NZ4ZNLC70PAE</code>. Por privacidad, el detalle completo sÃ³lo lo ve el autor o el staff.</div>
+                    <summary>¿Puedo consultar mi ticket sin iniciar sesión?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div>Sí. Usa <strong>Consultar Estado</strong> con el código del ticket, por ejemplo <code>#NZ4ZNLC70PAE</code>. Por privacidad, el detalle completo sólo lo ve el autor o el staff.</div>
                 </details>
                 <details>
-                    <summary>Â¿DÃ³nde reporto errores del juego?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                    <div>En la pestaÃ±a <strong>Reportar Error</strong> o con el botÃ³n rÃ¡pido <strong>Informar de un error</strong>. Puedes adjuntar capturas y vÃ­deos por URL.</div>
+                    <summary>¿Dónde reporto errores del juego?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div>En la pestaña <strong>Reportar Error</strong> o con el botón rápido <strong>Informar de un error</strong>. Puedes adjuntar capturas y vídeos por URL.</div>
                 </details>
                 <details>
-                    <summary>Â¿El staff ve mi informaciÃ³n personal?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                    <div>El staff autorizado ve quiÃ©n responde y el historial interno. Los mensajes pÃºblicos del sistema muestran Ãºnicamente avisos institucionales, sin nombres ni rangos del personal.</div>
+                    <summary>¿El staff ve mi información personal?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div>El staff autorizado ve quién responde y el historial interno. Los mensajes públicos del sistema muestran únicamente avisos institucionales, sin nombres ni rangos del personal.</div>
                 </details>
             </div>
         </div>
@@ -1433,13 +1433,13 @@
                     </button>
                 </div>
 
-                <!-- Elevar ticket a otra Ã¡rea (Soporte â†’ Moderador / Admin / Programador) -->
+                <!-- Elevar ticket a otra área (Soporte â†’ Moderador / Admin / Programador) -->
                 <div id="modalEscaladoBox" style="display:none; margin:-0.4rem 0 1.2rem; padding:10px 12px; border:1px solid rgba(245,158,11,.28); background:rgba(245,158,11,.06); border-radius:10px;">
                     <div style="font-size:.72rem;font-weight:800;color:#fbbf24;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">
                         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Elevar ticket
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                        <select id="modalEscaladoDestino" class="sp-input" style="flex:1 1 180px;min-width:160px;" aria-label="Ãrea destino">
+                        <select id="modalEscaladoDestino" class="sp-input" style="flex:1 1 180px;min-width:160px;" aria-label="Área destino">
                             <option value="soporte">Soporte</option>
                             <option value="moderador">Moderador</option>
                             <option value="administrador">Administrador</option>
@@ -1449,15 +1449,15 @@
                             <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Elevar
                         </button>
                         <button type="button" class="ps-btn-mini" id="modalDesasignarBtn">
-                            <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Quitar asignaciÃ³n
+                            <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Quitar asignación
                         </button>
                     </div>
                     <div id="modalEscaladoInfo" style="font-size:.74rem;color:var(--text-muted,#6b7a90);margin-top:8px;"></div>
                 </div>
 
-                <!-- DescripciÃ³n -->
+                <!-- Descripción -->
                 <div style="margin-bottom:1.5rem;">
-                    <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">DescripciÃ³n</div>
+                    <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">Descripción</div>
                     <div id="modalDescripcion" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:10px; padding:14px; font-size:0.88rem; color:var(--text-secondary); line-height:1.6; white-space:pre-wrap; word-break:break-word;"></div>
                 </div>
 
@@ -1466,7 +1466,7 @@
                     <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;">Comentarios y Respuestas</div>
                     <div class="comentario-list" id="comentariosList">
                         <div class="sp-empty" style="padding:1rem;">
-                            <p>Sin comentarios aÃºn.</p>
+                            <p>Sin comentarios aún.</p>
                         </div>
                     </div>
 
@@ -1482,13 +1482,13 @@
         </div>
     </div>
 
-    <!-- MODAL: REPORTAR UN ERROR (rÃ¡pido) -->
+    <!-- MODAL: REPORTAR UN ERROR (rápido) -->
     <div id="reporteModal" class="sp-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="reporteModalTitulo">
         <div class="sp-modal" style="max-width:520px;">
             <div class="sp-modal-header">
                 <div>
                     <h3 id="reporteModalTitulo" style="color:#fff; font-size:1rem; font-weight:800; margin:0;"><i class="fa-solid fa-bug" aria-hidden="true"></i> Reportar un error</h3>
-                    <p style="font-size:.78rem; color:var(--text-muted); margin:4px 0 0;">Describe quÃ© pasÃ³ y dÃ³nde. Puedes adjuntar hasta 4 capturas.</p>
+                    <p style="font-size:.78rem; color:var(--text-muted); margin:4px 0 0;">Describe qué pasó y dónde. Puedes adjuntar hasta 4 capturas.</p>
                 </div>
                 <button class="sp-modal-close" id="closeReporteModal" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
@@ -1501,10 +1501,10 @@
                     <div>
                         <label class="sp-label" for="reporteModalMensaje">Mensaje *</label>
                         <textarea id="reporteModalMensaje" class="sp-input" rows="5" maxlength="2000" required data-rich-paste
-                                  placeholder="QuÃ© pasÃ³, en quÃ© pÃ¡gina / servidor / lugar, quÃ© hacÃ­as antes y quÃ© esperabas. El formato pegado se conserva."></textarea>
+                                  placeholder="Qué pasó, en qué página / servidor / lugar, qué hacías antes y qué esperabas. El formato pegado se conserva."></textarea>
                     </div>
                     <div>
-                        <label class="sp-label" for="reporteModalFotos"><i class="fa-regular fa-images" aria-hidden="true"></i> Adjuntar capturas (URLs, una por lÃ­nea, mÃ¡x. 4)</label>
+                        <label class="sp-label" for="reporteModalFotos"><i class="fa-regular fa-images" aria-hidden="true"></i> Adjuntar capturas (URLs, una por línea, máx. 4)</label>
                         <textarea id="reporteModalFotos" class="sp-input" rows="2" placeholder="https://i.imgur.com/....jpg"></textarea>
                     </div>
                     <p id="reporteModalMsg" class="admin-message" role="status" aria-live="polite" style="min-height:1.1rem;"></p>
@@ -1566,7 +1566,7 @@
         let pendingStaffTab = false;
         let onlineStaffAt = 0;
 
-        // El rango puede cambiar en vivo mientras el modal estÃ¡ abierto.
+        // El rango puede cambiar en vivo mientras el modal está abierto.
         // Recalcularlo justo antes de pintar evita que el primer render use
         // un `currentStaff` viejo (p. ej. `panter:roles-config` llega antes
         // que `panter:staff-changed`).
@@ -1602,7 +1602,7 @@
             });
         });
 
-        // ---- ACCESOS RÃPIDOS / FAQ (estilo GTAHUB Support) ----
+        // ---- ACCESOS RÁPIDOS / FAQ (estilo GTAHUB Support) ----
         document.querySelectorAll('[data-tab-target]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const target = document.querySelector('.sp-tab[data-tab="' + btn.dataset.tabTarget + '"]');
@@ -1624,7 +1624,7 @@
         });
 
         // ---- TOAST ----
-        /** Icono real segÃºn el tipo: nunca se pinta marcado HTML como texto. */
+        /** Icono real según el tipo: nunca se pinta marcado HTML como texto. */
         function iconClassFor(type) {
             return type === 'success' ? 'fa-solid fa-circle-check'
                 : type === 'error' ? 'fa-solid fa-circle-exclamation'
@@ -1649,9 +1649,9 @@
             t._timer = setTimeout(() => t.className = '', 3000);
         }
 
-        /** Avisa si el cambio NO llegÃ³ a Firestore (no estÃ¡ sincronizado).
-         *  Una sola vez por sesiÃ³n: mientras las reglas no se publiquen,
-         *  repetirlo en cada clic sÃ³lo tapa la interfaz. */
+        /** Avisa si el cambio NO llegó a Firestore (no está sincronizado).
+         *  Una sola vez por sesión: mientras las reglas no se publiquen,
+         *  repetirlo en cada clic sólo tapa la interfaz. */
         let avisoSincronizacionMostrado = false;
         function avisarSincronizacion(resultado) {
             if (!resultado || resultado.cloudOk !== false) return;
@@ -1664,7 +1664,7 @@
             showToast('Cambio guardado en este navegador. Para sincronizarlo con todos, publica firestore.rules en Firebase Console.', 'info');
         }
 
-        // ---- BUILD CATEGORÃAS UI ----
+        // ---- BUILD CATEGORÍAS UI ----
         function buildCategoriasUI() {
             const grid = document.getElementById('categoriasGrid');
             if (!grid) return;
@@ -1683,7 +1683,7 @@
                 grid.appendChild(btn);
             });
 
-            // Cat legend sidebar â€” el color de cada categorÃ­a sale de la
+            // Cat legend sidebar â€” el color de cada categoría sale de la
             // paleta GLOBAL de rangos y se sincroniza solo con el Panel Admin.
             pintarCatLegend();
         }
@@ -1705,7 +1705,7 @@
             });
         }
 
-        // Si cambia un color en Personal, todas las categorÃ­as se actualizan.
+        // Si cambia un color en Personal, todas las categorías se actualizan.
         window.addEventListener('panter:role-colors', pintarCatLegend);
         document.addEventListener('panter:role-colors', pintarCatLegend);
 
@@ -1741,14 +1741,14 @@
         // ---- FORM SUBMIT ----
         document.getElementById('nuevoTicketForm')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            // La sesiÃ³n puede existir en DiscordAuth antes de que el bus
+            // La sesión puede existir en DiscordAuth antes de que el bus
             // `authStateChanged` actualice la variable local. Se recomprueba
-            // aquÃ­ para que el formulario nunca descarte un envÃ­o en silencio.
+            // aquí para que el formulario nunca descarte un envío en silencio.
             if (!currentUser && window.DiscordAuth && typeof window.DiscordAuth.getUser === 'function') {
                 currentUser = window.DiscordAuth.getUser() || null;
             }
             if (!currentUser) {
-                showMsg(document.getElementById('submitMsg'), 'Inicia sesiÃ³n con Discord para crear el ticket.', 'error');
+                showMsg(document.getElementById('submitMsg'), 'Inicia sesión con Discord para crear el ticket.', 'error');
                 const modal = document.getElementById('authModal');
                 if (modal) modal.hidden = false;
                 document.body.style.overflow = 'hidden';
@@ -1761,9 +1761,9 @@
             const msg = document.getElementById('submitMsg');
             const btn = document.getElementById('submitTicketBtn');
 
-            if (!titulo) { showMsg(msg, 'Escribe un tÃ­tulo para el ticket.', 'error'); return; }
-            if (!categoria) { showMsg(msg, 'Selecciona una categorÃ­a.', 'error'); return; }
-            if (descripcion.length < 20) { showMsg(msg, 'La descripciÃ³n debe tener al menos 20 caracteres.', 'error'); return; }
+            if (!titulo) { showMsg(msg, 'Escribe un título para el ticket.', 'error'); return; }
+            if (!categoria) { showMsg(msg, 'Selecciona una categoría.', 'error'); return; }
+            if (descripcion.length < 20) { showMsg(msg, 'La descripción debe tener al menos 20 caracteres.', 'error'); return; }
 
             btn.disabled = true;
             btn.textContent = 'Enviando...';
@@ -1791,7 +1791,7 @@
                 updateStats();
             } catch (err) {
                 console.error(err);
-                showMsg(msg, 'Error al crear el ticket. IntÃ©ntalo de nuevo.', 'error');
+                showMsg(msg, 'Error al crear el ticket. Inténtalo de nuevo.', 'error');
             } finally {
                 btn.disabled = false;
                 btn.textContent = ' Enviar Ticket';
@@ -1801,7 +1801,7 @@
         function showMsg(el, text, type) {
             if (!el) return;
             // Igual que showToast: el mensaje puede llegar con un icono HTML.
-            // Se inserta un <i> REAL y el texto como nodo, sin inyecciÃ³n.
+            // Se inserta un <i> REAL y el texto como nodo, sin inyección.
             const limpio = String(text == null ? '' : text).replace(/<[^>]*>/g, '').trim();
             el.replaceChildren();
             const icon = document.createElement('i');
@@ -1824,7 +1824,7 @@
                 try { misTicketsUnsub(); } catch (e) { /* noop */ }
                 misTicketsUnsub = null;
             }
-            // SÃ³lo el primer acceso muestra el spinner: al cambiar de pestaÃ±a o
+            // Sólo el primer acceso muestra el spinner: al cambiar de pestaña o
             // reautenticar, la lista se sustituye en sitio sin parpadear.
             if (list.dataset.loaded !== '1') {
                 list.innerHTML = '<div class="sp-empty"><div class="sp-empty-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div><p>Cargando...</p></div>';
@@ -1836,7 +1836,7 @@
                 document.getElementById('misTicketsCount').textContent = `${total} ticket${total !== 1 ? 's' : ''}`;
                 document.getElementById('statMisTickets').textContent = total;
                 if (!total) {
-                    list.innerHTML = '<div class="sp-empty"><div class="sp-empty-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></div><p>No tienes tickets aÃºn. Â¡Crea uno desde "Nuevo Ticket"!</p></div>';
+                    list.innerHTML = '<div class="sp-empty"><div class="sp-empty-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></div><p>No tienes tickets aún. ¡Crea uno desde "Nuevo Ticket"!</p></div>';
                     return;
                 }
                 list.innerHTML = '';
@@ -1857,7 +1857,7 @@
                         err => console.warn('[Soporte] No se pudo observar mis tickets:', err)
                     );
                 } catch (snapshotErr) {
-                    // Respaldo puntual si onSnapshot no estÃ¡ disponible.
+                    // Respaldo puntual si onSnapshot no está disponible.
                     const tickets = await window.SoporteJS.getMisTickets(currentUser.uid, currentUser.email);
                     render(tickets);
                 }
@@ -1935,7 +1935,7 @@
                     const rol = S.roleForAuthor({ uid: p.uid || p.id, nombre: p.nombre });
                     return Boolean(rol && R.isTicketStaff(rol));
                 }).length;
-                el.innerHTML = `<i class="fa-solid fa-circle" aria-hidden="true"></i> ${conectados} staff en lÃ­nea`;
+                el.innerHTML = `<i class="fa-solid fa-circle" aria-hidden="true"></i> ${conectados} staff en línea`;
             } catch (e) { /* sin red: se conserva el valor anterior */ }
         }
 
@@ -1967,7 +1967,7 @@
             const summary = document.getElementById('staffPanelSummary');
             if (summary) {
                 const abiertos = staffTicketsCache.filter(t => t.estado === 'Abierto' || t.estado === 'En Proceso').length;
-                summary.innerHTML = `<i class="fa-solid fa-ticket"></i> ${staffTicketsCache.length} total Â· ${abiertos} activos`;
+                summary.innerHTML = `<i class="fa-solid fa-ticket"></i> ${staffTicketsCache.length} total · ${abiertos} activos`;
             }
 
             if (!tickets.length) {
@@ -2116,8 +2116,8 @@
 
         /* â”€â”€ ELEVAR TICKET â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
            Soporte deriva a Moderador / Administrador / Programador
-           segÃºn el motivo. Todos los rangos siguen viendo el ticket;
-           sÃ³lo cambia el Ã¡rea marcada como responsable. */
+           según el motivo. Todos los rangos siguen viendo el ticket;
+           sólo cambia el área marcada como responsable. */
         function staffActor() {
             return {
                 name: currentUser?.displayName || currentUser?.username || currentUser?.email || 'Staff',
@@ -2125,9 +2125,9 @@
             };
         }
 
-        /** Rol del actor en el momento de la acciÃ³n. Se refresca desde
+        /** Rol del actor en el momento de la acción. Se refresca desde
          *  `equipo`/`ps_staff_local` para que un cambio de rango reciente se
-         *  refleje en el color del aviso que se estÃ¡ generando. */
+         *  refleje en el color del aviso que se está generando. */
         async function rolActorFresco() {
             let rol = currentUserRole;
             try {
@@ -2139,7 +2139,7 @@
                     );
                     if (fresco) rol = fresco;
                 }
-            } catch (e) { /* se conserva el rol de sesiÃ³n */ }
+            } catch (e) { /* se conserva el rol de sesión */ }
             return rol;
         }
 
@@ -2169,7 +2169,7 @@
 
         document.getElementById('modalDesasignarBtn')?.addEventListener('click', async () => {
             if (!currentUser || !currentTicketId || !currentStaff) {
-                showToast('Tu rango no permite quitar la asignaciÃ³n.', 'error');
+                showToast('Tu rango no permite quitar la asignación.', 'error');
                 return;
             }
             const btn = document.getElementById('modalDesasignarBtn');
@@ -2178,13 +2178,13 @@
                 const actor = staffActor();
                 const resultado = await window.SoporteJS.desasignarTicket(currentTicketId, actor.name, actor.uid, await rolActorFresco());
                 avisarSincronizacion(resultado);
-                showToast('AsignaciÃ³n removida; el ticket vuelve a Soporte.', 'success');
+                showToast('Asignación removida; el ticket vuelve a Soporte.', 'success');
                 const fresh = await window.SoporteJS.getTicketById(currentTicketId);
                 if (fresh) applyTicketSnapshot(fresh);
                 await updateStats();
             } catch (err) {
                 console.error('[Soporte] Error al desasignar:', err);
-                showToast(err?.message || 'No se pudo quitar la asignaciÃ³n', 'error');
+                showToast(err?.message || 'No se pudo quitar la asignación', 'error');
             } finally {
                 if (btn) btn.disabled = false;
             }
@@ -2201,7 +2201,7 @@
                 showToast('Tu rango no permite limpiar los tickets.', 'error');
                 return;
             }
-            if (!window.confirm('Â¿Borrar TODOS los tickets y sus comentarios? Se usarÃ¡n para empezar de cero. Esta acciÃ³n no se puede deshacer.')) return;
+            if (!window.confirm('¿Borrar TODOS los tickets y sus comentarios? Se usarán para empezar de cero. Esta acción no se puede deshacer.')) return;
             const btn = document.getElementById('staffTicketClear');
             if (btn) btn.disabled = true;
             try {
@@ -2213,14 +2213,14 @@
                 ];
                 // Aviso DISCRETO dentro del panel (ya no un toast rojo que
                 // tapa la interfaz). Los tickets antiguos quedan ocultos de
-                // forma permanente en la web; el borrado fÃ­sico se completa
-                // automÃ¡ticamente cuando las reglas lo permitan.
+                // forma permanente en la web; el borrado físico se completa
+                // automáticamente cuando las reglas lo permitan.
                 const notice = document.getElementById('staffCleanNotice');
                 if (notice) {
                     notice.style.display = 'block';
                     notice.textContent = r.sinPermisos
                         ? `Listo: ${r.sinPermisos} tickets antiguos ya no se muestran en la web (${r.borrados} borrados, ${r.comentarios} comentarios).`
-                        : `Limpieza: ${partes.join(' Â· ')}.`;
+                        : `Limpieza: ${partes.join(' · ')}.`;
                 }
                 if (r.sinPermisos) console.warn('[Soporte] Limpieza parcial:', r.errores);
                 await loadStaffTickets();
@@ -2234,9 +2234,9 @@
         });
 
         // ---- RASTREADOR DE ERRORES DEL JUEGO -------------------------------
-        // Los informes son tickets con campos extra (misma colecciÃ³n, mismas
-        // reglas, misma sincronizaciÃ³n en vivo). No se crean colecciones
-        // nuevas: asÃ­ funcionan online para todos en cuanto se publiquen las
+        // Los informes son tickets con campos extra (misma colección, mismas
+        // reglas, misma sincronización en vivo). No se crean colecciones
+        // nuevas: así funcionan online para todos en cuanto se publiquen las
         // reglas, y mientras tanto quedan guardados en local por el motor.
         const REPORTE_CATEGORIA = 'bug';
 
@@ -2279,11 +2279,11 @@
 
         async function enviarReporte(datos, msgEl, btn) {
             if (!currentUser) {
-                if (msgEl) { msgEl.textContent = 'Inicia sesiÃ³n con Discord para enviar un informe.'; msgEl.style.color = '#fca5a5'; }
+                if (msgEl) { msgEl.textContent = 'Inicia sesión con Discord para enviar un informe.'; msgEl.style.color = '#fca5a5'; }
                 return false;
             }
             if (!datos.que || !datos.detalles) {
-                if (msgEl) { msgEl.textContent = 'Completa Â«QuÃ© ocurriÃ³Â» y los Â«DetallesÂ».'; msgEl.style.color = '#fca5a5'; }
+                if (msgEl) { msgEl.textContent = 'Completa «Qué ocurrió» y los «Detalles».'; msgEl.style.color = '#fca5a5'; }
                 return false;
             }
             if (btn) btn.disabled = true;
@@ -2301,7 +2301,7 @@
                 });
                 if (msgEl) {
                     msgEl.style.color = '#86efac';
-                    msgEl.textContent = `Informe enviado: ${ticket.codigo}. Ya aparece en Â«Mis InformesÂ» y en el Panel de Soporte.`;
+                    msgEl.textContent = `Informe enviado: ${ticket.codigo}. Ya aparece en «Mis Informes» y en el Panel de Soporte.`;
                 }
                 showToast(`Informe ${ticket.codigo} enviado.`, 'success');
                 await loadMisInformes();
@@ -2309,7 +2309,7 @@
                 return true;
             } catch (err) {
                 console.error('[Soporte] Error enviando informe:', err);
-                if (msgEl) { msgEl.textContent = 'No se pudo enviar el informe. IntÃ©ntalo de nuevo.'; msgEl.style.color = '#fca5a5'; }
+                if (msgEl) { msgEl.textContent = 'No se pudo enviar el informe. Inténtalo de nuevo.'; msgEl.style.color = '#fca5a5'; }
                 return false;
             } finally {
                 if (btn) btn.disabled = false;
@@ -2323,7 +2323,7 @@
             const count = document.getElementById('misInformesCount');
             if (!list) return;
             if (!currentUser) {
-                list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Inicia sesiÃ³n para ver tus informes.</p></div>';
+                list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Inicia sesión para ver tus informes.</p></div>';
                 if (count) count.textContent = '0 informes';
                 return;
             }
@@ -2334,7 +2334,7 @@
                 misInformesCache = informes;
                 if (count) count.textContent = `${informes.length} ${informes.length === 1 ? 'informe' : 'informes'}`;
                 if (!informes.length) {
-                    list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>AÃºn no has informado de ningÃºn error.</p></div>';
+                    list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Aún no has informado de ningún error.</p></div>';
                     return;
                 }
                 list.innerHTML = informes.map(t => {
@@ -2375,7 +2375,7 @@
             if (ok) e.target.reset();
         });
 
-        // Modal rÃ¡pido Â«Reportar un errorÂ» (imagen de referencia NEWRP).
+        // Modal rápido «Reportar un error» (imagen de referencia NEWRP).
         const reporteModal = document.getElementById('reporteModal');
         const abrirReporte = () => {
             if (reporteModal) { reporteModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
@@ -2384,7 +2384,7 @@
             if (reporteModal) { reporteModal.style.display = 'none'; document.body.style.overflow = ''; }
         };
         document.getElementById('abrirReporteModalBtn')?.addEventListener('click', () => {
-            if (!currentUser) { showToast('Inicia sesiÃ³n con Discord para reportar un error.', 'info'); return; }
+            if (!currentUser) { showToast('Inicia sesión con Discord para reportar un error.', 'info'); return; }
             abrirReporte();
         });
         document.getElementById('closeReporteModal')?.addEventListener('click', cerrarReporte);
@@ -2406,7 +2406,7 @@
         });
 
         // ---- TICKET MODAL ----
-        /** Refresca el bloque Â«Elevar ticketÂ» con el estado real del ticket. */
+        /** Refresca el bloque «Elevar ticket» con el estado real del ticket. */
         function applyEscaladoUI(ticket) {
             const box = document.getElementById('modalEscaladoBox');
             if (box) box.style.display = currentStaff ? 'block' : 'none';
@@ -2416,7 +2416,7 @@
             const info = document.getElementById('modalEscaladoInfo');
             if (info) {
                 info.innerHTML = area
-                    ? `${window.SoporteJS.escaladoBadgeHtml(ticket)} <span>Â· elevado por ${escHtml(ticket.escaladoPor || 'Staff')} el ${escHtml(window.SoporteJS.formatDate(ticket.escaladoEn))}</span>`
+                    ? `${window.SoporteJS.escaladoBadgeHtml(ticket)} <span>· elevado por ${escHtml(ticket.escaladoPor || 'Staff')} el ${escHtml(window.SoporteJS.formatDate(ticket.escaladoEn))}</span>`
                     : 'Sin elevar: lo atiende Soporte. Todos los rangos del equipo pueden verlo.';
             }
             const quitar = document.getElementById('modalDesasignarBtn');
@@ -2453,7 +2453,7 @@
                     ticketId,
                     ticket => {
                         if (currentTicketId !== ticketId) return;
-                        // Un snapshot vacÃ­o no debe cerrar el modal: puede
+                        // Un snapshot vacío no debe cerrar el modal: puede
                         // llegar antes que el documento o fallar por permisos.
                         if (!ticket) return;
                         applyTicketSnapshot(ticket);
@@ -2461,7 +2461,7 @@
                     err => console.warn('[Soporte] No se pudo observar el ticket:', err)
                 );
             } catch (err) {
-                console.warn('[Soporte] SuscripciÃ³n al ticket no disponible:', err);
+                console.warn('[Soporte] Suscripción al ticket no disponible:', err);
             }
         }
 
@@ -2537,11 +2537,11 @@
         let comentariosRenderFirma = '';
 
         /* Firma estable de lo que realmente afecta al render. El canal cloud ya
-           no emite snapshots idÃ©nticos; esto evita ademÃ¡s los repintados que
+           no emite snapshots idénticos; esto evita además los repintados que
            llegaban por eventos locales (p. ej. el contador en segundo plano). */
         function firmaComentarios(comentarios) {
             // El id no entra en la firma: al confirmar un mensaje optimista su
-            // id cambia pero el contenido no, asÃ­ que no repintamos el chat.
+            // id cambia pero el contenido no, así que no repintamos el chat.
             const datos = (comentarios || []).map(c => [
                 c && c.texto, c && c.esSistema,
                 c && c.autorRol, c && c.autorEmail,
@@ -2558,13 +2558,13 @@
             if (firma === comentariosRenderFirma) return;
             comentariosRenderFirma = firma;
             if (!comentarios || !comentarios.length) {
-                list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Sin comentarios aÃºn.</p></div>';
+                list.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Sin comentarios aún.</p></div>';
                 return;
             }
 
             const seq = ++comentariosRenderSeq;
             const roles = await window.SoporteJS.resolverRolesComentarios(comentarios);
-            // Evita pintar una respuesta antigua si llegÃ³ otra snapshot mientras resolvÃ­amos roles.
+            // Evita pintar una respuesta antigua si llegó otra snapshot mientras resolvíamos roles.
             if (seq !== comentariosRenderSeq) return;
 
             list.innerHTML = '';
@@ -2622,7 +2622,7 @@
                 comentariosRolesUnsub = unsubscribeRoles;
             } catch (err) {
                 console.error(err);
-                // Respaldo puntual si onSnapshot no estÃ¡ disponible.
+                // Respaldo puntual si onSnapshot no está disponible.
                 try {
                     const comentarios = await window.SoporteJS.getComentarios(ticketId);
                     if (currentTicketId === ticketId) renderComentariosList(comentarios);
@@ -2637,7 +2637,7 @@
             const verComoStaff = Boolean(currentStaff);
             const cuerpo = window.SoporteJS.renderTextoComentario(c, verComoStaff);
 
-            // Avisos de sistema: lÃ­nea centrada, texto institucional para el
+            // Avisos de sistema: línea centrada, texto institucional para el
             // usuario y detalle con nombre para el staff (sin cambios).
             if (c.esSistema) {
                 div.className = 'comentario-item sistema';
@@ -2645,15 +2645,15 @@
                 return div;
             }
 
-            // Mensajes del staff: el usuario ve Â«SOPORTE PANTER STUDIOÂ» SIN
+            // Mensajes del staff: el usuario ve «SOPORTE PANTER STUDIO» SIN
             // rango escrito, pero con el color y el icono del rango DE QUIEN
-            // escribiÃ³ ese mensaje. El staff ve nombre + insignia.
+            // escribió ese mensaje. El staff ve nombre + insignia.
             const id = window.SoporteJS.identidadComentario(
                 c, verComoStaff, rol || 'usuario'
             );
             // El color sale de la paleta oficial (hex sanitizado).
             const color = /^#[0-9a-f]{3,8}$/i.test(id.color) ? id.color : '#94a3b8';
-            // PosiciÃ³n uniforme: quien envÃ­a ve su mensaje exactamente igual
+            // Posición uniforme: quien envía ve su mensaje exactamente igual
             // que lo ve la otra persona. La identidad (nombre/insignia/avatar)
             // y el color siguen viniendo de id.esStaffMsg y del rango del actor.
             div.className = 'comentario-item'
@@ -2699,7 +2699,7 @@
                         currentUser.displayName || currentUser.email,
                         currentUser.email
                     );
-                } catch (e) { /* se usa el rol de sesiÃ³n */ }
+                } catch (e) { /* se usa el rol de sesión */ }
                 const resultado = await window.SoporteJS.agregarComentario(
                     currentTicketId,
                     txt,
@@ -2729,14 +2729,14 @@
         async function buscarTicket() {
             const codigo = document.getElementById('buscarCodigo').value.trim().toUpperCase();
             const resultEl = document.getElementById('buscarResult');
-            if (!codigo) { resultEl.innerHTML = '<div style="color:#f87171;font-size:0.85rem;">Ingresa un cÃ³digo de ticket.</div>'; return; }
+            if (!codigo) { resultEl.innerHTML = '<div style="color:#f87171;font-size:0.85rem;">Ingresa un código de ticket.</div>'; return; }
             resultEl.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscando...</div>';
             try {
                 const ok = await window.SoporteJS.waitForFirebase();
                 if (!ok) throw new Error();
                 const ticket = await window.SoporteJS.buscarPorCodigo(codigo);
                 if (!ticket) {
-                    resultEl.innerHTML = `<div class="sp-empty" style="padding:1rem;"><div class="sp-empty-icon"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></div><p>No se encontrÃ³ ningÃºn ticket con el cÃ³digo <strong style="color:#fff;">${escHtml(codigo)}</strong>.</p></div>`;
+                    resultEl.innerHTML = `<div class="sp-empty" style="padding:1rem;"><div class="sp-empty-icon"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></div><p>No se encontró ningún ticket con el código <strong style="color:#fff;">${escHtml(codigo)}</strong>.</p></div>`;
                     return;
                 }
 
@@ -2745,9 +2745,9 @@
                     resultEl.innerHTML = `<div class="sp-empty" style="padding:1rem;">
                         <div class="sp-empty-icon"><i class="fa-solid fa-lock"></i></div>
                         <p>${currentUser
-                            ? 'Este ticket no pertenece a tu cuenta. Por privacidad, sÃ³lo el autor o el staff pueden consultarlo.'
-                            : 'Inicia sesiÃ³n con la cuenta que creÃ³ el ticket para consultar su estado.'}</p>
-                        ${currentUser ? '' : '<button type="button" class="sp-btn sp-btn-primary" style="margin-top:0.8rem;" onclick="document.getElementById(\'authModal\').hidden=false; document.body.style.overflow=\'hidden\';">Iniciar SesiÃ³n</button>'}
+                            ? 'Este ticket no pertenece a tu cuenta. Por privacidad, sólo el autor o el staff pueden consultarlo.'
+                            : 'Inicia sesión con la cuenta que creó el ticket para consultar su estado.'}</p>
+                        ${currentUser ? '' : '<button type="button" class="sp-btn sp-btn-primary" style="margin-top:0.8rem;" onclick="document.getElementById(\'authModal\').hidden=false; document.body.style.overflow=\'hidden\';">Iniciar Sesión</button>'}
                     </div>`;
                     return;
                 }
@@ -2763,12 +2763,12 @@
                                 ${window.SoporteJS.prioridadBadge(ticket.prioridad)}
                             </div>
                             <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);">
-                                Creado: ${window.SoporteJS.formatDate(ticket.creadoEn)} Â· Actualizado: ${window.SoporteJS.formatDate(ticket.actualizadoEn)}
+                                Creado: ${window.SoporteJS.formatDate(ticket.creadoEn)} · Actualizado: ${window.SoporteJS.formatDate(ticket.actualizadoEn)}
                             </div>
                         </div>
                     </div>`;
             } catch (err) {
-                resultEl.innerHTML = '<div style="color:#f87171;font-size:0.85rem;">Error al buscar. IntÃ©ntalo de nuevo.</div>';
+                resultEl.innerHTML = '<div style="color:#f87171;font-size:0.85rem;">Error al buscar. Inténtalo de nuevo.</div>';
             }
         }
 
@@ -2792,14 +2792,14 @@
                 if (stat) stat.textContent = abiertos;
                 document.getElementById('staffTicketsCount')?.replaceChildren(document.createTextNode(String(todos.length)));
             } catch (err) {
-                console.warn('[Soporte] No se pudieron actualizar las estadÃ­sticas:', err);
+                console.warn('[Soporte] No se pudieron actualizar las estadísticas:', err);
             }
         }
 
         // ---- AUTH STATE ----
-        // Secuencia anti-stale: si llega un logout mientras un await estÃ¡ en
-        // vuelo, la continuaciÃ³n del usuario anterior se descarta y no deja
-        // listeners huÃ©rfanos.
+        // Secuencia anti-stale: si llega un logout mientras un await está en
+        // vuelo, la continuación del usuario anterior se descarta y no deja
+        // listeners huérfanos.
         let authSeq = 0;
         async function onUserChanged(user) {
             const seq = ++authSeq;
@@ -2812,7 +2812,7 @@
             const staffPanel = document.getElementById('panel-staff');
 
             if (user) {
-                // Perfil base (conductores) sÃ³lo para datos de contacto/nombre.
+                // Perfil base (conductores) sólo para datos de contacto/nombre.
                 try {
                     if (window.getDoc && window.fsDoc && window.db) {
                         const snap = await window.getDoc(window.fsDoc(window.db, 'conductores', user.uid));
@@ -2831,8 +2831,8 @@
                     let role = 'usuario';
                     if (S && typeof S.resolveRoleFor === 'function') {
                         try {
-                            // SÃ³lo LECTURA: refresh() aquÃ­ re-dispararÃ­a el
-                            // evento `panter:staff-changed` y crearÃ­an un bucle.
+                            // Sólo LECTURA: refresh() aquí re-dispararía el
+                            // evento `panter:staff-changed` y crearían un bucle.
                             role = S.resolveRoleFor(user) || 'usuario';
                         } catch (e) { /* se usa usuario */ }
                     }
@@ -2854,7 +2854,7 @@
                 applyRole();
 
                 // Enlace directo desde el Panel Admin (soporte.html?tab=staff):
-                // abre la pestaÃ±a de atenciÃ³n en cuanto el rango estÃ© resuelto.
+                // abre la pestaña de atención en cuanto el rango esté resuelto.
                 if (pendingStaffTab && currentStaff) {
                     pendingStaffTab = false;
                     const staffBtn = document.getElementById('staffTabBtn');
@@ -2909,7 +2909,7 @@
                 syncReporteAuth();
                 misInformesCache = [];
                 const informesList = document.getElementById('misInformesList');
-                if (informesList) informesList.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Inicia sesiÃ³n para ver tus informes.</p></div>';
+                if (informesList) informesList.innerHTML = '<div class="sp-empty" style="padding:1rem;"><p>Inicia sesión para ver tus informes.</p></div>';
                 if (misList) misList.innerHTML = '';
                 if (staffTab) staffTab.hidden = true;
                 document.getElementById('statMisTickets').textContent = 'â€”';
@@ -2924,8 +2924,8 @@
             return d.innerHTML;
         }
 
-        // Arranque IDEMPOTENTE: una sola suscripciÃ³n de sesiÃ³n, sin depender
-        // de `window.auth` (la sesiÃ³n unificada puede ser null con logout).
+        // Arranque IDEMPOTENTE: una sola suscripción de sesión, sin depender
+        // de `window.auth` (la sesión unificada puede ser null con logout).
         let soporteBooted = false;
         function bootSoporte() {
             if (soporteBooted || !window.SoporteJS || !window.db) return;
@@ -2933,7 +2933,7 @@
             try {
                 pendingStaffTab = new URLSearchParams(window.location.search).get('tab') === 'staff';
             } catch (e) { pendingStaffTab = false; }
-            // UNA sola sincronizaciÃ³n inicial del roster. A partir de aquÃ­
+            // UNA sola sincronización inicial del roster. A partir de aquí
             // `panter:staff-changed` avisa de cualquier cambio real.
             const S = window.PanterStaff;
             if (S) {
@@ -2946,7 +2946,7 @@
             buildPrioridadUI();
             updateStats();
 
-            // Fuente Ãºnica: el bus de DiscordAuth funciona con sesiÃ³n Discord,
+            // Fuente única: el bus de DiscordAuth funciona con sesión Discord,
             // con Firebase Auth y sin request.auth.
             document.addEventListener('authStateChanged', (e) => {
                 onUserChanged(e.detail?.user || null);

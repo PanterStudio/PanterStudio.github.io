@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <title>GalerÃ­a de ImÃ¡genes â€” Panter Studio</title>
-    <meta name="description" content="Explora las capturas oficiales, modelos 3D y carreteras de Nuestra Tierra Job Simulator, con imÃ¡genes publicadas en vivo por el equipo.">
+    <title>Galería de Imágenes â€” Panter Studio</title>
+    <meta name="description" content="Explora las capturas oficiales, modelos 3D y carreteras de Nuestra Tierra Job Simulator, con imágenes publicadas en vivo por el equipo.">
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
     <link rel="apple-touch-icon" href="../recursos/PSGD.png">
@@ -23,7 +23,7 @@
             --color-primary-light: #40c4ff;
         }
         [hidden] { display: none !important; }
-        /* Las partÃ­culas se atenÃºan para que las imÃ¡genes sean las protagonistas. */
+        /* Las partículas se atenúan para que las imágenes sean las protagonistas. */
         #tsparticles { opacity: .18 !important; }
         .gallery-filters { margin-bottom: 1rem !important; }
         body {
@@ -74,7 +74,7 @@
             margin: 0;
         }
 
-        /* â”€â”€ Barra de gestiÃ³n (sÃ³lo roles autorizados) â”€â”€ */
+        /* â”€â”€ Barra de gestión (sólo roles autorizados) â”€â”€ */
         .gallery-admin-bar {
             display: flex;
             align-items: center;
@@ -161,7 +161,7 @@
         }
         .gallery-empty i { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
 
-        /* â”€â”€ Modal de publicaciÃ³n â”€â”€ */
+        /* â”€â”€ Modal de publicación â”€â”€ */
         .gallery-admin-modal {
             position: fixed;
             inset: 0;
@@ -304,7 +304,7 @@
         .gallery-desc { font-size: .92rem !important; line-height: 1.45 !important; }
         .gallery-admin-bar { margin-bottom: .7rem !important; padding: .6rem 1rem !important; }
 
-        /* CategorÃ­as creadas por el usuario */
+        /* Categorías creadas por el usuario */
         .gallery-cat-new { display: flex; gap: .5rem; flex-wrap: wrap; margin: -.2rem 0 .9rem; }
         .gallery-cat-new input {
             flex: 1 1 190px; min-width: 0; margin: 0 !important; padding: 9px 12px;
@@ -344,16 +344,16 @@
                 <button type="button" class="nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Novedades</button>
                 <div class="nav-dropdown-menu">
                     <a href="actualizaciones.html">Actualizaciones</a>
-                    <a href="imagenes.html" class="active">GalerÃ­a</a>
+                    <a href="imagenes.html" class="active">Galería</a>
                     <a href="videos.html">Videos</a>
                 </div>
             </div>
-            <a href="donaciones.html">ApÃ³yanos</a>
+            <a href="donaciones.html">Apóyanos</a>
             <a href="personal.html">Personal</a>
             <a href="soporte.html">Soporte</a>
         </div>
         <div class="nav-right"></div>
-        <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
+        <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         <nav class="nav-mobile-menu">
@@ -363,11 +363,11 @@
             <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
             <div class="nav-mobile-sub">
                 <a href="actualizaciones.html">Actualizaciones</a>
-                <a href="imagenes.html" class="active">GalerÃ­a</a>
+                <a href="imagenes.html" class="active">Galería</a>
                 <a href="videos.html">Videos</a>
             </div>
             <hr>
-            <a href="donaciones.html">ApÃ³yanos</a>
+            <a href="donaciones.html">Apóyanos</a>
             <a href="personal.html">Personal</a>
             <a href="perfil.html">Mi Perfil</a>
             <a href="soporte.html">Soporte</a>
@@ -377,20 +377,20 @@
     <main class="container" style="max-width: 1200px; padding: 0.4rem 1.5rem 3rem;">
 
         <header class="gallery-hero-header">
-            <span class="gallery-badge"><i class="fa-solid fa-camera" aria-hidden="true"></i> Capturas Oficiales Â· En Vivo</span>
-            <h1 class="gallery-title">GalerÃ­a de Nuestra Tierra</h1>
+            <span class="gallery-badge"><i class="fa-solid fa-camera" aria-hidden="true"></i> Capturas Oficiales · En Vivo</span>
+            <h1 class="gallery-title">Galería de Nuestra Tierra</h1>
             <p class="gallery-desc">
-                Capturas oficiales, modelos 3D y carreteras del juego, mÃ¡s las imÃ¡genes que publica el equipo en tiempo real.
+                Capturas oficiales, modelos 3D y carreteras del juego, más las imágenes que publica el equipo en tiempo real.
             </p>
         </header>
 
-        <!-- FILTROS (generados desde las categorÃ­as que crees) -->
-        <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filtrar imÃ¡genes por categorÃ­a"></div>
+        <!-- FILTROS (generados desde las categorías que crees) -->
+        <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filtrar imágenes por categoría"></div>
 
-        <p class="gallery-status" id="galleryStatus" aria-live="polite">Cargando galerÃ­a...</p>
+        <p class="gallery-status" id="galleryStatus" aria-live="polite">Cargando galería...</p>
 
-        <!-- GRID (renderizado dinÃ¡micamente por imagenes.js) -->
-        <section class="gallery-grid" id="galleryGrid" aria-label="ImÃ¡genes de la galerÃ­a"></section>
+        <!-- GRID (renderizado dinámicamente por imagenes.js) -->
+        <section class="gallery-grid" id="galleryGrid" aria-label="Imágenes de la galería"></section>
 
     </main>
 
