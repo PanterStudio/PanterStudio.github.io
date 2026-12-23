@@ -12,7 +12,7 @@
     <title>Inicio â€” Panter Studio</title>
     <link rel="icon" href="recursos/PSGD.png" type="image/png">
     <link rel="apple-touch-icon" href="recursos/PSGD.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/modules.css">
     <script src="assets/js/core/roles.js"></script>
@@ -512,6 +512,149 @@
         .studio-live-pill strong {
             color: #e0ad47;
         }
+
+        /* ===== MODERN STUDIO AAA / BENTO 2026 OVERRIDES ===== */
+        body {
+            background-color: #07090e !important;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                radial-gradient(ellipse 70% 45% at 15% 0%, rgba(224, 173, 71, 0.12), transparent 60%),
+                radial-gradient(ellipse 65% 45% at 88% 12%, rgba(0, 210, 255, 0.10), transparent 60%),
+                radial-gradient(ellipse 60% 40% at 50% 95%, rgba(16, 185, 129, 0.07), transparent 60%) !important;
+            background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100% !important;
+        }
+        .main-container {
+            max-width: 1240px !important;
+            padding: 2.25rem 1.5rem 5.5rem !important;
+        }
+        .index-hero-container {
+            background: linear-gradient(145deg, rgba(16, 20, 29, 0.88), rgba(9, 12, 18, 0.94)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.10) !important;
+            border-radius: 26px !important;
+            padding: 3.2rem 3rem !important;
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+            margin-bottom: 1.5rem !important;
+        }
+        .hero-main-title {
+            font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+            font-size: clamp(2.35rem, 4.8vw, 3.65rem) !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.04 !important;
+            background: linear-gradient(135deg, #ffffff 15%, #f5e1b5 58%, #7dd3fc 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        .hero-media-wrapper {
+            position: relative;
+            border-radius: 20px !important;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(224, 173, 71, 0.12);
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .hero-media-wrapper:hover {
+            transform: translateY(-4px) scale(1.012);
+            box-shadow: 0 30px 72px rgba(0, 0, 0, 0.78), 0 0 52px rgba(0, 210, 255, 0.18);
+        }
+        .hero-media-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .hero-media-wrapper:hover .hero-media-img {
+            transform: scale(1.04);
+        }
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #e0ad47, #f3c969) !important;
+            color: #090b0f !important;
+            font-weight: 800 !important;
+            border-radius: 12px !important;
+            padding: 14px 24px !important;
+            box-shadow: 0 10px 28px rgba(224, 173, 71, 0.32) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(224, 173, 71, 0.48) !important;
+        }
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 12px !important;
+            padding: 14px 22px !important;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+        }
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.10) !important;
+            border-color: rgba(224, 173, 71, 0.55) !important;
+            transform: translateY(-2px);
+        }
+
+        /* BENTO HUB GRID */
+        .bento-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 18px;
+            margin: 1.75rem 0 2.25rem;
+        }
+        .bento-card {
+            position: relative;
+            background: linear-gradient(155deg, rgba(17, 22, 32, 0.86), rgba(10, 13, 19, 0.94));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 22px;
+            padding: 1.65rem;
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .bento-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(224, 173, 71, 0.11), transparent 60%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(224, 173, 71, 0.38);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+        .bento-card:hover::after {
+            opacity: 1;
+        }
+        .bento-span-7 { grid-column: span 7; }
+        .bento-span-5 { grid-column: span 5; }
+        .bento-span-3 { grid-column: span 3; }
+        @media (max-width: 960px) {
+            .bento-span-7, .bento-span-5 { grid-column: span 12; }
+            .bento-span-3 { grid-column: span 6; }
+        }
+        @media (max-width: 600px) {
+            .bento-span-3 { grid-column: span 12; }
+            .index-hero-container { padding: 1.5rem 1.2rem !important; }
+        }
+        .stats-counter-strip {
+            gap: 14px !important;
+            margin-bottom: 1.75rem !important;
+        }
+        .stat-card {
+            background: linear-gradient(155deg, rgba(17, 22, 32, 0.85), rgba(10, 13, 19, 0.92)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.09) !important;
+            border-radius: 18px !important;
+            transition: transform 0.25s ease, border-color 0.25s ease !important;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 210, 255, 0.38) !important;
+        }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -824,72 +967,74 @@
             </div>
         </section>
 
-        <!-- SECTION 3: BANNER NOVEDADES Y ANUNCIOS EN VIVO -->
-        <section class="novedades-live-banner">
-            <div class="novedades-live-left">
-                <span class="novedades-live-tag"><span class="novedades-live-tag-dot"></span> Canal Oficial · Transmisión en Vivo</span>
-                <h2 class="novedades-live-title">Novedades y Actualizaciones del Servidor</h2>
-                <p class="novedades-live-desc">Recibe parches de desarrollo, avances semanales del mapa de Colombia y anuncios directamente conectados con Discord.</p>
-            </div>
-            <a href="pages/actualizaciones.html" class="btn-novedades-action"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Ver Novedades en Vivo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </section>
-
-        <!-- ANUNCIOS PUBLICADOS DESDE EL PANEL ADMIN -->
-        <div id="publicAnnouncements" aria-live="polite"></div>
-
-        <!-- SECTION 4: RECRUITMENT BANNER INTERACTIVO -->
-        <section class="beta-recruitment-banner">
-            <div class="beta-banner-left">
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-                    <span class="beta-banner-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> Convocatoria Abierta</span>
-                    <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 12px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
-                        <span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
-                        <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers Inscritos</span>
-                    </span>
+        <!-- SECTION 3 + 4: BENTO SHOWCASE MODERNO -->
+        <section class="bento-showcase-grid">
+            <div class="bento-card bento-span-7" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(145deg, rgba(14,24,38,0.92), rgba(9,13,20,0.96));border-color:rgba(56,189,248,0.22);">
+                <div>
+                    <span class="novedades-live-tag"><span class="novedades-live-tag-dot"></span> Canal Oficial · Transmisión en Vivo</span>
+                    <h2 class="novedades-live-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.55rem;margin-top:10px;">Novedades y Actualizaciones del Servidor</h2>
+                    <p class="novedades-live-desc" style="margin-bottom:0;">Recibe parches de desarrollo, avances semanales del mapa de Colombia y anuncios directamente conectados con Discord.</p>
                 </div>
-                <h2 class="beta-banner-title">Conviértete en Beta Tester Oficial</h2>
-                <p class="beta-banner-desc">Accede a las versiones privadas de prueba, prueba nuevos vehículos antes que nadie y apoya el desarrollo.</p>
+                <div>
+                    <a href="pages/actualizaciones.html" class="btn-novedades-action"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Ver Novedades en Vivo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
             </div>
-            <a href="pages/betatester.html" class="btn-beta-action"><i class="fa-solid fa-fire" aria-hidden="true"></i> Solicitar Pase Tester <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </section>
 
-        <!-- SECTION 4: FEATURES & RECURSOS HUB -->
-        <section class="features-grid">
-            <div class="feature-box-card">
+            <div class="bento-card bento-span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(145deg, rgba(32,22,12,0.88), rgba(12,13,18,0.95));border-color:rgba(224,173,71,0.28);">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                        <span class="beta-banner-tag"><i class="fa-solid fa-gears" aria-hidden="true"></i> Convocatoria Abierta</span>
+                        <span id="indexBetaCountTag" style="font-size:0.75rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); padding:3px 10px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+                            <span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
+                            <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers</span>
+                        </span>
+                    </div>
+                    <h2 class="beta-banner-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;">Conviértete en Beta Tester Oficial</h2>
+                    <p class="beta-banner-desc" style="margin-bottom:0;">Accede a versiones privadas de prueba y prueba nuevos vehículos antes que nadie.</p>
+                </div>
+                <div>
+                    <a href="pages/betatester.html" class="btn-beta-action" style="width:100%;justify-content:center;box-sizing:border-box;"><i class="fa-solid fa-fire" aria-hidden="true"></i> Solicitar Pase Tester <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <!-- ANUNCIOS PUBLICADOS DESDE EL PANEL ADMIN -->
+            <div id="publicAnnouncements" aria-live="polite" style="grid-column:span 12;"></div>
+
+            <div class="bento-card bento-span-3">
                 <div class="feature-box-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Galería & Multimedia</h3>
-                <p class="feature-box-desc">Explora capturas exclusivas en alta definición, renders oficiales de vehículos y avances visuales de Nuestra Tierra.</p>
+                <p class="feature-box-desc">Explora capturas en alta definición, renders de vehículos y avances visuales.</p>
                 <a href="pages/imagenes.html" class="feature-box-link">Ver Galería <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <div class="feature-box-card">
+            <div class="bento-card bento-span-3">
                 <div class="feature-box-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Foro de la Comunidad</h3>
-                <p class="feature-box-desc">Crea temas, comparte capturas, propón ideas y conversa con otros jugadores de Nuestra Tierra.</p>
+                <p class="feature-box-desc">Crea temas, comparte capturas, propón ideas y conversa con otros jugadores.</p>
                 <a href="pages/foro.html" class="feature-box-link">Explorar Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <div class="feature-box-card">
+            <div class="bento-card bento-span-3">
                 <div class="feature-box-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Membresías & Donaciones</h3>
-                <p class="feature-box-desc">Apoya el desarrollo indie para acelerar las actualizaciones y obtén rangos y beneficios exclusivos.</p>
+                <p class="feature-box-desc">Apoya el desarrollo indie y obtén rangos y beneficios exclusivos.</p>
                 <a href="pages/donaciones.html" class="feature-box-link">Apoyar Proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <div class="feature-box-card">
+            <div class="bento-card bento-span-3">
                 <div class="feature-box-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Soporte & Comunidad</h3>
-                <p class="feature-box-desc">¿Tienes dudas o sugerencias? Abre un ticket de atención técnica o únete a nuestro Discord oficial.</p>
+                <p class="feature-box-desc">¿Tienes dudas o sugerencias? Abre un ticket técnico o entra al Discord oficial.</p>
                 <a href="pages/soporte.html" class="feature-box-link">Abrir Soporte <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
 
-        <!-- SECTION 5: TOP CONDUCTORES EN VIVO (CONEXIÃ“N SUPABASE) -->
-        <section id="live-drivers-section" style="margin-bottom: 3rem; background: rgba(20, 26, 38, 0.65); backdrop-filter: blur(20px); border: 1px solid rgba(0, 176, 255, 0.22); border-radius: 24px; padding: 2rem;">
+        <!-- SECTION 5: TOP CONDUCTORES EN VIVO (CONEXIÓN SUPABASE) -->
+        <section id="live-drivers-section" class="bento-card" style="margin-bottom: 2.5rem; padding: 2rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
                 <div>
-                    <div style="font-size:0.72rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px;">â— Conectado en Vivo con Nuestra Tierra</div>
-                    <h2 style="font-size:1.45rem; font-weight:900; color:#fff; margin:0;">ðŸ† Top 5 Conductores del Juego</h2>
+                    <div style="font-size:0.72rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px;">● Conectado en Vivo con Nuestra Tierra</div>
+                    <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:900; color:#fff; margin:0;">🏆 Top 5 Conductores del Juego</h2>
                 </div>
                 <a href="pages/perfil.html" class="feature-box-link">Ver Mi Progreso <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
@@ -899,14 +1044,23 @@
         </section>
 
         <!-- SECTION 6: EQUIPO DE TRABAJO -->
-        <section id="equipo-seccion" style="text-align: center; padding: 2.5rem 0;">
-            <div style="font-size: 0.72rem; font-weight: 800; color: #00b0ff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.6rem;">NUESTRO EQUIPO</div>
-            <h2 style="font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: #ffffff; margin: 0 0 1rem 0;">Conoce al Equipo de Panter Studio</h2>
+        <section id="equipo-seccion" class="bento-card" style="text-align: center; padding: 2.75rem 1.75rem;">
+            <div style="font-size: 0.72rem; font-weight: 800; color: #e0ad47; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.6rem;">NUESTRO EQUIPO</div>
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: #ffffff; margin: 0 0 1rem 0;">Conoce al Equipo de Panter Studio</h2>
             <p style="font-size: 0.98rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
                 Desarrolladores, modeladores 3D y moderadores dedicados a crear la mejor experiencia de simulación.
             </p>
-            <a href="pages/personal.html" class="btn-hero-secondary" style="border-color: rgba(0,176,255,0.4); color: var(--color-primary-light) !important;"><i class="fa-solid fa-users" aria-hidden="true"></i> Conocer al Personal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="pages/personal.html" class="btn-hero-secondary" style="border-color: rgba(224,173,71,0.45); color: #e0ad47 !important;"><i class="fa-solid fa-users" aria-hidden="true"></i> Conocer al Personal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </section>
+        <script>
+            document.querySelectorAll('.bento-card').forEach(function (card) {
+                card.addEventListener('pointermove', function (e) {
+                    var rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                });
+            });
+        </script>
 
     </main>
 
