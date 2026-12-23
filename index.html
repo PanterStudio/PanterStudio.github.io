@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="description" content="Panter Studio Game Dev â€” Hub oficial del estudio indie. Sigue el desarrollo de Nuestra Tierra Job Simulator, gana monedas en minijuegos y Ãºnete a la comunidad fundadora.">
+    <meta name="description" content="Panter Studio Game Dev â€” Hub oficial del estudio indie. Sigue el desarrollo de Nuestra Tierra Job Simulator, gana monedas en minijuegos y únete a la comunidad fundadora.">
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <title>Inicio â€” Panter Studio</title>
     <link rel="icon" href="recursos/PSGD.png" type="image/png">
@@ -359,7 +359,7 @@
             box-shadow: 0 12px 35px rgba(16, 185, 129, 0.55);
         }
 
-        /* FEATURES GRID (CARDS NEON EN 1 MISMA LÃNEA) */
+        /* FEATURES GRID (CARDS NEON EN 1 MISMA LÍNEA) */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -462,12 +462,62 @@
             .stats-counter-strip { grid-template-columns: 1fr !important; }
             .stat-card { padding: .8rem .6rem !important; }
         }
+
+        /* LIVE STUDIO TELEMETRY HUD */
+        .studio-live-hud {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 20px;
+            margin-bottom: 1.75rem;
+            background: rgba(15, 18, 24, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(199, 207, 217, 0.18);
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+        }
+        .studio-live-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .studio-live-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 12px #10b981;
+            animation: pulseDot 1.8s infinite;
+        }
+        .studio-live-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .studio-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(23, 27, 35, 0.9);
+            border: 1px solid rgba(199, 207, 217, 0.16);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .studio-live-pill strong {
+            color: #e0ad47;
+        }
     </style>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 </head>
 <body data-site-root="." data-theme="dark" class="dark-mode">
-    <!-- ACCESO OBLIGATORIO Â· LOGIN CON DISCORD -->
+    <!-- ACCESO OBLIGATORIO · LOGIN CON DISCORD -->
     <div id="psAuthGate" class="ps-auth-gate" role="dialog" aria-modal="true" aria-labelledby="psAuthGateTitle" aria-describedby="psAuthGateText">
         <div class="ps-auth-gate-backdrop" aria-hidden="true"></div>
         <div class="ps-auth-gate-card" data-gate-state="guest">
@@ -484,7 +534,7 @@
 
             <h1 id="psAuthGateTitle">Bienvenido a Panter Studio</h1>
             <p id="psAuthGateText" class="ps-auth-gate-text">
-                Para entrar al hub necesitas iniciar sesiÃ³n con Discord y pertenecer al servidor oficial
+                Para entrar al hub necesitas iniciar sesión con Discord y pertenecer al servidor oficial
                 <strong>Panter Studio Game Dev</strong>.
             </p>
 
@@ -503,12 +553,12 @@
             <div class="ps-auth-gate-actions">
                 <button type="button" id="psAuthGateLogin" class="ps-auth-gate-btn ps-auth-gate-btn-discord">
                     <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                    <span id="psAuthGateLoginLabel">Iniciar sesiÃ³n con Discord</span>
+                    <span id="psAuthGateLoginLabel">Iniciar sesión con Discord</span>
                 </button>
 
                 <button type="button" id="psAuthGateRetry" class="ps-auth-gate-btn ps-auth-gate-btn-ghost" hidden>
                     <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
-                    Reintentar verificaciÃ³n
+                    Reintentar verificación
                 </button>
 
                 <a id="psAuthGateInvite" class="ps-auth-gate-btn ps-auth-gate-btn-ghost" href="https://discord.gg/MukZeJmgky" target="_blank" rel="noopener noreferrer" hidden>
@@ -524,7 +574,7 @@
             <p id="psAuthGateStatus" class="ps-auth-gate-status" role="status" aria-live="polite"></p>
             <p class="ps-auth-gate-foot">Al continuar aceptas las normas de la comunidad de Panter Studio.</p>
             <noscript>
-                <p class="ps-auth-gate-status">Activa JavaScript para iniciar sesiÃ³n con Discord.</p>
+                <p class="ps-auth-gate-status">Activa JavaScript para iniciar sesión con Discord.</p>
             </noscript>
         </div>
     </div>
@@ -536,7 +586,7 @@
             try { hasSession = Boolean(localStorage.getItem('discord_user_session')); } catch (e) {}
             document.documentElement.classList.add('ps-auth-locked');
 
-            // Fallback: si index-auth-gate.js no llega a cargar, el botÃ³n de
+            // Fallback: si index-auth-gate.js no llega a cargar, el botón de
             // Discord sigue funcionando con la URL oficial de OAuth2.
             var loginBtn = document.getElementById('psAuthGateLogin');
             if (loginBtn) {
@@ -566,10 +616,10 @@
                 var status = document.getElementById('psAuthGateStatus');
                 if (status) status.textContent = 'Verificando tu acceso al servidorâ€¦';
                 window.setTimeout(function () {
-                    // Failsafe: si la verificaciÃ³n no llega a una decisiÃ³n,
-                    // liberar la portada. __psAuthGateReady sÃ³lo se marca en
-                    // unlock(), asÃ­ que aquÃ­ sigue siendo vÃ¡lido como seÃ±al de
-                    // "aÃºn no hay respuesta". Los estados guest/denied son
+                    // Failsafe: si la verificación no llega a una decisión,
+                    // liberar la portada. __psAuthGateReady sólo se marca en
+                    // unlock(), así que aquí sigue siendo válido como señal de
+                    // "aún no hay respuesta". Los estados guest/denied son
                     // definitivos y no se tocan.
                     var card = gate.querySelector('.ps-auth-gate-card');
                     var stillVerifying = card && card.getAttribute('data-gate-state') === 'verifying';
@@ -593,7 +643,7 @@
             <div style="text-align:center; margin-bottom:1.25rem;">
                 <img decoding="async" src="recursos/PSGD.png" alt="PS Game Dev Logo" style="height: 75px; width: auto; filter: drop-shadow(0 0 16px rgba(0, 210, 255, 0.5)); margin-bottom: 10px;" />
                 <h3 style="font-size: 1.3rem; letter-spacing: 1px; color:#fff; font-weight:800; margin:0 0 4px;">SOPORTE PS GAME DEV</h3>
-                <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y GestiÃ³n de Servicios</p>
+                <p style="font-size:0.85rem; color:var(--text-secondary,#94a3b8); margin:0;">Plataforma de Tickets y Gestión de Servicios</p>
             </div>
             <p id="authModalMessage" class="auth-modal-message" style="margin-bottom:1rem; text-align:center;"></p>
             <button type="button" id="discordAuthModalBtn" class="btn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:10px; background:#5865F2; color:#ffffff; border:none; box-shadow:0 4px 16px rgba(88,101,242,0.35); font-weight:700; padding:12px 20px; border-radius:10px; font-size:0.95rem; cursor:pointer;">
@@ -614,7 +664,7 @@
                 </div>
                 <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
                     <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
-                    Mantener la sesiÃ³n iniciada en este dispositivo
+                    Mantener la sesión iniciada en este dispositivo
                 </label>
                 <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px;">INICIAR SESIÃ“N <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </form>
@@ -629,7 +679,7 @@
         <div class="username-modal-overlay"></div>
         <div class="username-modal-card">
             <h3><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Elige tu nombre de jugador</h3>
-            <p class="username-modal-desc">Â¡Bienvenido! Es tu primer acceso. Elige un nombre Ãºnico.</p>
+            <p class="username-modal-desc">¡Bienvenido! Es tu primer acceso. Elige un nombre único.</p>
             <div class="username-input-row">
                 <input type="text" id="usernameInput" placeholder="TuNombreAqui" maxlength="24" autocomplete="off">
                 <button type="button" id="usernameRandomBtn" class="btn btn-ghost username-random-btn"><i class="fa-solid fa-dice" aria-hidden="true"></i></button>
@@ -667,7 +717,7 @@
             <a href="pages/soporte.html">Soporte</a>
         </div>
         <div class="nav-right"></div>
-        <button class="nav-hamburger" aria-label="MenÃº" aria-expanded="false">
+        <button class="nav-hamburger" aria-label="Menú" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         <nav class="nav-mobile-menu">
@@ -693,10 +743,10 @@
         <!-- SECTION 1: HERO DYNAMIC GLASS 3D -->
         <section class="index-hero-container">
             <div>
-                <span class="hero-badge-tag">Proyecto Destacado Â· En Desarrollo</span>
+                <span class="hero-badge-tag">Proyecto Destacado · En Desarrollo</span>
                 <h1 class="hero-main-title">Nuestra Tierra Job Simulator</h1>
                 <p class="hero-main-desc">
-                    Explora mapas realistas inspirados en LatinoamÃ©rica. Conduce camionetas, buses y camiones de carga pesada con fÃ­sicas autÃ©nticas en tu smartphone.
+                    Explora mapas realistas inspirados en Latinoamérica. Conduce camionetas, buses y camiones de carga pesada con físicas auténticas en tu smartphone.
                 </p>
                 <div class="hero-actions-row">
                     <a href="pages/nuestra-tierra.html" class="btn-hero-primary"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Conocer Juego <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -707,11 +757,52 @@
             <div class="hero-media-wrapper">
                 <img decoding="async" fetchpriority="high" width="1015" height="455" src="recursos/imagenes/garage.jpg" alt="Nuestra Tierra Simulator Garage" class="hero-media-img">
                 <div class="hero-media-overlay-badge">
-                    <span style="font-size: 0.8rem; font-weight: 700; color: #ffffff;"><i class="fa-solid fa-truck" aria-hidden="true"></i> SimulaciÃ³n MÃ³vil 3D</span>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 8px;">Lanzamiento Proximo</span>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #ffffff;"><i class="fa-solid fa-truck" aria-hidden="true"></i> Simulación Móvil 3D</span>
+                    <span style="font-size: 0.75rem; font-weight: 800; color: #ff8c00; background: rgba(255,140,0,0.2); padding: 2px 8px; border-radius: 8px;">Lanzamiento Próximo</span>
                 </div>
             </div>
         </section>
+
+        <!-- TELEMETRÍA EN VIVO DEL ESTUDIO (SSR/API VPS) -->
+        <section id="studioLiveBar" class="studio-live-hud" aria-label="Estado del servidor en vivo">
+            <div class="studio-live-left">
+                <span id="liveServerDot" class="studio-live-dot"></span>
+                <div>
+                    <div style="font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#e0ad47;">Telemetría del Servidor · En Vivo</div>
+                    <div id="liveServerStatusText" style="font-size:0.86rem;color:#cbd5e1;">Conectando con Nuestra Tierra 2.0...</div>
+                </div>
+            </div>
+            <div class="studio-live-pills">
+                <span class="studio-live-pill"><i class="fa-solid fa-users" style="color:#10b981;"></i> Jugadores activos: <strong id="liveOnlineCount">—</strong></span>
+                <span class="studio-live-pill"><i class="fa-solid fa-road" style="color:#38bdf8;"></i> Salas abiertas: <strong id="liveRoomsCount">—</strong></span>
+                <a href="pages/actualizaciones.html" class="studio-live-pill" style="text-decoration:none;border-color:rgba(224,173,71,0.45);color:#e0ad47;"><i class="fa-solid fa-bolt"></i> Ver Novedades</a>
+            </div>
+        </section>
+        <script>
+            (function () {
+                function refreshLiveStudio() {
+                    fetch('/api/live-studio', { cache: 'no-store' })
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (d) {
+                            if (!d || !d.ok) return;
+                            var dot = document.getElementById('liveServerDot');
+                            var st = document.getElementById('liveServerStatusText');
+                            var onl = document.getElementById('liveOnlineCount');
+                            var rms = document.getElementById('liveRoomsCount');
+                            if (dot) {
+                                dot.style.background = d.server_online ? '#10b981' : '#ef4444';
+                                dot.style.boxShadow = d.server_online ? '0 0 12px #10b981' : '0 0 12px #ef4444';
+                            }
+                            if (st) st.textContent = d.server_online ? 'Servidor Online · Señalización Activa' : 'Servidor en Mantenimiento';
+                            if (onl) onl.textContent = String(d.online_players ?? 0);
+                            if (rms) rms.textContent = String(d.active_rooms ?? 0);
+                        })
+                        .catch(function () {});
+                }
+                refreshLiveStudio();
+                setInterval(refreshLiveStudio, 15000);
+            })();
+        </script>
 
         <!-- SECTION 2: METRICS COUNTER STRIP -->
         <section class="stats-counter-strip">
@@ -721,11 +812,11 @@
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">100%</div>
-                <div class="stat-card-label">FÃ­sicas de Carga Realista</div>
+                <div class="stat-card-label">Físicas de Carga Realista</div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">4.9<i class="fa-solid fa-star" aria-hidden="true"></i></div>
-                <div class="stat-card-label">ValoraciÃ³n de Beta Testers</div>
+                <div class="stat-card-label">Valoración de Beta Testers</div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">2026</div>
@@ -736,7 +827,7 @@
         <!-- SECTION 3: BANNER NOVEDADES Y ANUNCIOS EN VIVO -->
         <section class="novedades-live-banner">
             <div class="novedades-live-left">
-                <span class="novedades-live-tag"><span class="novedades-live-tag-dot"></span> Canal Oficial Â· TransmisiÃ³n en Vivo</span>
+                <span class="novedades-live-tag"><span class="novedades-live-tag-dot"></span> Canal Oficial · Transmisión en Vivo</span>
                 <h2 class="novedades-live-title">Novedades y Actualizaciones del Servidor</h2>
                 <p class="novedades-live-desc">Recibe parches de desarrollo, avances semanales del mapa de Colombia y anuncios directamente conectados con Discord.</p>
             </div>
@@ -756,8 +847,8 @@
                         <span><strong id="indexBetaCountNum" style="color:#00f0ff;">29</strong> Testers Inscritos</span>
                     </span>
                 </div>
-                <h2 class="beta-banner-title">ConviÃ©rtete en Beta Tester Oficial</h2>
-                <p class="beta-banner-desc">Accede a las versiones privadas de prueba, prueba nuevos vehÃ­culos antes que nadie y apoya el desarrollo.</p>
+                <h2 class="beta-banner-title">Conviértete en Beta Tester Oficial</h2>
+                <p class="beta-banner-desc">Accede a las versiones privadas de prueba, prueba nuevos vehículos antes que nadie y apoya el desarrollo.</p>
             </div>
             <a href="pages/betatester.html" class="btn-beta-action"><i class="fa-solid fa-fire" aria-hidden="true"></i> Solicitar Pase Tester <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </section>
@@ -766,29 +857,29 @@
         <section class="features-grid">
             <div class="feature-box-card">
                 <div class="feature-box-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">GalerÃ­a & Multimedia</h3>
-                <p class="feature-box-desc">Explora capturas exclusivas en alta definiciÃ³n, renders oficiales de vehÃ­culos y avances visuales de Nuestra Tierra.</p>
-                <a href="pages/imagenes.html" class="feature-box-link">Ver GalerÃ­a <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <h3 class="feature-box-title">Galería & Multimedia</h3>
+                <p class="feature-box-desc">Explora capturas exclusivas en alta definición, renders oficiales de vehículos y avances visuales de Nuestra Tierra.</p>
+                <a href="pages/imagenes.html" class="feature-box-link">Ver Galería <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
             <div class="feature-box-card">
                 <div class="feature-box-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Foro de la Comunidad</h3>
-                <p class="feature-box-desc">Crea temas, comparte capturas, propÃ³n ideas y conversa con otros jugadores de Nuestra Tierra.</p>
+                <p class="feature-box-desc">Crea temas, comparte capturas, propón ideas y conversa con otros jugadores de Nuestra Tierra.</p>
                 <a href="pages/foro.html" class="feature-box-link">Explorar Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
             <div class="feature-box-card">
                 <div class="feature-box-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div>
-                <h3 class="feature-box-title">MembresÃ­as & Donaciones</h3>
-                <p class="feature-box-desc">Apoya el desarrollo indie para acelerar las actualizaciones y obtÃ©n rangos y beneficios exclusivos.</p>
+                <h3 class="feature-box-title">Membresías & Donaciones</h3>
+                <p class="feature-box-desc">Apoya el desarrollo indie para acelerar las actualizaciones y obtén rangos y beneficios exclusivos.</p>
                 <a href="pages/donaciones.html" class="feature-box-link">Apoyar Proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
             <div class="feature-box-card">
                 <div class="feature-box-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
                 <h3 class="feature-box-title">Soporte & Comunidad</h3>
-                <p class="feature-box-desc">Â¿Tienes dudas o sugerencias? Abre un ticket de atenciÃ³n tÃ©cnica o Ãºnete a nuestro Discord oficial.</p>
+                <p class="feature-box-desc">¿Tienes dudas o sugerencias? Abre un ticket de atención técnica o únete a nuestro Discord oficial.</p>
                 <a href="pages/soporte.html" class="feature-box-link">Abrir Soporte <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
@@ -812,7 +903,7 @@
             <div style="font-size: 0.72rem; font-weight: 800; color: #00b0ff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.6rem;">NUESTRO EQUIPO</div>
             <h2 style="font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: #ffffff; margin: 0 0 1rem 0;">Conoce al Equipo de Panter Studio</h2>
             <p style="font-size: 0.98rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
-                Desarrolladores, modeladores 3D y moderadores dedicados a crear la mejor experiencia de simulaciÃ³n.
+                Desarrolladores, modeladores 3D y moderadores dedicados a crear la mejor experiencia de simulación.
             </p>
             <a href="pages/personal.html" class="btn-hero-secondary" style="border-color: rgba(0,176,255,0.4); color: var(--color-primary-light) !important;"><i class="fa-solid fa-users" aria-hidden="true"></i> Conocer al Personal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </section>
@@ -843,9 +934,9 @@
         <p><i class="fa-regular fa-copyright" aria-hidden="true"></i> 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
         <div class="footer-links" style="margin-top:0.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
             <a href="pages/nuestra-tierra.html">Nuestra Tierra</a>
-            <a href="pages/privacidad.html">PolÃ­tica de Privacidad</a>
-            <a href="pages/eliminacion-datos.html">EliminaciÃ³n de Datos</a>
-            <a href="pages/terminos.html">TÃ©rminos de Uso</a>
+            <a href="pages/privacidad.html">Política de Privacidad</a>
+            <a href="pages/eliminacion-datos.html">Eliminación de Datos</a>
+            <a href="pages/terminos.html">Términos de Uso</a>
             <a href="pages/soporte.html">Soporte</a>
         </div>
     </footer>
@@ -883,10 +974,10 @@
                 list.sort((a, b) => (b.coins - a.coins) || (b.level - a.level));
                 const top5 = list.slice(0, 5);
                 if (top5.length === 0) {
-                    grid.innerHTML = '<div style="color:var(--text-secondary); font-size:0.9rem;">AÃºn no hay conductores sincronizados en Supabase.</div>';
+                    grid.innerHTML = '<div style="color:var(--text-secondary); font-size:0.9rem;">Aún no hay conductores sincronizados en Supabase.</div>';
                     return;
                 }
-                const medals = ['ðŸ¥‡', 'ðŸ¥ˆ', 'ðŸ¥‰', '4Â°', '5Â°'];
+                const medals = ['ðŸ¥‡', 'ðŸ¥ˆ', 'ðŸ¥‰', '4°', '5°'];
                 grid.innerHTML = top5.map((p, idx) => {
                     const safeName = String(p.name).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
                     const tag = p.numId > 0 ? `#${String(p.numId).padStart(4, '0')}` : `Nv.${p.level}`;
@@ -904,13 +995,13 @@
                 }).join('');
             } catch (e) {
                 console.warn('[Index] Error cargando Top Conductores:', e);
-                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo cargar el ranking en este momento. Intenta recargar la pÃ¡gina.</div>';
+                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo cargar el ranking en este momento. Intenta recargar la página.</div>';
             }
         }
         function showTimeoutMessage() {
             const grid = document.getElementById('liveTopDriversGrid');
             if (grid && /Cargando/i.test(grid.textContent || '')) {
-                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo conectar con Supabase. Verifica tu conexiÃ³n e intÃ©ntalo de nuevo.</div>';
+                grid.innerHTML = '<div style="color:#fca5a5; font-size:0.9rem;">No se pudo conectar con Supabase. Verifica tu conexión e inténtalo de nuevo.</div>';
             }
         }
         if (window.db && window.getDocs) {

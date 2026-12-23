@@ -90,11 +90,14 @@
                     timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short'
                 }) + ' UTC'
                 : '';
+            const bodyHtml = (window.PSBBCode && typeof window.PSBBCode.render === 'function')
+                ? window.PSBBCode.render(a.body || '')
+                : esc(a.body || '');
             return `
                 <article class="ann-banner-item type-${kind}">
                     <span class="ann-banner-badge">${esc(typeLabel(a.type))}</span>
                     <div class="ann-banner-title">${esc(a.title)}</div>
-                    <div class="ann-banner-body">${esc(a.body || '')}</div>
+                    <div class="ann-banner-body" style="white-space:normal;">${bodyHtml}</div>
                     <div class="ann-banner-meta">${esc(a.createdBy || 'Panter Studio')}${date ? ' · ' + esc(date) : ''}</div>
                 </article>`;
         }).join('');

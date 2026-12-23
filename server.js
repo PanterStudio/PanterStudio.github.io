@@ -116,6 +116,43 @@ wikiPages.forEach(page => {
   });
 });
 
+// Telemetría en vivo del servidor del juego (proxy local hacia nt-signaling)
+let _liveStudioCache = { ts: 0, data: null };
+app.get('/api/live-studio', async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const now = Date.now();
+  if (_liveStudioCache.data && now - _liveStudioCache.ts < 5000) {
+    return res.json(_liveStudioCache.data);
+  }
+  const fetchJson = async (url) => {
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), 1600);
+    try {
+      const r = await fetch(url, { signal: ac.signal });
+      return r.ok ? await r.json() : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(t);
+    }
+  };
+  const [roomsRes, presRes] = await Promise.all([
+    fetchJson('http://127.0.0.1:8080/rooms'),
+    fetchJson('http://127.0.0.1:8080/presence/online'),
+  ]);
+  const rooms = Array.isArray(roomsRes?.rooms) ? roomsRes.rooms : [];
+  const players = Array.isArray(presRes?.players) ? presRes.players : [];
+  const payload = {
+    ok: true,
+    server_online: Boolean(roomsRes || presRes),
+    online_players: players.length,
+    active_rooms: rooms.length,
+    updated_at: new Date().toISOString(),
+  };
+  _liveStudioCache = { ts: now, data: payload };
+  res.json(payload);
+});
+
 // Catch-all route fallback to index.html or 404
 app.use((req, res) => {
   const indexHtml = path.join(__dirname, 'index.html');

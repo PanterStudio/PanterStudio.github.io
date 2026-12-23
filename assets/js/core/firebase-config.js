@@ -1343,7 +1343,9 @@
 
             var badgeText = escHtml(notif.badge || 'COMUNICADO OFICIAL');
             var titleText = escHtml(notif.title || 'Anuncio de Panter Studio');
-            var msgText = escHtml(notif.message || '').replace(/\n/g, '<br>');
+            var msgText = (window.PSBBCode && typeof window.PSBBCode.render === 'function')
+                ? window.PSBBCode.render(notif.message || '')
+                : escHtml(notif.message || '').replace(/\n/g, '<br>');
             var imgHtml = '';
             if (notif.image_url && /^https?:\/\//i.test(notif.image_url)) {
                 imgHtml = '<div style="width:100%;max-height:320px;overflow:hidden;border-bottom:1px solid rgba(199,207,217,0.18);background:#090b0d;">' +

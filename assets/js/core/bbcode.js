@@ -71,6 +71,8 @@
         const stash = (html) => { blocks.push(html); return `\u0001B${blocks.length - 1}\u0001`; };
         const urlOk = (u) => Boolean(safeUrl(decodeEntities(u)));
 
+        s = s.replace(/```(?:[a-z0-9_-]+)?\r?\n?([\s\S]*?)```/gi, (m, c) =>
+            stash(`<pre class="ps-code"><code>${String(c).replace(/^\n/, '')}</code></pre>`));
         s = s.replace(/\[code\]([\s\S]*?)\[\/code\]/gi, (m, c) =>
             stash(`<pre class="ps-code"><code>${String(c).replace(/^\n/, '')}</code></pre>`));
         s = s.replace(/\[img\]([\s\S]*?)\[\/img\]/gi, (m, u) => {
@@ -117,6 +119,30 @@
         });
         s = s.replace(/\[font=([a-z0-9 ,'\-]+)\]([\s\S]*?)\[\/font\]/gi, (m, f, t) =>
             `<span style="font-family:${escAttr(f)},sans-serif">${t}</span>`);
+
+        // ── Markdown estilo Discord ──────────────────────────────────
+        s = s.replace(/`([^`\n]+)`/g, (m, c) =>
+            stash(`<code style="background:rgba(255,255,255,0.09);padding:2px 6px;border-radius:5px;font-family:monospace;font-size:0.9em;color:#f8fafc;">${c}</code>`));
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi, (m, label, u) => {
+            if (!urlOk(u)) return label;
+            return `<a href="${escAttr(decodeEntities(u))}" target="_blank" rel="noopener nofollow" style="color:#38bdf8;text-decoration:underline;">${label}</a>`;
+        });
+        s = s.replace(/^###\s+(.+)$/gm, '<h4 style="margin:10px 0 4px;font-size:1.05em;font-weight:800;color:#fff;">$1</h4>');
+        s = s.replace(/^##\s+(.+)$/gm, '<h3 style="margin:12px 0 6px;font-size:1.18em;font-weight:800;color:#fff;">$1</h3>');
+        s = s.replace(/^#\s+(.+)$/gm, '<h2 style="margin:14px 0 6px;font-size:1.32em;font-weight:900;color:#fff;">$1</h2>');
+        s = s.replace(/^&gt;\s+(.+)$/gm, '<blockquote style="margin:6px 0;padding:6px 12px;border-left:3px solid #e0ad47;background:rgba(224,173,71,0.08);border-radius:0 6px 6px 0;">$1</blockquote>');
+        s = s.replace(/\|\|([\s\S]+?)\|\|/g, (m, inner) => {
+            if (/^@(everyone|here)$/i.test(inner.trim())) {
+                return `<span style="display:inline-block;padding:1px 7px;border-radius:5px;background:rgba(88,101,242,0.25);color:#b9c2ff;font-weight:700;font-size:0.88em;">${inner.trim()}</span>`;
+            }
+            return `<span onclick="this.style.color='#f8fafc';this.style.background='rgba(255,255,255,0.12)'" title="Clic para revelar" style="cursor:pointer;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,0.16);color:transparent;transition:color 0.2s;">${inner}</span>`;
+        });
+        s = s.replace(/\*\*([\s\S]+?)\*\*/g, '<strong style="color:#ffffff;font-weight:800;">$1</strong>');
+        s = s.replace(/__([\s\S]+?)__/g, '<u>$1</u>');
+        s = s.replace(/~~([\s\S]+?)~~/g, '<s>$1</s>');
+        s = s.replace(/(^|[\s(>])\*([^*\n]+)\*(?=$|[\s.,!?;:)<])/g, '$1<em>$2</em>');
+        s = s.replace(/(^|[\s(>])_([^_\n]+)_(?=$|[\s.,!?;:)<])/g, '$1<em>$2</em>');
+        s = s.replace(/(^|\s)(@(?:everyone|here))\b/gi, '$1<span style="display:inline-block;padding:1px 7px;border-radius:5px;background:rgba(88,101,242,0.25);color:#b9c2ff;font-weight:700;font-size:0.88em;">$2</span>');
 
         s = s.replace(/\r\n/g, '\n').replace(/\n/g, '<br>');
         s = s.replace(/\u0001B(\d+)\u0001/g, (m, i) => blocks[Number(i)] || '');
