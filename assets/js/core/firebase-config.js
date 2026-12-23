@@ -1403,7 +1403,7 @@
 
         function checkNotifications() {
             if (!document.body) return;
-            var url = SUPABASE_URL + '/rest/v1/web_colecciones?coleccion=eq.notificaciones_globales&select=doc_id,datos,actualizado_en&order=actualizado_en.desc';
+            var url = SUPABASE_URL + '/rest/v1/web_colecciones?coleccion=eq.notificaciones_globales&select=*';
             fetch(url, {
                 headers: {
                     'apikey': SUPABASE_KEY,
@@ -1413,11 +1413,16 @@
                 return r.ok ? r.json() : [];
             }).then(function (rows) {
                 if (!Array.isArray(rows) || !rows.length) return;
+                rows.sort(function (a, b) {
+                    var da = (a && a.datos && a.datos.created_at) || a.actualizado_en || '';
+                    var db = (b && b.datos && b.datos.created_at) || b.actualizado_en || '';
+                    return String(db).localeCompare(String(da));
+                });
                 var dismissed = getDismissed();
                 for (var i = 0; i < rows.length; i++) {
                     var row = rows[i];
                     var d = row.datos || {};
-                    var id = d.id || row.doc_id;
+                    var id = d.id || row.id || row.documento_id || row.doc_id || '';
                     if (d.active === true && d.show_on_web !== false && dismissed.indexOf(id) === -1) {
                         showNotificationModal({
                             id: id,
