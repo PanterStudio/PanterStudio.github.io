@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nuestra Tierra Job Simulator — Panter Studio</title>
-    <meta name="description" content="Pagina oficial de Nuestra Tierra Job Simulator. Descubre el mundo abierto de conduccion, logistica y trabajo en moviles.">
+    <meta name="description" content="Nuestra Tierra Job Simulator (v0.0.11): simulador de trabajos latinoamericanos hecho en Colombia con Editor de Mapas 3D (.ntmap), multijugador 24/7, glorietas y cruces procedurales con tráfico IA para Android y PC.">
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/modules.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <script src="../assets/js/core/roles.js"></script>
     <script src="../assets/js/core/role-colors.js"></script>
     <script src="../assets/js/core/bbcode.js"></script>
@@ -18,333 +19,370 @@
     <style>
         :root {
             --nt-blue: #00b0ff;
+            --nt-sky: #38bdf8;
             --nt-green: #10b981;
+            --nt-amber: #fbbf24;
+            --nt-purple: #a855f7;
             --bg-dark: #0a0d14;
         }
-
         body {
             background-color: var(--bg-dark) !important;
-            background-image: 
-                radial-gradient(circle at 20% 10%, rgba(0, 176, 255, 0.09) 0%, transparent 50%),
-                radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.07) 0%, transparent 55%) !important;
+            background-image:
+                radial-gradient(circle at 18% 8%, rgba(0, 176, 255, 0.10) 0%, transparent 48%),
+                radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 52%) !important;
             background-attachment: fixed !important;
             color: #f0f4ff;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
         }
-
         .nt-wrap {
             max-width: 1180px;
             margin: 0 auto;
-            padding: 1.5rem 1.5rem 5rem 1.5rem;
+            padding: 1.5rem 1.25rem 3.5rem;
         }
-
-        /* HERO SHOWCASE IMPACTANTE */
-        .nt-showcase-hero {
-            position: relative;
-            background: linear-gradient(135deg, rgba(20, 26, 38, 0.8) 0%, rgba(15, 18, 26, 0.95) 100%);
-            backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(0, 176, 255, 0.25);
-            border-radius: 28px;
-            padding: 3.5rem 2.5rem;
-            margin-bottom: 3.5rem;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 50px rgba(0, 176, 255, 0.15);
+        /* HERO */
+        .nt-hero {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 3rem;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2.2rem;
             align-items: center;
+            background: linear-gradient(135deg, rgba(16, 22, 34, 0.88) 0%, rgba(10, 14, 22, 0.94) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 26px;
+            padding: 2.5rem;
+            box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+            margin-bottom: 2.4rem;
+            position: relative;
             overflow: hidden;
         }
-
-        .nt-showcase-hero::before {
+        .nt-hero::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, #0070ba, #00b0ff, #10b981);
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981, #a855f7);
         }
-
-        .nt-badge-tag {
+        .nt-eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 5px 14px;
-            background: rgba(0, 176, 255, 0.12);
-            border: 1px solid var(--nt-blue);
-            border-radius: 100px;
-            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            font-size: 0.74rem;
             font-weight: 800;
-            color: var(--nt-blue);
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
             margin-bottom: 1rem;
-            box-shadow: 0 0 15px rgba(0, 176, 255, 0.25);
         }
-
-        .nt-hero-h1 {
-            font-size: clamp(2.3rem, 5vw, 3.5rem);
-            font-weight: 900;
-            line-height: 1.08;
-            margin: 0 0 1.2rem 0;
-            background: linear-gradient(135deg, #ffffff 30%, #a5f3fc 100%);
+        .nt-hero h1 {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.06;
+            font-weight: 800;
+            margin: 0 0 1rem;
+            color: #fff;
+        }
+        .nt-hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
         }
-
-        .nt-hero-h1 span {
-            color: var(--nt-blue);
-            -webkit-text-fill-color: var(--nt-blue);
-        }
-
-        .nt-hero-p {
-            font-size: 1.08rem;
+        .nt-hero p {
             color: #cbd5e1;
+            font-size: 1rem;
             line-height: 1.65;
-            margin-bottom: 2rem;
+            margin: 0 0 1.4rem;
         }
-
-        .nt-actions-row {
+        .nt-chips {
             display: flex;
-            gap: 14px;
             flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.6rem;
         }
-
-        .btn-nt-glow {
-            padding: 14px 28px;
-            background: linear-gradient(135deg, #0070ba 0%, #00b0ff 100%);
-            color: #ffffff !important;
-            font-weight: 900;
-            font-size: 0.95rem;
-            border-radius: 14px;
-            text-decoration: none;
-            box-shadow: 0 8px 30px rgba(0, 176, 255, 0.35);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-nt-glow:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 40px rgba(0, 176, 255, 0.55);
-        }
-
-        .btn-nt-ghost {
-            padding: 14px 24px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff !important;
+        .nt-chip {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.76rem;
             font-weight: 700;
-            font-size: 0.95rem;
-            border-radius: 14px;
+            color: #e2e8f0;
+        }
+        .nt-chip i { color: #38bdf8; margin-right: 5px; }
+        .nt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .nt-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+            color: #06101b !important;
+            font-weight: 800;
+            font-size: 0.9rem;
             text-decoration: none;
-            transition: all 0.3s ease;
+            box-shadow: 0 10px 28px rgba(56,189,248,0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .btn-nt-ghost:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #ffffff;
-            transform: translateY(-3px);
+        .nt-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(56,189,248,0.45); }
+        .nt-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.16);
+            color: #f8fafc !important;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
-
-        /* Video Showcase Box */
-        .showcase-video-box {
+        .nt-btn-ghost:hover { background: rgba(255,255,255,0.11); transform: translateY(-2px); }
+        .nt-media-card {
             position: relative;
-            border-radius: 20px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            aspect-ratio: 16/9;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+            aspect-ratio: 16 / 10;
+            background: #060910;
         }
-
-        .showcase-video-box img {
+        .nt-media-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
-
-        .video-play-overlay {
+        .nt-play-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(10, 13, 20, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.3s;
+            background: linear-gradient(to top, rgba(4,8,16,0.7) 0%, transparent 60%);
         }
-
-        .showcase-video-box:hover .video-play-overlay {
-            background: rgba(10, 13, 20, 0.2);
-        }
-
-        .play-btn-circle {
-            width: 64px;
-            height: 64px;
+        .nt-play-btn {
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
-            background: var(--nt-blue);
-            color: #050507;
+            background: rgba(56,189,248,0.92);
+            color: #06101b !important;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 0 30px rgba(0, 176, 255, 0.6);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 1.35rem;
+            text-decoration: none;
+            box-shadow: 0 0 32px rgba(56,189,248,0.55);
+            transition: transform 0.2s ease;
+        }
+        .nt-play-btn:hover { transform: scale(1.08); }
+        .nt-media-caption {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(9,13,21,0.78);
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.14);
         }
 
-        .showcase-video-box:hover .play-btn-circle {
-            transform: scale(1.15);
-        }
-
-        /* Section Title */
-        .showcase-sec-title {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: #ffffff;
-            margin: 0 0 1.5rem 0;
+        /* SECTIONS */
+        .nt-sec-head {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2.6rem 0 1.2rem;
+        }
+        .nt-sec-head span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 4px;
+        }
+        .nt-sec-head h2 {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+            font-weight: 800;
+            margin: 0;
+            color: #fff;
         }
 
-        .showcase-sec-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        /* FEATURE CARDS TEASER (COMERCIAL) */
-        .showcase-features-grid {
+        /* 2x2 PILLARS */
+        .nt-pillars {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.75rem;
-            margin-bottom: 4rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.1rem;
         }
-
-        .showcase-card {
-            background: rgba(20, 26, 38, 0.65);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 22px;
-            padding: 2rem;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
+        .nt-card {
+            background: rgba(16, 22, 34, 0.78);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 20px;
+            padding: 1.5rem;
             display: flex;
             flex-direction: column;
+            gap: 0.65rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
-
-        .showcase-card:hover {
-            transform: translateY(-6px);
-            background: rgba(24, 32, 48, 0.85);
-            border-color: rgba(0, 176, 255, 0.4);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 176, 255, 0.15);
+        .nt-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56,189,248,0.4);
         }
-
-        .showcase-card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        .nt-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
         }
-
-        .showcase-card h3 {
-            font-size: 1.25rem;
+        .nt-card h3 {
+            margin: 0;
+            font-size: 1.12rem;
             font-weight: 800;
-            color: #ffffff;
-            margin: 0 0 0.6rem 0;
+            color: #fff;
         }
-
-        .showcase-card p {
-            font-size: 0.95rem;
+        .nt-card p {
+            margin: 0;
             color: #94a3b8;
-            line-height: 1.6;
-            margin: 0 0 1.5rem 0;
+            font-size: 0.92rem;
+            line-height: 1.58;
             flex: 1;
         }
-
-        .btn-wiki-link {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: var(--nt-blue);
-            text-decoration: none;
+        .nt-card-link {
+            margin-top: 6px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: gap 0.2s ease;
-        }
-
-        .showcase-card:hover .btn-wiki-link {
-            gap: 10px;
-        }
-
-        /* WIKI EXPLORER HUB DIRECTO */
-        .wiki-hub-section {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-            margin-bottom: 4rem;
-        }
-
-        .wiki-hub-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .wiki-hub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-
-        .wiki-mini-item {
-            background: rgba(10, 13, 20, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #38bdf8;
             text-decoration: none;
-            transition: all 0.25s ease;
+        }
+        .nt-card-link:hover { color: #7dd3fc; }
+
+        /* GALLERY STRIP */
+        .nt-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .nt-shot {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            aspect-ratio: 16 / 10;
+            background: #060910;
+            text-decoration: none;
+        }
+        .nt-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .nt-shot:hover img { transform: scale(1.05); }
+        .nt-shot-label {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 26px 14px 12px;
+            background: linear-gradient(to top, rgba(6,10,18,0.92), transparent);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .nt-shot-label small {
+            display: block;
+            font-weight: 500;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        /* COMMUNITY HUB 3x2 */
+        .nt-hub {
+            margin-top: 2.6rem;
+            background: rgba(14, 20, 32, 0.82);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 22px;
+            padding: 1.7rem;
+        }
+        .nt-hub-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-top: 1.1rem;
+        }
+        .nt-hub-item {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.08);
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
         }
-
-        .wiki-mini-item:hover {
-            background: rgba(20, 26, 38, 0.85);
-            border-color: #10b981;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        .nt-hub-item:hover {
+            background: rgba(56,189,248,0.08);
+            border-color: rgba(56,189,248,0.35);
+            transform: translateY(-2px);
         }
-
-        .wiki-mini-icon { font-size: 1.8rem; }
-        .wiki-mini-title { font-size: 0.95rem; font-weight: 800; color: #ffffff; }
-        .wiki-mini-sub { font-size: 0.75rem; color: #94a3b8; }
+        .nt-hub-item i {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56,189,248,0.12);
+            color: #38bdf8;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .nt-hub-title { color: #fff; font-size: 0.92rem; font-weight: 800; }
+        .nt-hub-sub { color: #94a3b8; font-size: 0.76rem; }
 
         @media (max-width: 900px) {
-            .nt-showcase-hero {
-                grid-template-columns: 1fr;
-                padding: 2rem 1.5rem;
-            }
+            .nt-hero { grid-template-columns: 1fr; padding: 1.7rem; }
+            .nt-gallery { grid-template-columns: 1fr 1fr; }
+            .nt-hub-grid { grid-template-columns: 1fr 1fr; }
         }
-        @media (max-width: 480px) {
-            /* minmax(320px, 1fr) desbordaba en pantallas de 320px. */
-            .showcase-features-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-            .showcase-card { padding: 1.25rem; }
-            .wiki-hub-section { padding: 1.25rem; }
-            .wiki-hub-grid { grid-template-columns: minmax(0, 1fr); }
+        @media (max-width: 640px) {
+            .nt-wrap { padding: 1rem 0.95rem 2.8rem; }
+            .nt-hero { padding: 1.35rem; border-radius: 20px; }
+            .nt-actions a { width: 100%; justify-content: center; }
+            .nt-pillars,
+            .nt-gallery,
+            .nt-hub-grid { grid-template-columns: 1fr; }
+            .nt-hub { padding: 1.25rem; }
         }
     </style>
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 </head>
 <body data-site-root=".." data-theme="dark" class="dark-mode">
     <div id="tsparticles"></div>
-    
-    <!-- NAV -->
+
+    <!-- NAV UNIFICADO -->
     <nav>
         <div class="nav-left">
             <a href="../index.html" class="nav-logo">
@@ -391,131 +429,136 @@
         </nav>
     </nav>
 
-    <!-- MAIN CONTENT -->
     <main class="nt-wrap">
-
-        <!-- HERO SHOWCASE DEL JUEGO -->
-        <section class="nt-showcase-hero">
+        <!-- HERO ACTUALIZADO -->
+        <section class="nt-hero">
             <div>
-                <span class="nt-badge-tag"><i class="fa-solid fa-tractor" aria-hidden="true"></i> Simulador de Trabajos &amp; Conducción</span>
-                <h1 class="nt-hero-h1">Nuestra Tierra <span>Job Simulator</span></h1>
-                <p class="nt-hero-p">
-                    Simulador de trabajos desarrollado en Colombia por colombianos. Vive oficios inspirados en trabajos latinoamericanos y crea el mapa que desees con nuestro Editor de Mapas 3D en Android y PC.
+                <span class="nt-eyebrow"><i class="fa-solid fa-circle-dot"></i> v0.0.11 · Android &amp; PC · Hecho en Colombia</span>
+                <h1>Nuestra Tierra <span>Job Simulator</span></h1>
+                <p>
+                    Simulador de trabajos latinoamericanos desarrollado en Colombia por Panter Studio. Conduce tractocamiones, crea ciudades enteras con el <strong>Editor de Mapas 3D (.ntmap)</strong> y juega en nuestro <strong>servidor multijugador 24/7</strong>.
                 </p>
-
-                <div class="nt-actions-row">
-                    <a href="betatester.html" class="btn-nt-glow"><i class="fa-solid fa-fire" aria-hidden="true"></i> Solicitar Pase Beta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="actualizaciones.html" class="btn-nt-ghost"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Ver Novedades en Vivo</a>
-                    <a href="foro.html" class="btn-nt-ghost"><i class="fa-solid fa-comments" aria-hidden="true"></i> Foro de la Comunidad</a>
+                <div class="nt-chips">
+                    <span class="nt-chip"><i class="fa-solid fa-cubes"></i>Editor 3D .ntmap</span>
+                    <span class="nt-chip"><i class="fa-solid fa-server"></i>Servidor 24/7</span>
+                    <span class="nt-chip"><i class="fa-solid fa-traffic-light"></i>Tráfico IA &amp; Cruces</span>
+                    <span class="nt-chip"><i class="fa-solid fa-id-card"></i>Licencias C1 · C2 · C3</span>
+                    <span class="nt-chip"><i class="fa-solid fa-headset"></i>Soporte en Vivo</span>
+                </div>
+                <div class="nt-actions">
+                    <a href="betatester.html" class="nt-btn-primary"><i class="fa-solid fa-fire"></i> Solicitar Pase Beta</a>
+                    <a href="actualizaciones.html" class="nt-btn-ghost"><i class="fa-solid fa-satellite-dish"></i> Ver Novedades</a>
+                    <a href="soporte.html" class="nt-btn-ghost"><i class="fa-solid fa-ticket"></i> Soporte</a>
                 </div>
             </div>
 
-            <!-- TEASER MEDIA -->
-            <div class="showcase-video-box">
-                <img loading="lazy" decoding="async" src="../recursos/imagenes/1.jpg" alt="Nuestra Tierra Teaser">
-                <div class="video-play-overlay">
-                    <a href="videos.html" class="play-btn-circle" title="Ver Gameplay y Trailers"><i class="fa-solid fa-play" aria-hidden="true"></i></a>
+            <div class="nt-media-card">
+                <img src="../recursos/imagenes/hero_banner.jpg" alt="Nuestra Tierra Job Simulator gameplay" loading="eager">
+                <div class="nt-play-overlay">
+                    <a href="videos.html" class="nt-play-btn" title="Ver videos y gameplay" aria-label="Ver videos y gameplay"><i class="fa-solid fa-play"></i></a>
                 </div>
+                <span class="nt-media-caption"><i class="fa-solid fa-gamepad" style="color:#38bdf8;margin-right:5px;"></i>Captura real en motor Godot</span>
             </div>
         </section>
 
-        <!-- PILARES DEL JUEGO (TEASERS COMERCIALES CONECTADOS A LA WIKI) -->
-        <h2 class="showcase-sec-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Características Destacadas del Simulador</h2>
-
-        <div class="showcase-features-grid">
-            <div class="showcase-card">
-                <div class="showcase-card-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
-                <h3>Mapa Inspirado en Colombia</h3>
-                <p>Recorre un mundo abierto lleno de detalles colombianos con terminales intermunicipales, avenidas urbanas, zonas de trabajo y carreteras de montaña.</p>
-                <a href="foro.html" class="btn-wiki-link">Hablar de Rutas en el Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="showcase-card">
-                <div class="showcase-card-icon"><i class="fa-solid fa-truck" aria-hidden="true"></i></div>
-                <h3>Vehículos Realistas &amp; Físicas</h3>
-                <p>Camiones mulas de 2 y 3 ejes, autobuses intermunicipales y furgonetas de reparto con físicas de conducción y maniobrabilidad avanzadas.</p>
-                <a href="foro.html" class="btn-wiki-link">Compartir Vehículos en el Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="showcase-card">
-                <div class="showcase-card-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div>
-                <h3>Trabajos Enfocados en Conducción</h3>
-                <p>Completa empleos de conducción, traslada pasajeros y realiza repartos de carga para progresar y desbloquear nuevos vehículos.</p>
-                <a href="foro.html" class="btn-wiki-link">Hablar de Empleos en el Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <!-- 4 PILARES REALES ACTUALES -->
+        <div class="nt-sec-head">
+            <div>
+                <span>Qué incluye hoy</span>
+                <h2>Sistemas principales del juego</h2>
             </div>
         </div>
 
-        <!-- COMUNIDAD / FORO (reemplaza el antiguo explorador de guías) -->
-        <section class="wiki-hub-section">
-            <div class="wiki-hub-header">
-                <div>
-                    <span style="font-size: 0.72rem; font-weight: 800; color: #10b981; text-transform: uppercase; letter-spacing: 1.2px;">Comunidad Oficial</span>
-                    <h2 style="font-size: 1.6rem; font-weight: 900; color: #ffffff; margin: 0.2rem 0 0 0;">Foro de Nuestra Tierra</h2>
-                </div>
-                <a href="foro.html" style="padding: 12px 24px; background: #10b981; color: #050507; font-weight: 900; border-radius: 12px; text-decoration: none; font-size: 0.88rem; text-transform: uppercase;">
-                    Entrar al Foro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
+        <section class="nt-pillars">
+            <article class="nt-card">
+                <div class="nt-card-icon" style="background:rgba(56,189,248,0.14);color:#38bdf8;"><i class="fa-solid fa-road"></i></div>
+                <h3>Editor de Mapas 3D Procedural (.ntmap)</h3>
+                <p>Construye mapas desde cero con carreteras curvas, puentes con pilares, <strong>glorietas y cruces procedurales</strong> con señalización colombiana (PARE, Ceda el Paso, semáforos funcionales), aceras, escultura de terreno, biomas, tráfico IA y edición colaborativa en tiempo real.</p>
+                <a href="actualizaciones.html" class="nt-card-link">Ver últimas mejoras del editor <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="nt-card">
+                <div class="nt-card-icon" style="background:rgba(251,191,36,0.14);color:#fbbf24;"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Oficios Latinoamericanos y Licencias</h3>
+                <p>Trabajos inspirados en la vida real: transporte de carga pesada y maniobras en muelles, buses intermunicipales, mensajería/repartos, asistencia con grúa y sistema de progresión con licencias <strong>C1, C2 y C3</strong>.</p>
+                <a href="foro.html" class="nt-card-link">Comentar rutas y trabajos en el Foro <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="nt-card">
+                <div class="nt-card-icon" style="background:rgba(16,185,129,0.14);color:#34d399;"><i class="fa-solid fa-globe"></i></div>
+                <h3>Multijugador 24/7 &amp; Convoyes</h3>
+                <p>Servidor dedicado activo las 24 horas y salas P2P WebRTC para conducir en convoy con amigos, chat integrado en sala y carga directa de mapas comunitarios.</p>
+                <a href="betatester.html" class="nt-card-link">Únete a las pruebas multijugador <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="nt-card">
+                <div class="nt-card-icon" style="background:rgba(168,85,247,0.14);color:#c084fc;"><i class="fa-solid fa-truck-moving"></i></div>
+                <h3>Vehículos, Taller y Personalización</h3>
+                <p>Tractocamiones (como T800), camiones rígidos, buses y furgonetas con taller modular: pintura por zonas, volantes personalizados, neumáticos, accesorios y sincronización en la nube.</p>
+                <a href="imagenes.html" class="nt-card-link">Explorar galería del juego <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+        </section>
+
+        <!-- CAPTURAS REALES -->
+        <div class="nt-sec-head">
+            <div>
+                <span>Dentro del juego</span>
+                <h2>Capturas recientes</h2>
             </div>
+            <a href="imagenes.html" class="nt-card-link">Ver toda la galería <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
 
-            <div class="wiki-hub-grid">
-                <a href="foro.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Dudas y respuestas</div>
-                        <div class="wiki-mini-sub">Pregunta a la comunidad</div>
-                    </div>
+        <section class="nt-gallery">
+            <a href="imagenes.html" class="nt-shot">
+                <img src="../recursos/imagenes/kenworth_muelle.png" alt="Tractocamión en muelle de carga" loading="lazy">
+                <div class="nt-shot-label">Carga pesada y muelles<small>Maniobras de reversa y acoplamiento</small></div>
+            </a>
+            <a href="imagenes.html" class="nt-shot">
+                <img src="../recursos/imagenes/mapa1.jpg" alt="Mapa abierto y carreteras" loading="lazy">
+                <div class="nt-shot-label">Mundo abierto y .ntmap<small>Carreteras, cruces y tráfico IA</small></div>
+            </a>
+            <a href="imagenes.html" class="nt-shot">
+                <img src="../recursos/imagenes/garage.jpg" alt="Garaje y personalización" loading="lazy">
+                <div class="nt-shot-label">Garaje y taller modular<small>Pintura, volantes y accesorios</small></div>
+            </a>
+        </section>
+
+        <!-- ACCESOS RÁPIDOS (3x2 equilibrado y con destinos reales) -->
+        <section class="nt-hub">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;">
+                <div>
+                    <span style="font-size:0.72rem;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.12em;">Ecosistema Panter Studio</span>
+                    <h2 style="font-family:'Space Grotesk','Inter',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin:2px 0 0;">Comunidad, novedades y ayuda</h2>
+                </div>
+                <a href="foro.html" class="nt-btn-primary" style="padding:10px 18px;font-size:0.85rem;">Entrar al Foro <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="nt-hub-grid">
+                <a href="foro.html" class="nt-hub-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <div><div class="nt-hub-title">Foro oficial</div><div class="nt-hub-sub">Rutas, mapas y sugerencias</div></div>
                 </a>
-
-                <a href="foro.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Sugerencias</div>
-                        <div class="wiki-mini-sub">Ideas para el juego</div>
-                    </div>
+                <a href="actualizaciones.html" class="nt-hub-item">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <div><div class="nt-hub-title">Actualizaciones</div><div class="nt-hub-sub">Notas y parches en vivo</div></div>
                 </a>
-
-                <a href="foro.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Capturas y vídeos</div>
-                        <div class="wiki-mini-sub">Muestra tu progreso</div>
-                    </div>
+                <a href="soporte.html" class="nt-hub-item">
+                    <i class="fa-solid fa-headset"></i>
+                    <div><div class="nt-hub-title">Soporte y tickets</div><div class="nt-hub-sub">Atención en tiempo real</div></div>
                 </a>
-
-                <a href="actualizaciones.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Novedades</div>
-                        <div class="wiki-mini-sub">Anuncios del desarrollo</div>
-                    </div>
+                <a href="imagenes.html" class="nt-hub-item">
+                    <i class="fa-solid fa-images"></i>
+                    <div><div class="nt-hub-title">Galería oficial</div><div class="nt-hub-sub">Capturas del desarrollo</div></div>
                 </a>
-
-                <a href="soporte.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Soporte y tickets</div>
-                        <div class="wiki-mini-sub">Atención directa del equipo</div>
-                    </div>
+                <a href="videos.html" class="nt-hub-item">
+                    <i class="fa-solid fa-film"></i>
+                    <div><div class="nt-hub-title">Videos y trailers</div><div class="nt-hub-sub">Gameplay y avances</div></div>
                 </a>
-
-                <a href="imagenes.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Galería oficial</div>
-                        <div class="wiki-mini-sub">Capturas del juego</div>
-                    </div>
-                </a>
-
-                <a href="betatester.html" class="wiki-mini-item">
-                    <span class="wiki-mini-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-                    <div>
-                        <div class="wiki-mini-title">Beta Testers</div>
-                        <div class="wiki-mini-sub">Solicita acceso anticipado</div>
-                    </div>
+                <a href="betatester.html" class="nt-hub-item">
+                    <i class="fa-solid fa-flask"></i>
+                    <div><div class="nt-hub-title">Beta Testers</div><div class="nt-hub-sub">Solicita acceso anticipado</div></div>
                 </a>
             </div>
         </section>
-
     </main>
 
     <footer>
