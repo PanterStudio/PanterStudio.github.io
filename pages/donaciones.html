@@ -343,38 +343,23 @@
         </div>
 
         <div class="donation-center">
-            <!-- Pasarela principal: Wompi (Nequi / Bre-B / PSE / Tarjeta) -->
+            <!-- Pasarela principal: Wompi (aporte libre — Nequi / Bre-B / PSE / Tarjeta) -->
             <div style="margin-bottom:1.4rem;padding:1.5rem;border-radius:20px;background:linear-gradient(135deg,rgba(14,165,233,0.12) 0%,rgba(16,185,129,0.08) 100%);border:1px solid rgba(56,189,248,0.38);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;">
                 <div style="flex:1;min-width:240px;">
                     <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#34d399;font-size:0.72rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">
                         <i class="fa-solid fa-bolt"></i> Pago directo en Colombia · Wompi
                     </span>
-                    <h2 style="margin:0 0 6px;font-size:1.35rem;font-weight:800;color:#fff;">Elige tu aporte y paga en 1 clic</h2>
-                    <p style="margin:0;color:#cbd5e1;font-size:0.86rem;line-height:1.5;">
-                        Acepta <strong>Nequi, Bre-B, PSE, Bancolombia y tarjetas</strong> de forma segura.
+                    <h2 style="margin:0 0 6px;font-size:1.35rem;font-weight:800;color:#fff;">Apoya con el valor que desees</h2>
+                    <p style="margin:0;color:#cbd5e1;font-size:0.88rem;line-height:1.5;">
+                        Paga de forma segura con <strong>Nequi, Bre-B, PSE, Bancolombia y tarjetas</strong> (aporte sugerido desde <strong>$10.000 COP</strong>).
                     </p>
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
-                        <button type="button" class="copy-btn wompi-preset" data-amount="10000" style="padding:5px 11px;">$10.000</button>
-                        <button type="button" class="copy-btn wompi-preset" data-amount="15000" style="padding:5px 11px;">$15.000</button>
-                        <button type="button" class="copy-btn wompi-preset" data-amount="20000" style="padding:5px 11px;">$20.000</button>
-                        <button type="button" class="copy-btn wompi-preset" data-amount="30000" style="padding:5px 11px;">$30.000</button>
-                        <button type="button" class="copy-btn wompi-preset" data-amount="50000" style="padding:5px 11px;">$50.000</button>
-                    </div>
                 </div>
 
-                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:250px;">
-                    <div style="display:flex;align-items:center;gap:12px;background:rgba(9,13,21,0.85);border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:8px 12px;width:100%;justify-content:space-between;">
-                        <button type="button" id="wompiMinusBtn" aria-label="Reducir 5.000" style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#fff;font-size:1.3rem;font-weight:800;cursor:pointer;">−</button>
-                        <div style="text-align:center;">
-                            <div id="wompiAmountDisplay" style="font-size:1.45rem;font-weight:900;color:#7dd3fc;line-height:1.1;">$10.000</div>
-                            <div style="font-size:0.68rem;color:#94a3b8;font-weight:700;letter-spacing:0.06em;">COP (MÍN $10K · MÁX $50K)</div>
-                        </div>
-                        <button type="button" id="wompiPlusBtn" aria-label="Aumentar 5.000" style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.18);color:#7dd3fc;font-size:1.3rem;font-weight:800;cursor:pointer;">+</button>
-                    </div>
-                    <a id="wompiPayBtn" href="https://checkout.wompi.co/l/VPOS_SlLSqg" target="_blank" rel="noopener noreferrer" class="method-btn" style="width:100%;text-align:center;text-decoration:none;padding:12px 18px;font-size:0.92rem;font-weight:800;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06101b;">
-                        <i class="fa-solid fa-lock"></i> Pagar $10.000 en Wompi
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:220px;">
+                    <a href="https://checkout.wompi.co/l/VPOS_SlLSqg" target="_blank" rel="noopener noreferrer" class="method-btn" style="width:100%;text-align:center;text-decoration:none;padding:14px 24px;font-size:0.95rem;font-weight:800;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06101b;">
+                        <i class="fa-solid fa-lock"></i> Apoyar por Wompi
                     </a>
-                    <div style="font-size:0.72rem;color:#94a3b8;text-align:center;">Al abrir Wompi confirma el mismo monto seleccionado.</div>
+                    <span style="font-size:0.72rem;color:#94a3b8;">Elige el monto directo en la pasarela</span>
                 </div>
             </div>
 
@@ -472,47 +457,6 @@
                     }
                 }
             }
-
-            (function () {
-                const WOMPI_BASE = 'https://checkout.wompi.co/l/VPOS_SlLSqg';
-                const STEP = 5000, MIN = 10000, MAX = 50000;
-                let amount = 10000;
-                const disp = document.getElementById('wompiAmountDisplay');
-                const btnPay = document.getElementById('wompiPayBtn');
-                const btnMinus = document.getElementById('wompiMinusBtn');
-                const btnPlus = document.getElementById('wompiPlusBtn');
-                const fmt = (n) => '$' + Number(n).toLocaleString('es-CO');
-                function render() {
-                    if (disp) disp.textContent = fmt(amount);
-                    if (btnMinus) {
-                        btnMinus.disabled = amount <= MIN;
-                        btnMinus.style.opacity = amount <= MIN ? '0.4' : '1';
-                    }
-                    if (btnPlus) {
-                        btnPlus.disabled = amount >= MAX;
-                        btnPlus.style.opacity = amount >= MAX ? '0.4' : '1';
-                    }
-                    if (btnPay) {
-                        btnPay.innerHTML = '<i class="fa-solid fa-lock"></i> Pagar ' + fmt(amount) + ' en Wompi';
-                        btnPay.href = WOMPI_BASE;
-                    }
-                    document.querySelectorAll('.wompi-preset').forEach((b) => {
-                        const active = Number(b.getAttribute('data-amount')) === amount;
-                        b.style.background = active ? '#0ea5e9' : '';
-                        b.style.color = active ? '#fff' : '';
-                        b.style.borderColor = active ? '#38bdf8' : '';
-                    });
-                }
-                if (btnMinus) btnMinus.addEventListener('click', () => { amount = Math.max(MIN, amount - STEP); render(); });
-                if (btnPlus) btnPlus.addEventListener('click', () => { amount = Math.min(MAX, amount + STEP); render(); });
-                document.querySelectorAll('.wompi-preset').forEach((b) => {
-                    b.addEventListener('click', () => {
-                        amount = Math.min(MAX, Math.max(MIN, Number(b.getAttribute('data-amount')) || 10000));
-                        render();
-                    });
-                });
-                render();
-            })();
 
             function copyToClipboard(text, btnElement) {
                 navigator.clipboard.writeText(text).then(() => {
