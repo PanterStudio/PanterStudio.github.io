@@ -2467,7 +2467,7 @@ function preventScroll(side, isOpen) {
         if (!nav) return;
 
         const middle = nav.querySelector('.nav-middle');
-        if (middle && !document.getElementById('navForoLink')) {
+        if (middle && !document.getElementById('navForoLink') && !middle.querySelector('a[href*="foro.html"]')) {
             const link = document.createElement('a');
             link.href = href;
             link.id = 'navForoLink';
@@ -2480,7 +2480,7 @@ function preventScroll(side, isOpen) {
 
         const mobile = nav.querySelector('.nav-mobile-menu')
             || document.querySelector('.nav-mobile-menu');
-        if (mobile && !document.getElementById('navForoMobileLink')) {
+        if (mobile && !document.getElementById('navForoMobileLink') && !mobile.querySelector('a[href*="foro.html"]')) {
             const link = document.createElement('a');
             link.href = href;
             link.id = 'navForoMobileLink';

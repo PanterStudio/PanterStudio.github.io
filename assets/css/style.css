@@ -3777,11 +3777,16 @@ nav > .nav-right { min-width: 0; }
    deslizamiento y capa oscura detrás)
    ======================================== */
 @media (max-width: 1100px) {
-  /* Sin backdrop-filter el drawer puede ser fixed respecto al viewport. */
+  /* Evita que backdrop-filter/transform/filter/overflow atrapen position: fixed del drawer */
   nav:not(.nav-mobile-menu) {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(11,14,20,0.96);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    overflow: visible !important;
+    background: rgba(11,14,20,0.97) !important;
     border-color: rgba(0,176,255,0.25);
   }
   /* script.js ajusta el z-index según el nav de cada página (Perfil usa 799). */
@@ -3789,44 +3794,52 @@ nav > .nav-right { min-width: 0; }
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
-    z-index: 998;
+    background: rgba(0,0,0,0.62);
+    z-index: 1150;
   }
   .nav-mobile-overlay.open { display: block; }
 
   nav > .nav-mobile-menu {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: auto;
-  width: 280px;
-  max-width: 82vw;
-  height: auto;
-  max-height: none;
-  margin: 0;
-  padding: 1.5rem 1.2rem;
-  box-sizing: border-box;
-  border: 1px solid rgba(0,176,255,0.18);
-  border-left: none;
-  border-radius: 0 20px 20px 0;
-  background: #0b0e14;
-  box-shadow: none;
-  align-items: stretch;
-  flex-wrap: nowrap;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  transform: translateX(-105%);
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
-  animation: none;
-  z-index: 1100;
-}
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 280px !important;
+    max-width: 84vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 1.5rem 1.15rem 2.2rem !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(0,176,255,0.22) !important;
+    border-left: none !important;
+    border-radius: 0 20px 20px 0 !important;
+    background: #0b0e14 !important;
+    box-shadow: none;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), visibility 0.28s, box-shadow 0.28s ease;
+    animation: none !important;
+    z-index: 1200 !important;
+  }
   nav.nav-open > .nav-mobile-menu {
-    display: flex;
-    transform: translateX(0);
-    box-shadow: 8px 0 40px rgba(0,0,0,0.6);
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+    box-shadow: 10px 0 44px rgba(0,0,0,0.72) !important;
   }
 }
 

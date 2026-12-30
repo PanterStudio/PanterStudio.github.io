@@ -857,18 +857,21 @@
         .sp-tab-panel,
         .sp-card { min-width: 0; }
         .soporte-shell .soporte-tabs {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            /* Centrar una fila más ancha que el contenedor deja la primera
-               pestaña fuera del área visible (left negativo). */
-            justify-content: flex-start;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+            overflow-x: visible !important;
+            justify-content: stretch !important;
         }
         .soporte-shell .soporte-tabs::-webkit-scrollbar { display: none; }
         .soporte-shell .sp-tab {
-            flex: 0 0 auto;
-            min-width: max-content;
-            padding: .5rem .7rem;
+            flex: 1 1 calc(50% - 6px) !important;
+            min-width: 0 !important;
+            width: auto !important;
+            padding: .6rem .5rem !important;
+            text-align: center !important;
+            justify-content: center !important;
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
