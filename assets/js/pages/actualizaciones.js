@@ -97,7 +97,7 @@
             return;
         }
 
-        listEl.innerHTML = filtered.map((u) => {
+        listEl.innerHTML = filtered.map((u, idx) => {
             const rawBody = u.body || u.content || '';
             const hasMd = /(^|\n)\s*(?:#{2,3}\s+|>\s+|[•\-*]\s+)|\*\*[^*]+\*\*/.test(rawBody);
             const bodyHtml = hasMd
@@ -107,27 +107,50 @@
                     : esc(rawBody).replace(/\n/g, '<br>'));
             const img = String(u.image_url || '').trim();
             const dateStr = formatDate(u.created_iso || u.created_at || u.fecha);
+            const expanded = idx === 0;
+            const bodyId = `upd-body-${esc(u.id || idx)}`;
             return `
-                <article class="card" style="margin-bottom:20px;overflow:hidden;padding:0;">
-                    ${img && /^https?:\/\//i.test(img) ? `
-                        <div style="width:100%;max-height:320px;overflow:hidden;border-bottom:1px solid rgba(0,210,255,0.16);background:#04070d;">
-                            <img src="${esc(img)}" alt="${esc(u.title)}" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;display:block;">
-                        </div>` : ''}
-                    <div style="padding:24px 26px;">
-                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+                <article class="card" style="margin-bottom:16px;overflow:hidden;padding:0;">
+                    <div style="padding:20px 24px;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;">
                             <span style="padding:4px 12px;border-radius:999px;background:rgba(0,210,255,0.14);border:1px solid rgba(0,210,255,0.45);color:#00d2ff;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">${esc(u.category || 'Actualización')}</span>
                             ${u.version ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.06);color:#e2e8f0;font-size:0.74rem;font-weight:700;">${esc(u.version)}</span>` : ''}
                             ${dateStr ? `<span style="font-size:0.8rem;color:#94a3b8;margin-left:auto;">${esc(dateStr)}</span>` : ''}
                         </div>
-                        <h2 style="margin:0 0 8px;font-size:1.5rem;font-weight:800;color:#ffffff;">${esc(u.title || 'Actualización')}</h2>
-                        ${u.summary ? `<p style="margin:0 0 14px;color:#7dd3fc;font-size:0.95rem;font-weight:600;">${esc(u.summary)}</p>` : ''}
-                        <div style="color:#cbd5e1;font-size:0.96rem;line-height:1.7;">${bodyHtml}</div>
-                        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.8rem;color:#94a3b8;">
-                            Publicado por <strong style="color:#e2e8f0;">${esc(u.author || 'Panter Studio')}</strong>
+                        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                            <div style="flex:1;min-width:220px;">
+                                <h2 style="margin:0 0 6px;font-size:1.32rem;font-weight:800;color:#ffffff;">${esc(u.title || 'Actualización')}</h2>
+                                ${u.summary ? `<p style="margin:0;color:#7dd3fc;font-size:0.9rem;font-weight:500;line-height:1.45;">${esc(u.summary)}</p>` : ''}
+                            </div>
+                            <button type="button" class="upd-btn upd-btn-ghost upd-toggle-btn" data-target="${bodyId}" aria-expanded="${expanded ? 'true' : 'false'}" style="padding:7px 14px;font-size:0.78rem;flex-shrink:0;">
+                                ${expanded ? '<i class="fa-solid fa-chevron-up"></i> Reducir' : '<i class="fa-solid fa-chevron-down"></i> Leer más'}
+                            </button>
+                        </div>
+                        <div id="${bodyId}" style="display:${expanded ? 'block' : 'none'};margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);">
+                            ${img && /^https?:\/\//i.test(img) ? `
+                                <div style="width:100%;max-height:320px;overflow:hidden;border-radius:12px;margin-bottom:16px;border:1px solid rgba(0,210,255,0.16);background:#04070d;">
+                                    <img src="${esc(img)}" alt="${esc(u.title)}" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;display:block;">
+                                </div>` : ''}
+                            <div style="color:#cbd5e1;font-size:0.95rem;line-height:1.7;">${bodyHtml}</div>
+                            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);font-size:0.78rem;color:#94a3b8;">
+                                Publicado por <strong style="color:#e2e8f0;">${esc(u.author || 'Panter Studio')}</strong>
+                            </div>
                         </div>
                     </div>
                 </article>`;
         }).join('');
+        listEl.querySelectorAll('.upd-toggle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.getAttribute('data-target'));
+                if (!target) return;
+                const isOpen = target.style.display !== 'none';
+                target.style.display = isOpen ? 'none' : 'block';
+                btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+                btn.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-chevron-down"></i> Leer más'
+                    : '<i class="fa-solid fa-chevron-up"></i> Reducir';
+            });
+        });
     }
 
     async function loadUpdates() {
