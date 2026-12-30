@@ -7,9 +7,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="description" content="Panter Studio Game Dev â€” Hub oficial del estudio indie. Sigue el desarrollo de Nuestra Tierra Job Simulator, gana monedas en minijuegos y únete a la comunidad fundadora.">
+    <meta name="description" content="Panter Studio Game Dev — Hub oficial del estudio indie. Sigue el desarrollo de Nuestra Tierra Job Simulator, gana monedas en minijuegos y únete a la comunidad fundadora.">
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
-    <title>Inicio â€” Panter Studio</title>
+    <title>Inicio — Panter Studio</title>
     <link rel="icon" href="recursos/PSGD.png" type="image/png">
     <link rel="apple-touch-icon" href="recursos/PSGD.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -684,7 +684,7 @@
             <div id="psAuthGateProfile" class="ps-auth-gate-profile" hidden>
                 <img decoding="async" id="psAuthGateAvatar" src="recursos/PSGD.png" alt="" width="44" height="44">
                 <div class="ps-auth-gate-profile-info">
-                    <strong id="psAuthGateName">â€”</strong>
+                    <strong id="psAuthGateName">—</strong>
                     <span id="psAuthGateRole"></span>
                 </div>
             </div>
@@ -757,7 +757,7 @@
                 var spinner = document.getElementById('psAuthGateSpinner');
                 if (spinner) spinner.hidden = false;
                 var status = document.getElementById('psAuthGateStatus');
-                if (status) status.textContent = 'Verificando tu acceso al servidorâ€¦';
+                if (status) status.textContent = 'Verificando tu acceso al servidor…';
                 window.setTimeout(function () {
                     // Failsafe: si la verificación no llega a una decisión,
                     // liberar la portada. __psAuthGateReady sólo se marca en
@@ -798,18 +798,18 @@
             </div>
             <form id="authLoginForm" style="display:flex; flex-direction:column; gap:12px;">
                 <div>
-                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CORREO ELECTRÃ“NICO</label>
+                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CORREO ELECTRÓNICO</label>
                     <input type="email" id="authLoginEmail" name="email" required placeholder="ejemplo@psgd.me" style="width:100%; padding:10px 12px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                 </div>
                 <div>
-                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÃ‘A</label>
-                    <input type="password" id="authLoginPassword" name="password" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" style="width:100%; padding:10px 12px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
+                    <label style="display:block; font-size:0.72rem; font-weight:700; color:#64748b; letter-spacing:1px; margin-bottom:4px;">CONTRASEÑA</label>
+                    <input type="password" id="authLoginPassword" name="password" required placeholder="••••••••" style="width:100%; padding:10px 12px; background:rgba(15, 23, 42, 0.8); border:1px solid rgba(0, 210, 255, 0.2); border-radius:8px; color:#fff; font-size:0.88rem; box-sizing:border-box;" />
                 </div>
                 <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.78rem; color:#94a3b8; cursor:pointer; margin-top:2px;">
                     <input type="checkbox" id="authRemember" data-auth-remember checked style="width:16px; height:16px; accent-color:#00d2ff; cursor:pointer;">
                     Mantener la sesión iniciada en este dispositivo
                 </label>
-                <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px;">INICIAR SESIÃ“N <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                <button type="submit" id="authLoginSubmitBtn" style="width:100%; padding:12px; background:linear-gradient(135deg, #00f0ff, #0066ff); color:#fff; font-weight:800; border:none; border-radius:8px; font-size:0.9rem; letter-spacing:1px; cursor:pointer; margin-top:6px;">INICIAR SESIÓN <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </form>
             <button type="button" id="authTabRegister" class="auth-tab" hidden></button>
             <button type="button" id="authTabLogin" class="auth-tab active" hidden></button>
@@ -846,17 +846,17 @@
         <div class="nav-middle">
             <a href="index.html" class="active">Inicio</a>
             <a href="pages/nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="pages/actualizaciones.html">Actualizaciones</a>
             <div class="nav-dropdown">
-                <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Novedades</button>
+                <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Comunidad</button>
                 <div class="nav-dropdown-menu">
-                    <a href="pages/actualizaciones.html">Actualizaciones</a>
-                    <a href="pages/imagenes.html">Galeria</a>
+                    <a href="pages/foro.html">Foro</a>
+                    <a href="pages/imagenes.html">Galería</a>
                     <a href="pages/videos.html">Videos</a>
+                    <a href="pages/donaciones.html">Apóyanos</a>
+                    <a href="pages/personal.html">Equipo</a>
                 </div>
             </div>
-            <a href="pages/donaciones.html">Apoyanos</a>
-            <a href="pages/personal.html">Personal</a>
-            <a href="pages/perfil.html">Mi Perfil</a>
             <a href="pages/soporte.html">Soporte</a>
         </div>
         <div class="nav-right"></div>
@@ -865,16 +865,18 @@
         </button>
         <nav class="nav-mobile-menu">
             <a href="index.html" class="active">Inicio</a>
+            <a href="pages/nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="pages/actualizaciones.html">Actualizaciones</a>
             <hr>
-            <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Comunidad</span>
             <div class="nav-mobile-sub">
-                <a href="pages/actualizaciones.html">Actualizaciones</a>
-                <a href="pages/imagenes.html">Galeria</a>
+                <a href="pages/foro.html">Foro</a>
+                <a href="pages/imagenes.html">Galería</a>
                 <a href="pages/videos.html">Videos</a>
+                <a href="pages/donaciones.html">Apóyanos</a>
+                <a href="pages/personal.html">Equipo</a>
             </div>
             <hr>
-            <a href="pages/donaciones.html">Apoyanos</a>
-            <a href="pages/personal.html">Personal</a>
             <a href="pages/perfil.html">Mi Perfil</a>
             <a href="pages/soporte.html">Soporte</a>
         </nav>
@@ -1316,7 +1318,7 @@
                 <p>
                     Engancha semirremolques, estaciona en reversa en zonas de carga reales y siente el peso de cada tonelada sobre la suspensión y los frenos.
                 </p>
-                <a href="pages/nuestra-tierra.html" class="rg-btn-outline">Ver Vehículos <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="pages/nuestra-tierra.html" class="rg-btn-outline">Explorar Nuestra Tierra <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </section>
 
@@ -1504,13 +1506,15 @@
     </div>
 
     <footer>
-        <p><i class="fa-regular fa-copyright" aria-hidden="true"></i> 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
         <div class="footer-links" style="margin-top:0.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
             <a href="pages/nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="pages/donaciones.html">Apóyanos</a>
+            <a href="pages/personal.html">Equipo</a>
+            <a href="pages/soporte.html">Soporte</a>
             <a href="pages/privacidad.html">Política de Privacidad</a>
             <a href="pages/eliminacion-datos.html">Eliminación de Datos</a>
             <a href="pages/terminos.html">Términos de Uso</a>
-            <a href="pages/soporte.html">Soporte</a>
         </div>
     </footer>
 
@@ -1545,16 +1549,25 @@
                 if (betaEl && betaCount > 0) betaEl.textContent = String(betaCount);
 
                 list.sort((a, b) => (b.coins - a.coins) || (b.level - a.level));
-                const top5 = list.slice(0, 5);
+                // Deduplicate accounts differing only by letter case (e.g. pantergamey / PanterGameY)
+                const seenNames = new Set();
+                const uniqueList = [];
+                for (const p of list) {
+                    const key = String(p.name || '').trim().toLowerCase();
+                    if (!key || seenNames.has(key)) continue;
+                    seenNames.add(key);
+                    uniqueList.push(p);
+                }
+                const top5 = uniqueList.slice(0, 5);
                 if (top5.length === 0) {
                     grid.innerHTML = '<div style="color:var(--text-secondary); font-size:0.9rem;">Aún no hay conductores sincronizados en Supabase.</div>';
                     return;
                 }
-                const medals = ['ðŸ¥‡', 'ðŸ¥ˆ', 'ðŸ¥‰', '4°', '5°'];
+                const medals = ['🥇', '🥈', '🥉', '4°', '5°'];
                 grid.innerHTML = top5.map((p, idx) => {
                     const safeName = String(p.name).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
                     const tag = p.numId > 0 ? `#${String(p.numId).padStart(4, '0')}` : `Nv.${p.level}`;
-                    const eliteBadge = p.elite ? ' <span title="Pase Ã‰lite" style="color:#fbbf24;">ðŸ‘‘</span>' : '';
+                    const eliteBadge = p.elite ? ' <span title="Pase Élite" style="color:#fbbf24;">👑</span>' : '';
                     return `<div style="background:rgba(15,23,42,0.75); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:#94a3b8;">
                             <span style="font-weight:800; color:#fff;">${medals[idx]} ${safeName}${eliteBadge}</span>

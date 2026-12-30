@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Inscríbete para ser Beta Tester de Nuestra Tierra. Participa en las primeras pruebas de juego de forma segura.">
-    <title>Beta Tester â€” Panter Studio</title>
+    <title>Beta Tester — Panter Studio</title>
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -16,7 +16,7 @@
     <script src="../assets/js/core/role-badges.js"></script>
     <script src="../assets/js/core/firebase-config.js"></script>
     <style>
-        /* Hero Section Ã‰pico */
+        /* Hero Section Épico */
         .bt-hero {
             position: relative;
             border-radius: 24px;
@@ -441,7 +441,7 @@
         }
         .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        /* MODAL Ã‰PICO DE ESCANEO LÁSER Y APROBACIÃ“N HOLOGRÁFICA */
+        /* MODAL ÉPICO DE ESCANEO LÁSER Y APROBACIÓN HOLOGRÁFICA */
         .scan-overlay {
             position: fixed;
             inset: 0;
@@ -570,14 +570,14 @@
     <!-- MAIN CONTAINER -->
     <div class="container" style="padding-top: 1.5rem; padding-bottom: 4rem;">
         
-        <!-- HERO BANNER Ã‰PICO -->
+        <!-- HERO BANNER ÉPICO -->
         <div class="bt-hero">
             <img decoding="async" src="https://i.imgur.com/1IRRyFY.jpeg" alt="Beta Tester" class="bt-hero-bg">
             <div class="bt-hero-overlay"></div>
             <div class="bt-hero-content">
                 <div>
                     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-                        <span class="bt-hero-tag"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Reclutamiento de Ã‰lite</span>
+                        <span class="bt-hero-tag"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Reclutamiento de Élite</span>
                         <div class="beta-count-pill" id="betaCountPill">
                             <span class="beta-count-dot"></span>
                             <span>Testers Inscritos: <strong id="betaTestersCount" style="color:#00f0ff; font-size:0.9rem;">29</strong></span>
@@ -596,7 +596,7 @@
             </div>
         </div>
 
-        <!-- TARJETA DE PASE ACTIVO (SI YA TIENE INSCRIPCIÃ“N) -->
+        <!-- TARJETA DE PASE ACTIVO (SI YA TIENE INSCRIPCIÓN) -->
         <div id="btActiveBanner" style="display:none; max-width:640px; margin: 0 auto 1.75rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(18, 22, 32, 0.95) 100%); border: 1.5px solid rgba(16, 185, 129, 0.5); border-radius: 20px; padding: 22px 24px; box-shadow: 0 15px 50px rgba(0,0,0,0.6), 0 0 30px rgba(16,185,129,0.2); backdrop-filter: blur(20px);">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
                 <div style="display:flex; align-items:flex-start; gap:16px;">
@@ -628,7 +628,7 @@
         <!-- WIZARD CARD GAMIFICADA (6 MICRO-PASOS) -->
         <div class="bt-wizard-card">
             
-            <!-- PROMPT PARA INICIAR SESIÃ“N CON DISCORD SI NO ESTÁ LOGUEADO -->
+            <!-- PROMPT PARA INICIAR SESIÓN CON DISCORD SI NO ESTÁ LOGUEADO -->
             <div id="btLoginPrompt" style="display:none; background:rgba(88,101,242,0.12); border:1px solid rgba(88,101,242,0.35); border-radius:16px; padding:16px 20px; margin-bottom:1.75rem; text-align:center;">
                 <p style="margin:0 0 12px; font-size:0.9rem; color:#e2e8f0;">Para vincular tu Pase de Tester a tu cuenta, inicia sesión con Discord:</p>
                 <button type="button" onclick="if(window.DiscordAuth) window.DiscordAuth.login();" class="btn-discord-login" style="background:#5865F2; color:#fff; border:none; padding:10px 24px; border-radius:12px; font-weight:800; cursor:pointer; font-size:0.9rem; display:inline-flex; align-items:center; gap:8px; box-shadow:0 0 20px rgba(88,101,242,0.4);">
@@ -662,9 +662,9 @@
                     </div>
                     <div id="btIdentityBox" style="display:none; margin-top:14px; padding:12px 14px; border:1px solid rgba(0,240,255,.28); border-radius:12px; background:rgba(0,240,255,.05); font-size:.82rem; color:#b9d9e6; line-height:1.75;">
                         <div style="font-weight:700; color:#00f0ff; margin-bottom:6px;"><i class="fa-brands fa-discord" aria-hidden="true"></i> Identidad de Discord vinculada</div>
-                        <div><span style="opacity:.7;">Correo:</span> <strong id="btIdentityEmail">â€”</strong></div>
-                        <div><span style="opacity:.7;">Usuario:</span> <strong id="btIdentityUsername">â€”</strong></div>
-                        <div><span style="opacity:.7;">ID:</span> <strong id="btIdentityId" style="font-family:monospace;">â€”</strong></div>
+                        <div><span style="opacity:.7;">Correo:</span> <strong id="btIdentityEmail">—</strong></div>
+                        <div><span style="opacity:.7;">Usuario:</span> <strong id="btIdentityUsername">—</strong></div>
+                        <div><span style="opacity:.7;">ID:</span> <strong id="btIdentityId" style="font-family:monospace;">—</strong></div>
                         <div style="margin-top:6px; font-size:.74rem; opacity:.65;">Se capturan automáticamente de la cuenta con la que iniciaste sesión y se guardan con tu postulación.</div>
                     </div>
                 </div>
@@ -825,7 +825,7 @@
                 <!-- CONTROLES WIZARD -->
                 <div class="controls-row">
                     <button type="button" class="btn-prev" id="btnPrev" onclick="changeStep(-1)" style="display:none;">â† Atrás</button>
-                    <button type="button" class="btn-next" id="btnNext" onclick="changeStep(1)">Continuar â†’</button>
+                    <button type="button" class="btn-next" id="btnNext" onclick="changeStep(1)">Continuar →</button>
                     <button type="submit" class="btn-submit" id="submitBtn" style="display:none;"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Firmar y Enviar Pase</button>
                 </div>
 
@@ -835,7 +835,7 @@
 
     </div>
 
-    <!-- OVERLAY MODAL Ã‰PICO DE ESCANEO LÁSER Y VERIFICACIÃ“N -->
+    <!-- OVERLAY MODAL ÉPICO DE ESCANEO LÁSER Y VERIFICACIÓN -->
     <div class="scan-overlay" id="scanOverlay">
         <div class="scan-box">
             <div class="laser-line"></div>
@@ -864,7 +864,7 @@
         { value: '2gb', label: '2 GB', icon: '<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>', badge: 'Nivel Entrada' },
         { value: '3gb', label: '3 GB', icon: '<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>', badge: 'Nivel Básico' },
         { value: '4gb', label: '4 GB', icon: '<i class="fa-solid fa-bolt" aria-hidden="true"></i>', badge: 'Gama Media' },
-        { value: '6gb', label: '6 GB', icon: '<i class="fa-solid fa-bolt" aria-hidden="true"></i>', badge: 'Gama Ã“ptima' },
+        { value: '6gb', label: '6 GB', icon: '<i class="fa-solid fa-bolt" aria-hidden="true"></i>', badge: 'Gama Óptima' },
         { value: '8gb', label: '8 GB', icon: '<i class="fa-solid fa-rocket" aria-hidden="true"></i>', badge: 'Gama Alta' },
         { value: '12gb', label: '12 GB', icon: '<i class="fa-solid fa-rocket" aria-hidden="true"></i>', badge: 'Pro Gamer' },
         { value: '16gb', label: '16 GB+', icon: '<i class="fa-solid fa-fire" aria-hidden="true"></i>', badge: 'Flagship Ultra' }
@@ -941,13 +941,13 @@
         let rankIcon = '<i class="fa-solid fa-medal" aria-hidden="true"></i>';
 
         if (score >= 85) {
-            rankName = 'Rango S â€” Legend Tester';
+            rankName = 'Rango S — Legend Tester';
             rankIcon = '<i class="fa-solid fa-crown" aria-hidden="true"></i>';
         } else if (score >= 60) {
-            rankName = 'Rango A â€” Elite Bug Hunter';
+            rankName = 'Rango A — Elite Bug Hunter';
             rankIcon = '<i class="fa-solid fa-crosshairs" aria-hidden="true"></i>';
         } else if (score >= 35) {
-            rankName = 'Rango B â€” Core Specialist';
+            rankName = 'Rango B — Core Specialist';
             rankIcon = '<i class="fa-solid fa-shield-halved" aria-hidden="true"></i>';
         }
 
@@ -1070,7 +1070,7 @@
         icon.innerHTML = '<i class="fa-solid fa-fingerprint fa-fade" aria-hidden="true"></i>';
 
         setTimeout(() => {
-            title.textContent = '¡Pase Emitido con Ã‰xito!';
+            title.textContent = '¡Pase Emitido con Éxito!';
             sub.textContent = 'Tu registro Beta Tester ha sido registrado oficialmente.';
             icon.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>';
             if (window.confetti) {
@@ -1193,7 +1193,7 @@
             const identityBox = document.getElementById('btIdentityBox');
             const setIdentity = (id, value) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = value || 'â€”';
+                if (el) el.textContent = value || '—';
             };
 
             if (user) {

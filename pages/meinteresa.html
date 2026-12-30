@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="¿Te interesa Nuestra Tierra Job Simulator? Haz clic y que el equipo sepa que estás esperando el juego.">
-    <title>Me Interesa â€” Panter Studio</title>
+    <title>Me Interesa — Panter Studio</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870488962578785" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-8870488962578785">
     <link rel="icon" href="../recursos/PSGD.png" type="image/png">
@@ -338,7 +338,7 @@
             <!-- COUNTER & CTA CARD -->
             <div class="mi-counter-card">
                 <p class="mi-counter-label">Personas interesadas</p>
-                <div class="mi-counter-number" id="miContador">â€”</div>
+                <div class="mi-counter-number" id="miContador">—</div>
                 <p class="mi-counter-sub">personas ya dijeron <strong style="color:var(--color-primary-light);">¡Me Interesa!</strong></p>
 
                 <button id="miInteresaBtn" class="mi-btn-main not-voted" onclick="registrarInteres()">
@@ -467,7 +467,7 @@
     async function cargarContador() {
         const ok = await waitForFirebase();
         if (!ok) {
-            setContador('â€”');
+            setContador('—');
             setStatus('No se pudo conectar. Intenta de nuevo.', 'error');
             return;
         }
@@ -479,7 +479,7 @@
             setContador(snap.size);
         } catch (e) {
             console.warn('Error cargando contador total:', e);
-            setContador('â€”');
+            setContador('—');
         }
 
         // 2. Escuchar cambios de Auth para ver si el usuario ya votó

@@ -32,6 +32,50 @@
         });
     }
 
+    function renderMarkdown(raw) {
+        const lines = esc(raw || '').replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let inList = false;
+        const closeList = () => {
+            if (inList) {
+                out.push('</ul>');
+                inList = false;
+            }
+        };
+        const inline = (s) => s
+            .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#f8fafc;">$1</strong>')
+            .replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:6px;font-size:0.88em;color:#7dd3fc;">$1</code>');
+
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line) {
+                closeList();
+                continue;
+            }
+            if (line.startsWith('### ')) {
+                closeList();
+                out.push(`<h4 style="margin:14px 0 6px;font-size:1.02rem;font-weight:800;color:#7dd3fc;">${inline(line.slice(4))}</h4>`);
+            } else if (line.startsWith('## ')) {
+                closeList();
+                out.push(`<h3 style="margin:16px 0 8px;font-size:1.15rem;font-weight:800;color:#ffffff;">${inline(line.slice(3))}</h3>`);
+            } else if (line.startsWith('> ')) {
+                closeList();
+                out.push(`<blockquote style="margin:10px 0;padding:10px 14px;border-left:3px solid #38bdf8;background:rgba(56,189,248,0.08);border-radius:0 10px 10px 0;color:#e2e8f0;">${inline(line.slice(2))}</blockquote>`);
+            } else if (/^(?:•|-|\*)\s+/.test(line)) {
+                if (!inList) {
+                    out.push('<ul style="margin:6px 0 12px 1.25rem;padding:0;display:flex;flex-direction:column;gap:6px;">');
+                    inList = true;
+                }
+                out.push(`<li style="color:#cbd5e1;">${inline(line.replace(/^(?:•|-|\*)\s+/, ''))}</li>`);
+            } else {
+                closeList();
+                out.push(`<p style="margin:0 0 10px;color:#cbd5e1;">${inline(line)}</p>`);
+            }
+        }
+        closeList();
+        return out.join('');
+    }
+
     function renderList() {
         const filtered = allUpdates.filter((u) => {
             if (currentCat !== 'todas' && String(u.category || '').toLowerCase() !== currentCat.toLowerCase()) {
@@ -54,9 +98,13 @@
         }
 
         listEl.innerHTML = filtered.map((u) => {
-            const bodyHtml = (window.PSBBCode && typeof window.PSBBCode.render === 'function')
-                ? window.PSBBCode.render(u.body || u.content || '')
-                : esc(u.body || u.content || '').replace(/\n/g, '<br>');
+            const rawBody = u.body || u.content || '';
+            const hasMd = /(^|\n)\s*(?:#{2,3}\s+|>\s+|[•\-*]\s+)|\*\*[^*]+\*\*/.test(rawBody);
+            const bodyHtml = hasMd
+                ? renderMarkdown(rawBody)
+                : ((window.PSBBCode && typeof window.PSBBCode.render === 'function')
+                    ? window.PSBBCode.render(rawBody)
+                    : esc(rawBody).replace(/\n/g, '<br>'));
             const img = String(u.image_url || '').trim();
             const dateStr = formatDate(u.created_iso || u.created_at || u.fecha);
             return `
