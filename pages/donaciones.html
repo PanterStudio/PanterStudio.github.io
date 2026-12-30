@@ -343,29 +343,8 @@
         </div>
 
         <div class="donation-center">
-            <div class="donation-tabs">
-                <button class="donation-tab-btn active" onclick="switchDonationTab('colombia')"><i class="fa-solid fa-flag" aria-hidden="true"></i> Colombia (Nequi / Daviplata / Bre-B)</button>
-                <button class="donation-tab-btn" onclick="switchDonationTab('internacional')"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> Internacional (PayPal / Ko-fi)</button>
-            </div>
-
-            <!-- Tab: Internacional -->
-            <div id="panel-internacional" class="donation-panel">
-                <div class="method-card">
-                    <div style="width:52px;height:52px;border-radius:14px;background:rgba(0,112,186,0.16);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.6rem;"><i class="fa-brands fa-paypal" aria-hidden="true"></i></div>
-                    <div class="method-title">PayPal</div>
-                    <div class="method-desc">Dona de forma rápida y segura con tu cuenta PayPal o tarjeta internacional.</div>
-                    <a id="paypalBtn" class="method-btn" href="https://www.paypal.com/donate/?hosted_button_id=9LJTEL67CKJP4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-paypal"></i> Apoyar con PayPal</a>
-                </div>
-                <div class="method-card">
-                    <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,94,91,0.16);color:#fb7185;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 0.6rem;"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
-                    <div class="method-title">Ko-fi / Tarjeta</div>
-                    <div class="method-desc">Apoya con tu tarjeta de débito o crédito directamente, sin crear cuenta adicional.</div>
-                    <a id="kofiBtn" class="method-btn outline" href="https://ko-fi.com/panterstudio" target="_blank" rel="noopener"><i class="fa-solid fa-credit-card"></i> Apoyar en Ko-fi</a>
-                </div>
-            </div>
-
-            <!-- Tab: Colombia -->
-            <div id="panel-colombia" class="donation-panel active">
+            <!-- Solo métodos reales activos (sin pestañas innecesarias) -->
+            <div class="donation-panel active" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;">
                 <div class="method-card">
                     <div style="width:52px;height:52px;border-radius:14px;background:rgba(218,0,129,0.16);color:#f472b6;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 0.6rem;"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
                     <div class="method-title">Nequi</div>
@@ -380,21 +359,8 @@
                     </div>
                 </div>
                 <div class="method-card">
-                    <div style="width:52px;height:52px;border-radius:14px;background:rgba(239,68,68,0.16);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 0.6rem;"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
-                    <div class="method-title">Daviplata</div>
-                    <div class="method-desc">Envía tu aporte desde Daviplata. Copia el número directo o abre el código QR.</div>
-                    <div class="copy-field" style="margin:0 0 10px;justify-content:space-between;">
-                        <span style="font-weight:800;letter-spacing:0.5px;">310 298 7151</span>
-                        <button type="button" class="copy-btn" onclick="copyToClipboard('3102987151', this)">Copiar</button>
-                    </div>
-                    <button type="button" class="method-btn outline" onclick="toggleQRVisualizer('daviplata-qr')"><i class="fa-solid fa-qrcode"></i> Ver código QR</button>
-                    <div id="daviplata-qr" class="qr-visualizer">
-                        <img loading="lazy" decoding="async" class="qr-img" src="../recursos/breve_qr.png" alt="Daviplata QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=3102987151';">
-                    </div>
-                </div>
-                <div class="method-card">
                     <div style="width:52px;height:52px;border-radius:14px;background:rgba(16,185,129,0.16);color:#34d399;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 0.6rem;"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
-                    <div class="method-title">Bre-B / Transfiya</div>
+                    <div class="method-title">Bre-B</div>
                     <div class="method-desc">Transferencia inmediata entre bancos en Colombia con nuestra llave celular.</div>
                     <div class="copy-field" style="margin:0 0 10px;justify-content:space-between;">
                         <span style="font-weight:800;letter-spacing:0.5px;">310 298 7151</span>
@@ -404,6 +370,12 @@
                     <div id="breve-qr" class="qr-visualizer">
                         <img loading="lazy" decoding="async" class="qr-img" src="../recursos/breve_qr.png" alt="Bre-B QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=3102987151';">
                     </div>
+                </div>
+                <div class="method-card">
+                    <div style="width:52px;height:52px;border-radius:14px;background:rgba(0,112,186,0.16);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.6rem;"><i class="fa-brands fa-paypal" aria-hidden="true"></i></div>
+                    <div class="method-title">PayPal</div>
+                    <div class="method-desc">Aporte internacional rápido y seguro con tu cuenta PayPal o tarjeta.</div>
+                    <a id="paypalBtn" class="method-btn" href="https://www.paypal.com/donate/?hosted_button_id=9LJTEL67CKJP4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-paypal"></i> Apoyar con PayPal</a>
                 </div>
             </div>
 
