@@ -453,11 +453,11 @@
             </div>
 
             <div class="nt-media-card">
-                <img src="../recursos/imagenes/hero_banner.jpg" alt="Nuestra Tierra Job Simulator gameplay" loading="eager">
+                <img id="ntHeroImg" src="../recursos/imagenes/hero_banner.jpg" alt="Nuestra Tierra Job Simulator gameplay" loading="eager">
                 <div class="nt-play-overlay">
-                    <a href="videos.html" class="nt-play-btn" title="Ver videos y gameplay" aria-label="Ver videos y gameplay"><i class="fa-solid fa-play"></i></a>
+                    <a id="ntHeroPlayLink" href="videos.html" class="nt-play-btn" title="Ver videos y gameplay" aria-label="Ver videos y gameplay"><i class="fa-solid fa-play"></i></a>
                 </div>
-                <span class="nt-media-caption"><i class="fa-solid fa-gamepad" style="color:#38bdf8;margin-right:5px;"></i>Captura real en motor Godot</span>
+                <span id="ntHeroCaption" class="nt-media-caption"><i class="fa-solid fa-gamepad" style="color:#38bdf8;margin-right:5px;"></i>Captura real en motor Godot</span>
             </div>
         </section>
 
@@ -508,7 +508,7 @@
             <a href="imagenes.html" class="nt-card-link">Ver toda la galería <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
-        <section class="nt-gallery">
+        <section id="ntGalleryGrid" class="nt-gallery">
             <a href="imagenes.html" class="nt-shot">
                 <img src="../recursos/imagenes/kenworth_muelle.png" alt="Tractocamión en muelle de carga" loading="lazy">
                 <div class="nt-shot-label">Carga pesada y muelles<small>Maniobras de reversa y acoplamiento</small></div>
@@ -576,5 +576,87 @@
     <script src="../assets/js/site-visibility.js"></script>
     <script src="../assets/js/core/staff-sync.js"></script>
     <script src="../assets/js/core/script.js"></script>
+    <script>
+    (function () {
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) {
+                return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c];
+            });
+        }
+        function getYtId(url) {
+            var raw = String(url || '').trim();
+            if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+            var m = raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|v\/|live\/))([A-Za-z0-9_-]{11})/i);
+            return m ? m[1] : null;
+        }
+        async function loadDroneMedia() {
+            if (!window.db || !window.collection || !window.getDocs) return;
+            var grid = document.getElementById('ntGalleryGrid');
+            var heroImg = document.getElementById('ntHeroImg');
+            var heroCap = document.getElementById('ntHeroCaption');
+            var items = [];
+            try {
+                var imgSnap = await window.getDocs(window.collection(window.db, 'gallery_images'));
+                imgSnap.forEach(function (doc) {
+                    var d = doc.data() || {};
+                    var url = String(d.url || d.imagen || d.image_url || '').trim();
+                    if (!url || !/^https?:\/\//i.test(url)) return;
+                    items.push({
+                        kind: 'img',
+                        url: url,
+                        title: String(d.titulo || d.title || 'Captura del juego').trim(),
+                        sub: String(d.categoria || d.category || 'Galería oficial').trim(),
+                        href: 'imagenes.html',
+                        ts: Number(d.createdAt || d.fecha || d.created_at || 0)
+                    });
+                });
+            } catch (_) {}
+            try {
+                var vidSnap = await window.getDocs(window.collection(window.db, 'videos'));
+                vidSnap.forEach(function (doc) {
+                    var d = doc.data() || {};
+                    var yid = getYtId(d.url || '');
+                    if (!yid) return;
+                    items.push({
+                        kind: 'video',
+                        url: 'https://i.ytimg.com/vi/' + yid + '/hqdefault.jpg',
+                        title: String(d.titulo || d.title || 'Video del dron').trim(),
+                        sub: 'Video oficial · YouTube',
+                        href: 'videos.html',
+                        ts: Number(d.createdAt || d.fecha || d.created_at || 0)
+                    });
+                });
+            } catch (_) {}
+            if (!items.length) return;
+            items.sort(function (a, b) { return b.ts - a.ts; });
+            var hero = items.find(function (i) { return /dron|aérea|aerea/i.test(i.title + ' ' + i.sub); }) || items[0];
+            if (hero && heroImg) {
+                heroImg.src = hero.url;
+                heroImg.alt = hero.title;
+                if (heroCap) {
+                    heroCap.innerHTML = '<i class="fa-solid ' + (hero.kind === 'video' ? 'fa-video' : 'fa-camera') + '" style="color:#38bdf8;margin-right:5px;"></i>' + esc(hero.title);
+                }
+            }
+            if (grid) {
+                var show = items.slice(0, 6);
+                grid.innerHTML = show.map(function (it) {
+                    var badge = it.kind === 'video'
+                        ? '<span style="position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.85);color:#38bdf8;border:1px solid rgba(56,189,248,0.45);border-radius:999px;padding:3px 9px;font-size:0.7rem;font-weight:800;"><i class="fa-solid fa-play"></i> VIDEO</span>'
+                        : '';
+                    return '<a href="' + it.href + '" class="nt-shot">'
+                        + badge
+                        + '<img src="' + esc(it.url) + '" alt="' + esc(it.title) + '" loading="lazy">'
+                        + '<div class="nt-shot-label">' + esc(it.title) + '<small>' + esc(it.sub) + '</small></div>'
+                        + '</a>';
+                }).join('');
+            }
+        }
+        if (window.db && window.getDocs) {
+            loadDroneMedia();
+        } else {
+            document.addEventListener('supabaseReady', loadDroneMedia, { once: true });
+        }
+    })();
+    </script>
 </body>
 </html>
