@@ -13,6 +13,13 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/modules.css">
     <link rel="stylesheet" href="../assets/css/foro.css">
+    <style>
+        @media (max-width: 480px) {
+            .foro-stats-bar, .foro-stats, .foro-hero-stats { gap: 8px !important; }
+            .foro-stat, .foro-hero-stat { padding: 10px 8px !important; min-width: 0 !important; }
+            .foro-stat-label, .foro-stat span, .foro-stat small { font-size: 0.62rem !important; letter-spacing: 0.03em !important; }
+        }
+    </style>
 </head>
 <body data-site-root=".." data-theme="dark" class="dark-mode">
     <div id="tsparticles"></div>
@@ -94,17 +101,17 @@
         <div class="nav-middle">
             <a href="../index.html">Inicio</a>
             <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="actualizaciones.html">Actualizaciones</a>
             <div class="nav-dropdown">
-                <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Novedades</button>
+                <button type="button" class="nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Comunidad</button>
                 <div class="nav-dropdown-menu">
-                    <a href="actualizaciones.html">Actualizaciones</a>
+                    <a href="foro.html" class="active" id="navForoLink">Foro</a>
                     <a href="imagenes.html">Galería</a>
                     <a href="videos.html">Videos</a>
+                    <a href="donaciones.html">Apóyanos</a>
+                    <a href="personal.html">Equipo</a>
                 </div>
             </div>
-            <a href="donaciones.html">Apóyanos</a>
-            <a href="personal.html">Personal</a>
-            <a href="foro.html" class="active" id="navForoLink">Foro</a>
             <a href="soporte.html">Soporte</a>
         </div>
         <div class="nav-right"></div>
@@ -114,17 +121,17 @@
         <nav class="nav-mobile-menu">
             <a href="../index.html">Inicio</a>
             <a href="nuestra-tierra.html">Nuestra Tierra</a>
+            <a href="actualizaciones.html">Actualizaciones</a>
             <hr>
-            <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Novedades</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem 1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Comunidad</span>
             <div class="nav-mobile-sub">
-                <a href="actualizaciones.html">Actualizaciones</a>
+                <a href="foro.html" class="active" id="navForoMobileLink">Foro</a>
                 <a href="imagenes.html">Galería</a>
                 <a href="videos.html">Videos</a>
+                <a href="donaciones.html">Apóyanos</a>
+                <a href="personal.html">Equipo</a>
             </div>
             <hr>
-            <a href="donaciones.html">Apóyanos</a>
-            <a href="personal.html">Personal</a>
-            <a href="foro.html" class="active" id="navForoMobileLink">Foro</a>
             <a href="perfil.html">Mi Perfil</a>
             <a href="soporte.html">Soporte</a>
         </nav>
@@ -204,18 +211,19 @@
             </div>
             <div class="foro-footer-col">
                 <h4>COMUNIDAD</h4>
-                <a href="../pages/personal.html">Nuestro Personal</a>
-                <a href="../pages/actualizaciones.html">Actualizaciones</a>
-                <a href="../pages/imagenes.html">Galería de imágenes</a>
-                <a href="../pages/videos.html">Vídeos</a>
-                <a href="../pages/donaciones.html">Apóyanos</a>
+                <a href="personal.html">Equipo</a>
+                <a href="actualizaciones.html">Actualizaciones</a>
+                <a href="imagenes.html">Galería de imágenes</a>
+                <a href="videos.html">Videos</a>
+                <a href="donaciones.html">Apóyanos</a>
             </div>
             <div class="foro-footer-col">
-                <h4>AYUDA</h4>
-                <a href="#seccion=soporte">Soporte y Ayuda</a>
-                <a href="../pages/soporte.html">Centro de Soporte</a>
-                <a href="#crear">Hacer una pregunta</a>
-                <p style="margin-top:.6rem;">© 2026 Panter Studio Game Dev. Foro de la comunidad. 🐾</p>
+                <h4>AYUDA &amp; LEGAL</h4>
+                <a href="soporte.html">Centro de Soporte</a>
+                <a href="privacidad.html">Política de Privacidad</a>
+                <a href="terminos.html">Términos de Uso</a>
+                <a href="eliminacion-datos.html">Eliminación de Datos</a>
+                <p style="margin-top:.6rem;">© 2026 Panter Studio Game Dev. Todos los derechos reservados.</p>
             </div>
         </footer>
     </main>
